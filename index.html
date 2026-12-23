@@ -1,250 +1,236 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DKC GLOBAL - Videos, Live, Jobs, Music, Earn Money</title>
-<meta name="description" content="DKC GLOBAL NETWORKS by Dan. Watch videos, live, shorts, music, news, jobs and business worldwide. Upload and earn money. Download DKC GLOBAL app.">
-<meta name="keywords" content="DKC GLOBAL, DKC Global Networks, Dan KC, videos, live, jobs, earn money, download app">
-<meta name="author" content="Dan KC Global Networks">
-<meta property="og:title" content="DKC GLOBAL">
-<meta property="og:description" content="Watch, upload, earn money. Jobs and opportunities worldwide.">
-<meta property="og:image" content="logo.jpg"><meta property="og:type" content="website">
+<meta name="description" content="DKC GLOBAL NETWORKS by Dan. Watch videos, live, shorts, music, jobs worldwide. Upload and earn money.">
+<meta property="og:title" content="DKC GLOBAL"><meta property="og:image" content="logo.jpg">
 <link rel="icon" href="logo.jpg"><meta name="theme-color" content="#0f0f0f">
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Roboto,Arial;background:#0f0f0f;color:#fff;padding-bottom:70px;font-size:13px}
-header{position:sticky;top:0;background:#0f0f0f;z-index:20;padding:8px 12px 4px}
-.top{display:flex;align-items:center;gap:7px}.logoimg,.ava{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
-.logo{font-size:16px;font-weight:900;white-space:nowrap}.logo span{color:#aaa;font-size:9px}
-.sp{flex:1}.icon{font-size:19px}
-.owner{background:#ffd400;color:#000;border:0;border-radius:18px;padding:8px 10px;font-weight:900;font-size:12px}
-.join{background:#3ea6ff;color:#000;border:0;border-radius:18px;padding:8px 12px;font-weight:900;font-size:12px}
-.search{display:flex;margin:10px 0 4px;background:#1a1a1a;border:2px solid #3ea6ff;border-radius:24px;overflow:hidden}
-.search input{flex:1;background:none;border:0;color:#fff;padding:12px 14px;margin:0;outline:0;font-size:14px}
-.search button{width:58px;border:0;background:#3ea6ff;color:#000;font-size:20px;font-weight:900}
-.ticker{background:#fff;color:#000;padding:7px 12px;font-weight:700;white-space:nowrap;overflow:hidden;font-size:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-.chip{background:#272727;color:#fff;border:0;padding:8px 13px;border-radius:9px;font-weight:700;white-space:nowrap;font-size:12px}
-.chip.on{background:#fff;color:#000}.redchip{background:#e50914}
-.page{display:none}.page.on{display:block}h2{margin:20px 12px 10px;font-size:17px;font-weight:900}
+*{box-sizing:border-box}body{margin:0;font-family:Roboto,Arial;background:#0f0f0f;color:#fff;padding-bottom:64px;font-size:13px}
+button{background:none!important;color:#fff!important;border:0;font-family:Roboto;cursor:pointer}
+header{position:sticky;top:0;background:#0f0f0f;z-index:20;padding:10px 14px 0}
+.top{display:flex;align-items:center;gap:8px}
+.playlogo{color:#fff;font-size:18px}.logo{font-size:20px;font-weight:900;letter-spacing:-.7px}
+.sp{flex:1}.cntr{color:#fff;font-size:14px;font-weight:700;margin-right:18px}
+.icon{font-size:23px;position:relative;margin-left:18px;cursor:pointer;color:#fff}
+.badge{position:absolute;top:-7px;right:-11px;background:#e50914;color:#fff;font-size:9px;font-weight:900;padding:2px 5px;border-radius:9px}
+.tabs{display:flex;gap:22px;align-items:center;overflow-x:auto;padding:14px 2px 12px;scrollbar-width:none;font-size:15px;font-weight:600;white-space:nowrap}
+.tabs::-webkit-scrollbar{display:none}.tabs span{cursor:pointer;color:#fff}
+.tabs .on{border-bottom:2px solid #fff;padding-bottom:4px}
+.search{display:none;margin:8px 0;border:1px solid #444;border-radius:24px;overflow:hidden}
+.search input{flex:1;background:none;border:0;color:#fff;padding:12px 14px;margin:0;outline:0}
+.search button{width:52px;color:#fff;font-size:18px}
+.page{display:none}.page.on{display:block}h2{margin:20px 14px 10px;font-size:17px;font-weight:900}
 video.main{width:100%;aspect-ratio:16/9;background:#000;display:block}
-#now{padding:12px 12px 4px;font-weight:900;font-size:16px}.views{padding:0 12px;color:#aaa;font-size:12px}
-.channel{display:flex;align-items:center;gap:10px;padding:12px}.channel p{margin:2px 0 0;color:#aaa;font-size:11px}
-.sub{margin-left:auto;background:#fff;color:#000;border:0;border-radius:18px;padding:9px 13px;font-weight:900}
-.joinbtn{background:#272727;color:#3ea6ff;border:1px solid #333;border-radius:18px;padding:9px 13px;font-weight:900}
-.act{display:flex;gap:7px;padding:0 12px 14px;overflow-x:auto;scrollbar-width:none}
-.act button{flex:none;background:#272727;color:#fff;border:0;padding:9px 14px;border-radius:18px;font-weight:800;font-size:12px}
-.vcard{margin:0 12px 24px;cursor:pointer}.thumbwrap{position:relative}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;border-radius:14px;display:block}
-.time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);padding:3px 6px;border-radius:5px;font-size:11px;font-weight:800}
-.meta{display:flex;gap:10px;padding:10px 2px}.meta h3{margin:0 0 4px;font-size:14px;line-height:1.35}
-.meta p{margin:0;color:#aaa;font-size:12px;line-height:1.45}.dots{margin-left:auto;font-size:18px}
-.shortsrow{display:flex;gap:10px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
-.short{flex:none;width:150px}.short img{width:150px;height:260px;object-fit:cover;border-radius:14px}
-.short p{font-weight:700;margin:7px 0 2px;line-height:1.3}.short span{color:#aaa;font-size:11px}
-.box{background:#1a1a1a;margin:10px 12px;padding:14px;border-radius:14px}.box p{color:#bbb;font-size:12px;line-height:1.55}
-.plan{border:2px solid #333}.plan.gold{border-color:#ffd400}.price{font-size:24px;font-weight:900;color:#ffd400}
-.set{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #2b2b2b}
-.set button{background:#272727;color:#fff;border:0;border-radius:14px;padding:7px 11px;font-weight:800;font-size:12px}
-input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #333;border-radius:10px;font-size:13px;background:#121212;color:#fff}
-label{font-size:12px;color:#ccc;display:block;margin:9px 0;line-height:1.45}label input{width:auto}
-.red{background:#e50914;color:#fff;border:0;width:100%;padding:13px;border-radius:22px;font-weight:900;margin-top:7px}
-.blue{background:#3ea6ff;color:#000;border:0;width:100%;padding:13px;border-radius:22px;font-weight:900;margin-top:7px}
-.goldbtn{background:#ffd400;color:#000;border:0;width:100%;padding:13px;border-radius:22px;font-weight:900;margin-top:7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
-.stat{background:#1a1a1a;padding:16px;border-radius:14px;text-align:center;font-size:12px;color:#aaa}
-.stat b{font-size:19px;color:#ffd400;display:block;margin-bottom:4px}
-#adBox{display:none;background:#fff;color:#000;padding:18px;text-align:center}
-#adBox b{font-size:18px}#skipAd{background:#000;color:#fff;border:0;border-radius:18px;padding:9px 16px;font-weight:900}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;border-top:1px solid #272727;display:flex;justify-content:space-around;padding:6px 2px 8px;z-index:30}
-nav button{background:none;border:0;color:#fff;font-size:10px;font-weight:600}nav b{display:block;font-size:21px;line-height:1.15}
-.plus{border:2px solid #fff;border-radius:8px;padding:0 7px!important}.small{font-size:11px;color:#aaa}
-@media(min-width:800px){.vcard{max-width:760px;margin:0 auto 24px}.box,h2{max-width:760px;margin-left:auto;margin-right:auto}}
+#now{padding:12px 14px 4px;font-weight:800;font-size:16px}.views{padding:0 14px;color:#aaa;font-size:12px}
+.channel{display:flex;align-items:center;gap:10px;padding:12px 14px}.channel p{margin:2px 0;color:#aaa;font-size:12px}
+.ava{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.sub,.joinbtn{margin-left:auto;color:#fff;font-weight:800;font-size:14px}
+.act{display:flex;gap:18px;padding:0 14px 14px;overflow-x:auto;scrollbar-width:none}
+.act button{flex:none;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.vcard{margin:0 0 8px;cursor:pointer}.thumbwrap{position:relative}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;display:block}
+.time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);color:#fff;padding:3px 6px;border-radius:5px;font-size:12px}
+.meta{padding:12px 14px 16px;background:#181818;margin-bottom:10px}
+.meta h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.mrow{display:flex;align-items:center;gap:10px}.mrow p{margin:2px 0;color:#ccc;font-size:13px}
+.micons{margin-left:auto;display:flex;gap:22px;font-size:20px}
+.shortsrow{display:flex;gap:10px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.short{flex:none;width:150px}.short img{width:150px;height:260px;object-fit:cover;border-radius:12px;background:#222}
+.short p{font-weight:700;margin:7px 0 2px}.short span{color:#aaa;font-size:11px}
+.box{margin:10px 14px;padding:14px;border-bottom:1px solid #272727}.box p{color:#bbb;font-size:12px;line-height:1.55}
+.price{font-size:24px;font-weight:900;color:#fff}
+.set{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #272727}
+.set button{color:#fff;font-weight:700}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #333;border-radius:10px;background:#121212;color:#fff}
+label{font-size:12px;color:#ccc;display:block;margin:9px 0}label input{width:auto}
+.red,.blue,.goldbtn{width:100%;padding:13px;color:#fff;font-weight:900;font-size:15px;margin-top:7px;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.stat{padding:16px;text-align:center;color:#aaa}.stat b{font-size:19px;color:#fff;display:block}
+#adBox{display:none;padding:18px;text-align:center;border-bottom:1px solid #333}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;display:flex;justify-content:space-around;align-items:center;padding:10px 20px 14px;z-index:30}
+nav button{color:#fff;font-size:26px}nav img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+#plusMenu{display:none;position:fixed;left:0;right:0;bottom:64px;background:#181818;z-index:40;padding:10px 14px;border-top:1px solid #333}
+#plusMenu button{display:block;width:100%;text-align:left;color:#fff;font-size:16px;font-weight:700;padding:15px 4px;border-bottom:1px solid #272727}
+.small{font-size:11px;color:#aaa}
 </style></head><body>
-<header><div class="top">
-<img class="logoimg" src="logo.jpg" onerror="this.src='logo.png'">
-<div class="logo">DKC GLOBAL <span>NETWORKS</span></div><div class="sp"></div>
-<button class="join" onclick="show('Member')">Join</button>
-<button class="owner" onclick="ownerLogin()">👑 Owner</button>
-<div class="icon">🔔</div></div>
-<div class="search"><input id="q" placeholder="🔍 Search videos, jobs, music, live..." oninput="searchVideos()"><button onclick="searchVideos()">⌕</button></div>
-<div class="chips" id="chips"></div></header>
-<div class="ticker">DKC GLOBAL • Earn Money • Jobs • Business • Advertise • Paid Promotion</div>
+<header><div class="top"><span class="playlogo">▶</span><div class="logo">DKC GLOBAL</div>
+<div class="sp"></div>
+<button class="cntr" onclick="ownerLogin()">cntr</button>
+<div class="icon">🔔<span class="badge">9+</span></div>
+<div class="icon" onclick="toggleSearch()">⌕</div></div>
+<div class="search" id="searchBox"><input id="q" placeholder="Search DKC GLOBAL" oninput="searchVideos()"><button>⌕</button></div>
+<div class="tabs"><span onclick="togglePlus()">+</span>
+<span class="on" onclick="show('Home')">Home</span><span onclick="show('You')">Subs</span>
+<span onclick="show('Home')">Music</span><span onclick="show('Live')">Podcasts</span>
+<span onclick="show('Reels')">Posts</span><span onclick="show('More')">More</span></div></header>
 
 <section class="page on" id="pHome">
 <div id="playerWrap" style="display:none">
-<div id="adBox"><p>📢 ADVERTISEMENT</p><b>Your Business Here on DKC GLOBAL</b>
-<p>Paid Promotion • Reach worldwide audience</p>
-<button id="skipAd" onclick="skipAd()">Skip Ad in <span id="adTime">5</span></button></div>
+<div id="adBox"><p>Advertisement</p><b>Your Business Here on DKC GLOBAL</b>
+<p>Paid Promotion</p><button onclick="skipAd()">Skip Ad <span id="adTime">5</span></button></div>
 <video id="player" class="main" controls playsinline></video>
-<div id="now"></div><div class="views"><span id="viewCount">0</span> views • DKC GLOBAL</div>
+<div id="now"></div><div class="views"><span id="viewCount">0</span> views</div>
 <div class="channel"><img class="ava" src="logo.jpg" onerror="this.src='logo.png'">
-<div><b>DKC GLOBAL NETWORKS ✓</b><p>Jobs • Business • Opportunities</p></div>
+<div><b>@kingadaniel9837</b><p>DKC GLOBAL NETWORKS</p></div>
 <button class="joinbtn" onclick="show('Member')">Join</button>
-<button class="sub" onclick="this.textContent='Subscribed ✓'">Subscribe</button></div>
-<div class="act"><button onclick="like()">👍 <span id="likes">0</span></button><button>👎</button>
-<button onclick="shareApp()">↗ Share</button><button>⬇ Download</button><button>💾 Save</button>
-<button onclick="show('Earn')">💰 Earn</button><button onclick="reportItem()">🚩 Report</button>
-<button onclick="alert('Blocked')">🚫 Block</button></div>
+<button class="sub" onclick="this.textContent='Subscribed'">Subscribe</button></div>
+<div class="act"><button onclick="like()">👍 <span id="likes">0</span></button>
+<button onclick="shareApp()">Share</button><button>Download</button>
+<button onclick="show('Earn')">Earn</button><button onclick="reportItem()">Report</button></div>
 <div class="box"><b>Comments</b><div id="comments"></div>
 <input id="comment" placeholder="Add a respectful comment...">
-<button class="blue" onclick="addComment()">Comment</button>
-<p class="small">Auto-filter ON. Scams and unhealthy content blocked.</p></div></div>
-<h2>⚡ Shorts</h2><div class="shortsrow" id="shortsRow"></div>
-<div id="feed" style="margin-top:18px"></div>
-<h2>🎵 Music</h2><div class="box"><audio id="audio" controls style="width:100%"></audio>
-<p onclick="song(1)">▶ DKC Hit 1</p><p onclick="song(2)">▶ DKC Hit 2</p></div>
-<h2>📰 Trending News</h2><div id="news"><div class="box">Loading news...</div></div>
-<h2>🎬 Episodes</h2><div class="box"><b>Season 1</b><p>Episode 1 • Episode 2 • Episode 3</p></div></section>
+<button class="blue" onclick="addComment()">Comment</button></div></div>
+<div id="feed"></div>
+<h2>Shorts</h2><div class="shortsrow" id="shortsRow"></div>
+<h2>Music</h2><div class="box"><audio id="audio" controls style="width:100%"></audio>
+<p onclick="song(1)">▶ WAKE UP! Kinga Daniel</p></div>
+<h2>News</h2><div id="news"><div class="box">Loading...</div></div></section>
 
-<section class="page" id="pShorts"><h2>⚡ Shorts</h2><div id="shorts"></div></section>
-<section class="page" id="pLive"><h2>📡 Live</h2><div class="box"><b>🔴 DKC LIVE</b><p>Monitored by Dan. Respect community rules.</p><button class="red" onclick="play(0)">Watch Live</button></div></section>
+<section class="page" id="pShorts"><h2>Shorts</h2><div id="shorts"></div></section>
+<section class="page" id="pLive"><h2>Live / Podcasts</h2><div class="box"><b>DKC LIVE</b><p>Monitored by Dan.</p><button class="red" onclick="play(0)">Watch Live</button></div></section>
 
-<section class="page" id="pCreate"><h2>+ Create & Earn</h2><div class="box">
+<section class="page" id="pCreate"><h2>Create & Earn</h2><div class="box">
 <input id="ut" placeholder="Video title"><input id="ul" placeholder="Paste video link">
-<label><input type="checkbox" id="rights"> I own this content or have permission. I accept copyright rules.</label>
-<label><input type="checkbox" id="rules"> No hate, scams, violence, nudity or copyright theft.</label>
+<label><input type="checkbox" id="rights"> I own this content or have permission.</label>
+<label><input type="checkbox" id="rules"> No hate, scams, violence, nudity, copyright theft.</label>
 <button class="red" onclick="upload()">Upload for Approval</button>
-<p>💰 You earn <b id="splitText">70%</b> of ad money. DKC keeps 30%.</p></div>
-<h2>📢 Paid Promotion / Advertise</h2><div class="box">
-<input placeholder="Business name"><textarea placeholder="Your advert"></textarea>
-<select><option>Promotion $5 - 1 day</option><option>Promotion $20 - 7 days</option><option>Promotion $50 - 30 days</option></select>
-<button class="goldbtn" onclick="alert('Promotion sent to Dan for approval and payment')">🚀 Promote My Business</button></div></section>
+<p>Earn <b id="splitText">70%</b> ad money.</p></div></section>
 
-<section class="page" id="pReels"><h2>🎬 Reels</h2><div id="reels"></div></section>
+<section class="page" id="pReels"><h2>Posts</h2><div id="reels"></div></section>
 
-<section class="page" id="pMember"><h2>⭐ Membership & Subscription</h2>
-<div class="box plan"><b>FREE</b><div class="price">$0</div><p>Watch with ads • Upload • Earn 70%</p>
-<button class="blue" onclick="show('Account')">Create Free Account</button></div>
-<div class="box plan gold"><b>DKC PREMIUM ⭐</b><div class="price">$4.99<span class="small">/month</span></div>
-<p>✅ No ads<br>✅ Download videos<br>✅ Premium badge<br>✅ Priority support</p>
-<button class="goldbtn" onclick="subscribe('Premium $4.99')">Subscribe Premium</button></div>
-<div class="box plan"><b>DKC MEMBER 👑</b><div class="price">$9.99<span class="small">/month</span></div>
-<p>✅ Everything in Premium<br>✅ Member badge<br>✅ Earn 80% ad money<br>✅ Free promotion monthly</p>
-<button class="blue" onclick="subscribe('Member $9.99')">Join Membership</button></div>
-<p class="small" style="padding:0 12px" id="subMsg"></p></section>
+<section class="page" id="pMore"><h2>More</h2>
+<div class="box"><b>DKC GLOBAL • Earn Money • Jobs • Business • Advertise • Paid Promotion</b></div>
+<div class="box"><button class="blue" onclick="show('Create')">Advertise With Us</button>
+<button class="blue" onclick="show('Member')">Membership / Subscription</button>
+<button class="blue" onclick="show('Earn')">Earn Money</button>
+<button class="blue" onclick="show('Account')">Create Account</button>
+<button class="blue" onclick="ownerLogin()">cntr</button></div>
+<h2>Paid Promotion</h2><div class="box"><input placeholder="Business name">
+<textarea placeholder="Your advert"></textarea>
+<select><option>$5 - 1 day</option><option>$20 - 7 days</option><option>$50 - 30 days</option></select>
+<button class="goldbtn" onclick="alert('Sent to Dan')">Promote My Business</button></div></section>
 
-<section class="page" id="pEarn"><h2>💰 Make Money on DKC</h2>
-<div class="grid"><div class="stat"><b>70%</b>Creator Share</div><div class="stat"><b>30%</b>DKC Share</div>
-<div class="stat"><b>$0.00</b>Your Earnings</div><div class="stat"><b>$10</b>Minimum Withdraw</div></div>
-<div class="box"><b>How you earn</b><p>1. Create account<br>2. Upload original videos<br>3. Ads play on your videos<br>4. You get 70%, Members get 80%<br>5. Withdraw to mobile money / bank</p>
-<button class="goldbtn" onclick="show('Create')">Start Earning</button></div>
-<div class="box"><b>🛡️ Anti-Scam Protection</b><p>DKC never asks for your password. Never pay strangers. Only pay inside DKC. Report scams, Dan blocks them.</p></div></section>
+<section class="page" id="pMember"><h2>Membership</h2>
+<div class="box"><b>FREE</b><div class="price">$0</div><p>Ads • Upload • Earn 70%</p>
+<button class="blue" onclick="show('Account')">Create Account</button></div>
+<div class="box"><b>PREMIUM</b><div class="price">$4.99/month</div><p>No ads • Downloads</p>
+<button class="goldbtn" onclick="subscribe('Premium')">Subscribe</button></div>
+<div class="box"><b>MEMBER</b><div class="price">$9.99/month</div><p>Earn 80%</p>
+<button class="blue" onclick="subscribe('Member')">Join Membership</button></div>
+<p class="small" style="padding:0 14px" id="subMsg"></p></section>
 
-<section class="page" id="pAccount"><h2>Create your account</h2><div class="box">
+<section class="page" id="pEarn"><h2>Earn Money</h2>
+<div class="grid"><div class="stat"><b>70%</b>Creator</div><div class="stat"><b>30%</b>DKC</div>
+<div class="stat"><b>$0.00</b>Earnings</div><div class="stat"><b>$10</b>Withdraw</div></div>
+<div class="box"><p>Upload original videos, ads play, earn 70%. Members 80%.</p>
+<button class="goldbtn" onclick="show('Create')">Start Earning</button></div></section>
+
+<section class="page" id="pAccount"><h2>Create account</h2><div class="box">
 <input id="aname" placeholder="Full name"><input id="aemail" placeholder="Email or phone">
-<input id="apass" type="password" placeholder="Create password"><input placeholder="Country">
-<label><input type="checkbox" id="age"> I am 13+ or have parent permission.</label>
-<label><input type="checkbox" id="terms"> I agree to Terms, Privacy, Community Rules, Copyright Policy.</label>
-<label><input type="checkbox" id="perm"> I allow DKC to monitor, filter, remove content and block rule breakers.</label>
-<button class="blue" onclick="createAccount()">✅ Create Account</button>
-<button class="red">Login</button><p id="accMsg"></p></div>
-<div class="box"><b>📜 Terms, Rights & Guidance to avoid ban</b>
-<p>Upload only content you own or have permission for. No copyright theft, hate, harassment, violence, scams, spam, nudity or dangerous/unhealthy information. DKC can filter, hide, remove content and suspend accounts. Copyright owners can send DMCA requests to Dan. Users are responsible for their posts. Dan is owner and final moderator.</p></div></section>
+<input id="apass" type="password" placeholder="Password"><input placeholder="Country">
+<label><input type="checkbox" id="age"> I am 13+ or parent permission.</label>
+<label><input type="checkbox" id="terms"> I agree Terms, Privacy, Rules, Copyright.</label>
+<label><input type="checkbox" id="perm"> DKC can monitor, filter, block rule breakers.</label>
+<button class="blue" onclick="createAccount()">Create Account</button><p id="accMsg"></p></div>
+<div class="box"><b>Rules</b><p>Own content only. No copyright theft, hate, scams, spam, nudity, violence. Dan is owner.</p></div></section>
 
-<section class="page" id="pOwner"><h2>👑 Owner Full Control - Dan</h2>
-<div class="box"><b>💰 Money Sharing %</b><p>Creator %</p><input id="creatorPct" type="number" value="70">
-<p>DKC %</p><input id="dkcPct" type="number" value="30">
-<button class="goldbtn" onclick="saveSplit()">Save Percentage</button></div>
-<div class="box"><b>⭐ Subscription Prices</b><input value="4.99"><input value="9.99"><button class="red">Save Prices</button></div>
-<h2>🛡️ Monitoring</h2><div class="box" id="monitor"></div>
-<h2>⚙️ All Settings</h2><div class="box" id="settings"></div>
-<div class="box"><b>Add Source / Ad</b><input placeholder="Paste source or advert link">
-<button class="red" onclick="alert('Saved by Owner')">Save</button></div></section>
+<section class="page" id="pOwner"><h2>cntr - Dan</h2>
+<div class="box"><b>Money Sharing %</b><input id="creatorPct" type="number" value="70">
+<input id="dkcPct" type="number" value="30"><button class="goldbtn" onclick="saveSplit()">Save %</button></div>
+<h2>Monitoring</h2><div class="box" id="monitor"></div>
+<h2>Settings</h2><div class="box" id="settings"></div></section>
 
-<section class="page" id="pYou"><h2>You</h2>
-<div class="box"><div class="channel" style="padding:0"><img class="ava" style="width:56px;height:56px" src="logo.jpg" onerror="this.src='logo.png'">
-<div><b id="profileName" style="font-size:16px">Dan KC Global Networks</b><p>@DKCGLOBAL • Founder 👑</p></div></div>
-<p>Connecting people to jobs, business and opportunities worldwide.</p>
+<section class="page" id="pYou"><h2>You</h2><div class="box">
+<div class="channel" style="padding:0"><img class="ava" style="width:56px;height:56px" src="logo.jpg" onerror="this.src='logo.png'">
+<div><b id="profileName">Dan KC Global Networks</b><p>@kingadaniel9837</p></div></div>
 <button class="blue" onclick="show('Account')">Create Account / Login</button>
-<button class="goldbtn" onclick="show('Member')">⭐ Join Membership</button>
-<button class="red" onclick="ownerLogin()">👑 Owner Control</button></div>
-<h2>💰 Wallet</h2><div class="grid">
-<div class="stat"><b>$0.00</b>Balance</div><div class="stat"><b>$0.00</b>Ad Earnings</div>
-<div class="stat"><b id="views">0</b>Views</div><div class="stat"><b>70%</b>Your Share</div></div>
-<div class="box"><button class="red" onclick="show('Earn')">Withdraw / Earn More</button></div>
-<h2>⚙️ Settings</h2><div class="box" id="appset"></div>
-<h2>💼 Jobs</h2><div class="box"><b>Jobs worldwide</b><p>Monitored jobs, business and opportunities.</p></div>
-<div class="box"><p onclick="show('Account')">Terms • Privacy • Community Rules • Copyright / DMCA • Support • About</p></div></section>
+<button class="blue" onclick="show('Member')">Join Membership</button>
+<button class="blue" onclick="ownerLogin()">cntr</button></div>
+<div class="grid"><div class="stat"><b>$0.00</b>Wallet</div><div class="stat"><b id="views">0</b>Views</div></div>
+<h2>Settings</h2><div class="box" id="appset"></div></section>
 
-<nav><button onclick="show('Home')"><b>⌂</b>Home</button>
-<button onclick="show('Shorts')"><b style="color:#ffd400">⚡</b>Shorts</button>
-<button onclick="show('Live')"><b>📡</b>Live</button>
-<button onclick="show('Create')"><b class="plus">+</b></button>
-<button onclick="show('Earn')"><b>💰</b>Earn</button>
-<button onclick="show('You')"><b style="color:#3ea6ff">👤</b>You</button></nav>
-
-<button id="installBtn" style="display:none;position:fixed;bottom:82px;right:12px;z-index:99;background:#ffd400;color:#000;border:0;border-radius:22px;padding:13px 18px;font-weight:900;box-shadow:0 4px 16px #000">⬇️ Download App</button>
+<div id="plusMenu">
+<button onclick="hidePlus();show('Member')">Join</button>
+<button onclick="hidePlus();show('Create')">Upload Video</button>
+<button onclick="hidePlus();show('More')">Advertise</button>
+<button onclick="hidePlus();show('Live')">Go Live</button>
+<button onclick="hidePlus();show('Account')">Create Account</button>
+</div>
+<nav><button onclick="show('Home')">⌂</button>
+<button onclick="show('Shorts')">⚡</button>
+<button onclick="togglePlus()">⊕</button>
+<button onclick="show('You')"><img src="logo.jpg" onerror="this.src='logo.png'"></button></nav>
+<button id="installBtn" style="display:none;position:fixed;bottom:76px;right:12px;z-index:99;color:#fff;font-weight:900">Download App</button>
 
 <script>
 const B='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/';
-let V=[['Big Buck Bunny - Full Movie','BigBuckBunny','Movies','9:56'],['Sintel - Fantasy Movie','Sintel','Movies','14:48'],
-['Tears of Steel - Sci-Fi Movie','TearsOfSteel','Movies','12:14'],['Elephants Dream - Full Movie','ElephantsDream','Movies','10:53'],
-['DKC Music Video','ForBiggerFun','Music','1:00'],['DKC Short','ForBiggerBlazes','Shorts','0:15']],
-likes=0,views=0,reports=0,pendingVideo=null,adTimer=null,isPremium=localStorage.getItem('dkcPremium')=='1';
-const BAD=['fuck','shit','bitch','kill you','scam','free money','porn','nude'];
+let V=[['WAKE UP! (Composed by Kinga Daniel)','ForBiggerFun','Music','3:21'],
+['Big Buck Bunny - Full Movie','BigBuckBunny','Movies','9:56'],
+['Sintel - Fantasy Movie','Sintel','Movies','14:48'],
+['Tears of Steel - Sci-Fi','TearsOfSteel','Movies','12:14'],
+['Elephants Dream','ElephantsDream','Movies','10:53'],
+['DKC Short','ForBiggerBlazes','Shorts','0:15']],
+likes=0,views=0,reports=0,pending=null,adTimer=null,isPremium=localStorage.getItem('dkcPremium')=='1';
+const BAD=['fuck','shit','bitch','scam','porn','nude'];
 const clean=t=>!BAD.some(w=>t.toLowerCase().includes(w));
 function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
 document.getElementById('p'+p).classList.add('on');scrollTo(0,0)}
-function ownerLogin(){let pin=prompt('👑 Owner PIN (Dan only)');if(pin=='2026')show('Owner');else alert('⛔ Wrong PIN. Owner only.')}
+function toggleSearch(){searchBox.style.display=searchBox.style.display=='flex'?'none':'flex';q.focus()}
+function togglePlus(){plusMenu.style.display=plusMenu.style.display=='block'?'none':'block'}
+function hidePlus(){plusMenu.style.display='none'}
+function ownerLogin(){prompt('cntr PIN')=='2026'?show('Owner'):alert('Dan only')}
+function sponsored(){return `<div class="vcard" onclick="show('More')">
+<div class="thumbwrap"><img class="thumb" src="${B}images/ForBiggerJoyrides.jpg"><span class="time">Ad</span></div>
+<div class="meta"><h3>Your Business Here | DKC GLOBAL</h3>
+<div class="mrow"><img class="ava" src="logo.jpg" onerror="this.src='logo.png'">
+<div><p>DKC GLOBAL</p><p>Sponsored</p></div><div class="micons"><span>•••</span></div></div></div></div>`}
 function card(v,i){return `<div class="vcard" onclick="play(${i})">
 <div class="thumbwrap"><video class="thumb scrollplay" muted loop playsinline preload="metadata"
-poster="${B}images/${v[1]}.jpg" src="${v[1].startsWith('http')?v[1]:B+v[1]+'.mp4'}"></video>
-<span class="time">${v[3]||''}</span></div>
-<div class="meta"><img class="ava" src="logo.jpg" onerror="this.src='logo.png'">
-<div><h3>${v[0]}</h3><p>DKC GLOBAL NETWORKS ✓<br>${v[2]} • Trending</p></div><div class="dots">⋮</div></div></div>`}
-let autoObs=new IntersectionObserver(es=>{es.forEach(e=>{
-if(e.isIntersecting&&e.intersectionRatio>0.6)e.target.play().catch(()=>{});else e.target.pause()})},{threshold:[0,0.6,1]});
-function draw(list=V){feed.innerHTML=list.map(v=>card(v,V.indexOf(v))).join('');
+poster="${B}images/${v[1]}.jpg" src="${B+v[1]+'.mp4'}"></video><span class="time">${v[3]}</span></div>
+<div class="meta"><h3>${v[0]}</h3><div class="mrow">
+<img class="ava" src="logo.jpg" onerror="this.src='logo.png'">
+<div><p>@kingadaniel9837</p><p>▷ ${8+i*120} &nbsp; ${i?i+' days ago':'23 hr ago'}</p></div>
+<div class="micons"><span>♡</span><span>💬</span><span>🔖</span><span>•••</span></div></div></div></div>`}
+let obs=new IntersectionObserver(es=>es.forEach(e=>{
+e.isIntersecting&&e.intersectionRatio>.6?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:[0,.6,1]});
+function draw(list=V){feed.innerHTML=list.map((v,n)=>card(v,V.indexOf(v))+(n==0?sponsored():'')).join('');
 shorts.innerHTML=V.slice(4).map((v,i)=>card(v,i+4)).join('');reels.innerHTML=V.slice(0,3).map(card).join('');
-shortsRow.innerHTML=V.map((v,i)=>`<div class="short" onclick="play(${i})"><img src="${B}images/${v[1]}.jpg"><p>${v[0]}</p><span>DKC GLOBAL</span></div>`).join('');
-setTimeout(()=>document.querySelectorAll('.scrollplay').forEach(v=>autoObs.observe(v)),100)}
-function searchVideos(){let s=q.value.toLowerCase();show('Home');
-draw(V.filter(v=>v[0].toLowerCase().includes(s)||v[2].toLowerCase().includes(s)))}
-function startVideo(i){player.src=V[i][1].startsWith('http')?V[i][1]:B+V[i][1]+'.mp4';player.play()}
-function play(i){show('Home');playerWrap.style.display='block';now.textContent=V[i][0];pendingVideo=i;
+shortsRow.innerHTML=V.map((v,i)=>`<div class="short" onclick="play(${i})"><img src="${B}images/${v[1]}.jpg"><p>${v[0]}</p><span>@kingadaniel9837</span></div>`).join('');
+setTimeout(()=>document.querySelectorAll('.scrollplay').forEach(v=>obs.observe(v)),100)}
+function searchVideos(){show('Home');draw(V.filter(v=>v[0].toLowerCase().includes(q.value.toLowerCase())))}
+function startVideo(i){player.src=B+V[i][1]+'.mp4';player.play()}
+function play(i){show('Home');playerWrap.style.display='block';now.textContent=V[i][0];pending=i;
 views++;viewCount.textContent=views;document.getElementById('views').textContent=views;scrollTo(0,0);
 if(isPremium){adBox.style.display='none';startVideo(i);return}
-adBox.style.display='block';player.pause();let t=5;adTime.textContent=t;clearInterval(adTimer);
-adTimer=setInterval(()=>{t--;adTime.textContent=Math.max(t,0);if(t<=0){clearInterval(adTimer);skipAd()}},1000)}
-function skipAd(){clearInterval(adTimer);adBox.style.display='none';if(pendingVideo!==null)startVideo(pendingVideo)}
-function subscribe(plan){localStorage.setItem('dkcPremium','1');isPremium=true;
-subMsg.textContent='✅ '+plan+' activated. No ads now.';alert('⭐ Welcome! '+plan)}
-function saveSplit(){let c=+creatorPct.value,d=+dkcPct.value;
-if(c+d!==100)return alert('Creator % + DKC % must = 100');
-splitText.textContent=c+'%';alert('✅ Saved: Creator '+c+'% / DKC '+d+'%')}
+adBox.style.display='block';let t=5;adTime.textContent=t;clearInterval(adTimer);
+adTimer=setInterval(()=>{t--;adTime.textContent=Math.max(t,0);if(t<=0)skipAd()},1000)}
+function skipAd(){clearInterval(adTimer);adBox.style.display='none';if(pending!==null)startVideo(pending)}
+function subscribe(p){localStorage.setItem('dkcPremium','1');isPremium=true;subMsg.textContent=p+' active'}
+function saveSplit(){if(+creatorPct.value+ +dkcPct.value!==100)return alert('Must =100');
+splitText.textContent=creatorPct.value+'%';alert('Saved')}
 function like(){likes++;document.getElementById('likes').textContent=likes}
 function shareApp(){navigator.share?navigator.share({title:'DKC GLOBAL',url:location.href}):alert(location.href)}
 function song(n){audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-'+n+'.mp3';audio.play()}
-function reportItem(){reports++;alert('🚩 Reported to Dan #'+reports);drawMonitor()}
-function addComment(){let t=comment.value.trim();if(!t)return;
-if(!clean(t)){alert('⛔ Filter blocked unhealthy comment');reports++;drawMonitor();return}
-comments.innerHTML+='<p><b>User</b> '+t.replace(/</g,'&lt;')+'</p>';comment.value=''}
-function upload(){if(!ut.value||!ul.value)return alert('Write title and link');
-if(!clean(ut.value))return alert('⛔ Blocked by filter');
-if(!rights.checked||!rules.checked)return alert('Tick permission boxes');
-alert('✅ Sent to Dan. Earn 70% after approval')}
-function createAccount(){if(!aname.value||!aemail.value||!apass.value)return alert('Fill all boxes');
-if(!age.checked||!terms.checked||!perm.checked)return alert('Tick all boxes');
-localStorage.setItem('dkcUser',aname.value);profileName.textContent=aname.value;
-accMsg.textContent='✅ Welcome '+aname.value;alert('✅ Account created')}
-function drawMonitor(){monitor.innerHTML=['🚩 Reports ('+reports+')','💬 Filtered Comments','🎬 Pending Uploads','📢 Ads & Promotion','👥 Users & Members','💰 Payments & Withdraw','©️ Copyright / DMCA','🚫 Blocked / Scammers']
-.map(s=>`<div class="set"><span>${s}</span><span><button>✅ Approve</button> <button>🗑️ Remove</button></span></div>`).join('')}
-settings.innerHTML=['📡 Live','🔗 Sources','👥 Users','✅ Uploads','📢 Ads','💰 Wallet','⭐ Membership','📊 Analytics','🔔 Notifications','🛡️ Auto Filter','🎵 Music','📰 News','💼 Jobs','🛒 Shop']
+function reportItem(){reports++;alert('Reported to Dan');drawMonitor()}
+function addComment(){if(!comment.value.trim())return;if(!clean(comment.value))return alert('Blocked');
+comments.innerHTML+='<p><b>User</b> '+comment.value.replace(/</g,'&lt;')+'</p>';comment.value=''}
+function upload(){if(!ut.value||!ul.value)return alert('Title + link');
+if(!rights.checked||!rules.checked)return alert('Tick boxes');alert('Sent to Dan')}
+function createAccount(){if(!aname.value||!aemail.value||!apass.value)return alert('Fill boxes');
+if(!age.checked||!terms.checked||!perm.checked)return alert('Tick boxes');
+profileName.textContent=aname.value;accMsg.textContent='Welcome '+aname.value}
+function drawMonitor(){monitor.innerHTML=['Reports ('+reports+')','Uploads','Ads','Users','Payments','DMCA','Blocked']
+.map(s=>`<div class="set"><span>${s}</span><span><button>Approve</button> <button>Remove</button></span></div>`).join('')}
+settings.innerHTML=['Live','Sources','Users','Ads','Wallet','Membership','Filter','Music','News','Jobs']
 .map(s=>`<div class="set"><span>${s}</span><button onclick="this.textContent=this.textContent=='ON'?'OFF':'ON'">ON</button></div>`).join('');
-appset.innerHTML=['🔔 Notifications','🌍 Language','🎨 Theme','🔒 Privacy','👤 Account','⬇️ Downloads','🚫 Blocked','❓ Support']
+appset.innerHTML=['Notifications','Language','Privacy','Downloads','Support']
 .map(s=>`<div class="set"><span>${s}</span><button>›</button></div>`).join('');
-['All','🔴 Live','Movies','Sports','Music','News','Jobs','Business','Earn 💰','Premium ⭐'].forEach((c,i)=>{
-let b=document.createElement('button');b.className='chip'+(i?'':' on')+(i==1?' redchip':'');b.textContent=c;
-b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-show(c.includes('Live')?'Live':c.includes('Earn')?'Earn':c.includes('Premium')?'Member':'Home')};chips.appendChild(b)});
 draw();drawMonitor();
-if(localStorage.getItem('dkcUser'))profileName.textContent=localStorage.getItem('dkcUser');
 fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml'))
-.then(r=>r.json()).then(d=>news.innerHTML=d.items.slice(0,5).map(x=>`<div class="box"><b>${x.title}</b></div>`).join(''))
-.catch(()=>news.innerHTML='<div class="box">News loads with internet</div>');
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.style.display='block'});
-installBtn.onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installBtn.style.display='none'}
-else alert('Tap browser menu ⋮ then Install app / Add to Home Screen')};
+.then(r=>r.json()).then(d=>news.innerHTML=d.items.slice(0,5).map(x=>`<div class="box"><b>${x.title}</b></div>`).join('')).catch(()=>{});
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;installBtn.style.display='block'});
+installBtn.onclick=()=>ip?ip.prompt():alert('Menu > Install app');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
