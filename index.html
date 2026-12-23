@@ -1,83 +1,133 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DKC GLOBAL NETWORKS - Music, Videos, News, Jobs</title>
+<title>DKC GLOBAL - DKC GLOBAL NETWORKS</title>
 <meta name="description" content="DKC GLOBAL NETWORKS. Connecting people to music, videos, news, jobs, business and opportunities worldwide.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0b0b0f;color:#fff;padding-bottom:85px}
-header{position:sticky;top:0;background:#0b0b0f;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:9}
-.logo{font-size:21px;font-weight:900}.logo span{color:#e50914}.live{background:#e50914;padding:6px 11px;border-radius:6px;font-weight:bold}
-.ticker{background:#e50914;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold}.ticker div{display:inline-block;animation:m 45s linear infinite}
-@keyframes m{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-.hero{padding:18px 16px;text-align:center}.hero h1{margin:4px;font-size:30px}.hero p{color:#ccc}
-video{width:100%;aspect-ratio:16/9;background:#000}h2{margin:24px 16px 10px}
-.card,.item{background:#17171f;margin:12px 16px;padding:18px;border-radius:16px}.item{border-left:5px solid #e50914}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:78px}
+header{position:sticky;top:0;background:#0f0f0f;display:flex;align-items:center;gap:10px;padding:12px 14px;z-index:9}
+.mark{background:#e50914;color:#fff;font-weight:900;border-radius:8px;padding:7px 8px;font-size:15px}
+.logo{font-size:21px;font-weight:900;letter-spacing:.3px;flex:1}.icon{font-size:24px;position:relative}
+.badge{position:absolute;top:-7px;right:-10px;background:#e50914;font-size:11px;font-weight:bold;border-radius:12px;padding:2px 6px}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:6px 14px 14px;scrollbar-width:none}
+.chip{background:#272727;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:bold;white-space:nowrap;font-size:15px}
+.chip.on{background:#fff;color:#000}.chip.livechip{background:#e50914;color:#fff}
+#playerWrap{display:none;background:#000}video{width:100%;aspect-ratio:16/9;background:#000}
+.feed{padding:0 0 10px}.vcard{margin-bottom:28px;cursor:pointer}
+.thumb{height:215px;position:relative;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(135deg,#3b0a0a,#111 55%,#5c1010)}
+.vcard:nth-child(2) .thumb{background:linear-gradient(135deg,#10233f,#111 55%,#7a1010)}
+.vcard:nth-child(3) .thumb{background:linear-gradient(135deg,#2b1454,#111 55%,#8a5a00)}
+.time{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.85);font-size:13px;font-weight:bold;padding:3px 6px;border-radius:5px}
+.meta{display:flex;gap:12px;padding:12px 14px 0}.avatar{background:#e50914;min-width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.meta h3{margin:1px 0 5px;font-size:17px;line-height:1.25}.meta p{margin:0;color:#aaa;font-size:14px}.dots{margin-left:auto;font-size:22px}
+.page{display:none}.page.on{display:block}h2{margin:18px 14px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.short{height:260px;border-radius:14px;background:linear-gradient(160deg,#e50914,#111);display:flex;align-items:center;justify-content:center;font-size:46px;position:relative}
+.short span{position:absolute;left:10px;bottom:10px;font-size:14px;font-weight:bold}
+.card,.item{background:#1c1c1c;margin:12px 14px;padding:17px;border-radius:16px}.item{border-left:4px solid #e50914}
 input,textarea,button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:12px;font-size:16px}
-button{background:#e50914;color:#fff;font-weight:bold}.google{background:#fff;color:#111}.white{background:#fff;color:#111}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.vid{background:#17171f;border-radius:14px;overflow:hidden;cursor:pointer}
-.thumb{height:115px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(160deg,#e50914,#111)}
-.vid p{font-weight:bold;margin:10px}.vid small{color:#aaa;margin:0 10px 12px;display:block}
-.song{display:flex;justify-content:space-between;background:#17171f;margin:10px 16px;padding:16px;border-radius:14px;cursor:pointer}.song b{color:#e50914}
-audio{width:calc(100% - 32px);margin:10px 16px}small{color:#aaa}a{color:#ff4d4d}
-nav{position:fixed;bottom:0;left:0;right:0;background:#15151c;display:flex;z-index:9}
-nav a{flex:1;color:#fff;text-decoration:none;text-align:center;padding:11px 2px;font-size:12px;font-weight:bold}nav b{color:#e50914;font-size:19px;display:block}
-footer{text-align:center;color:#aaa;padding:25px}
+button{background:#e50914;color:#fff;font-weight:bold}.white{background:#fff;color:#111}
+.song{display:flex;justify-content:space-between;background:#1c1c1c;margin:10px 14px;padding:16px;border-radius:14px;cursor:pointer}.song b{color:#ff3333}
+audio{width:calc(100% - 28px);margin:10px 14px}small{color:#aaa}a{color:#ff4d4d}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;border-top:1px solid #272727;display:flex;z-index:9;padding:7px 0 9px}
+nav button{flex:1;background:none;color:#fff;margin:0;padding:2px;font-size:12px;font-weight:normal}
+nav b{display:block;font-size:23px;line-height:1.1}.plus{border:2px solid #fff;border-radius:50%;width:38px;height:38px;margin:auto;font-size:27px!important}
 </style></head><body>
-<header><div class="logo">DKC <span>GLOBAL NETWORKS</span></div><div class="live">● LIVE</div></header>
-<div class="ticker"><div id="ticker">🔴 DKC GLOBAL NETWORKS • Music • Videos • News • Jobs • Opportunities Worldwide •</div></div>
-<div class="hero"><h1>🌍 DKC GLOBAL <span style="color:#e50914">NETWORKS</span></h1>
-<p>Connecting people to music, videos, news, jobs, business and opportunities worldwide.</p></div>
 
-<video id="player" controls playsinline></video>
-<div class="card"><b id="vtitle">DKC GLOBAL NETWORKS</b><br><small>Home • Videos + Music Videos</small>
-<button class="white" onclick="shareApp()">↗ Share DKC</button></div>
+<header><div class="mark">▶ DKC</div><div class="logo">DKC GLOBAL</div>
+<div class="icon">🔔<span class="badge">9+</span></div><div class="icon" onclick="showPage('search')">🔍</div></header>
 
-<h2 id="home">🔥 Home - Videos & Music Videos</h2><div class="grid" id="videos"></div>
+<div class="chips">
+<button class="chip" onclick="showPage('you')">+</button>
+<button class="chip on" onclick="showPage('home')">Home</button>
+<button class="chip" onclick="showPage('shorts')">Shorts</button>
+<button class="chip" onclick="showPage('reels')">Reels</button>
+<button class="chip livechip" onclick="showPage('live')">📡 Live</button>
+<button class="chip" onclick="showPage('subs')">Subs</button>
+<button class="chip" onclick="showPage('podcasts')">Podcasts</button>
+<button class="chip" onclick="showPage('music')">Music</button>
+<button class="chip" onclick="showPage('news')">Trending News</button>
+<button class="chip" onclick="showPage('you')">Jobs</button>
+</div>
 
-<h2 id="music">🎵 Music - Audios</h2><audio id="audio" controls></audio><div id="songs"></div>
+<div id="playerWrap"><video id="player" controls playsinline></video>
+<div class="meta"><div class="avatar">DKC</div><div><h3 id="vtitle">DKC GLOBAL</h3><p>@DKCGLOBAL • DKC GLOBAL NETWORKS</p></div></div></div>
 
-<h2 id="news">🌍 Trending News</h2><div id="newsbox"><div class="item">Loading news...</div></div>
+<section class="page on" id="page-home"><div class="feed" id="feed"></div></section>
 
-<h2 id="shorts">📱 Shorts</h2><div class="grid" id="shortgrid"></div>
+<section class="page" id="page-shorts"><h2>⚡ Shorts</h2><div class="grid" id="shortgrid"></div></section>
+<section class="page" id="page-reels"><h2>🎬 Reels</h2><div class="grid" id="reelgrid"></div></section>
 
-<div class="card" id="authBox"><h2>Join DKC GLOBAL NETWORKS</h2>
+<section class="page" id="page-live"><h2>📡 Live</h2>
+<div class="vcard" onclick="playV(0)"><div class="thumb">📡<div class="time">LIVE</div></div>
+<div class="meta"><div class="avatar">DKC</div><div><h3>DKC GLOBAL NETWORKS Live</h3><p>@DKCGLOBAL • Live now • News</p></div><div class="dots">⋮</div></div></div></section>
+
+<section class="page" id="page-subs"><h2>Subs</h2><div class="card"><div class="avatar">DKC</div><h3>DKC GLOBAL</h3><p><small>@DKCGLOBAL • DKC GLOBAL NETWORKS</small></p><button onclick="this.textContent='Subscribed ✓'">Subscribe</button></div></section>
+
+<section class="page" id="page-podcasts"><h2>🎙 Podcasts</h2><div id="podcasts"></div></section>
+<section class="page" id="page-music"><h2>🎵 Music</h2><audio id="audio" controls></audio><div id="songs"></div></section>
+<section class="page" id="page-news"><h2>🌍 Trending News</h2><div id="newsbox"><div class="item">Loading news...</div></div></section>
+<section class="page" id="page-search"><h2>🔍 Search DKC GLOBAL</h2><div class="card"><input id="q" placeholder="Search videos..." oninput="drawFeed()"></div><div class="feed" id="searchfeed"></div></section>
+
+<section class="page" id="page-you"><h2>👤 You</h2>
+<div class="card" id="authBox"><h3>Join DKC GLOBAL NETWORKS</h3>
 <input id="name" placeholder="Your full name"><input id="email" type="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="register()">Create Account</button><button onclick="login()">Login</button>
-<button class="google" onclick="googleLogin()">Continue with Google</button><p id="msg"></p></div>
+<button class="white" onclick="googleLogin()">Continue with Google</button><p id="msg"></p></div>
 
 <div id="app" style="display:none">
-<div class="card" id="profile"><h2>👤 My Profile</h2><p id="userInfo"></p>
+<div class="card"><div class="avatar">DKC</div><h3>My Profile</h3><p id="userInfo"></p>
 <input id="pName" placeholder="Full name"><input id="pCountry" placeholder="Country / City">
 <input id="pPhone" placeholder="Phone / WhatsApp"><textarea id="pBio" placeholder="About me / my skills"></textarea>
 <button onclick="saveProfile()">Save Profile</button><p id="pMsg"></p><button class="white" onclick="logout()">Logout</button></div>
 
-<div class="card"><h2>💬 Community Posts</h2><textarea id="postText" placeholder="Write a post..."></textarea>
+<div class="card"><h3>💬 Community Posts</h3><textarea id="postText" placeholder="Write a post..."></textarea>
 <button onclick="addPost()">Post</button><div id="posts">Loading...</div></div>
 
-<div class="card" id="jobsSec"><h2>💼 Jobs & Opportunities</h2>
+<div class="card"><h3>💼 Jobs & Opportunities</h3>
 <input id="jTitle" placeholder="Job title"><input id="jCompany" placeholder="Company">
 <input id="jPlace" placeholder="Location"><input id="jLink" placeholder="Apply link">
 <textarea id="jDesc" placeholder="Job description"></textarea>
 <button onclick="addJob()">Publish Job</button><div id="jobs">Loading...</div></div>
-</div>
+</div></section>
 
-<footer>© 2026 DKC GLOBAL NETWORKS<br>Music • Videos • News • Jobs • Opportunities</footer>
-<nav><a href="#home"><b>⌂</b>Home</a><a href="#music"><b>🎵</b>Music</a><a href="#news"><b>🌍</b>News</a><a href="#shorts"><b>📱</b>Shorts</a><a href="#profile"><b>👤</b>Profile</a></nav>
+<nav>
+<button onclick="showPage('home')"><b>⌂</b>Home</button>
+<button onclick="showPage('shorts')"><b>⚡</b>Shorts</button>
+<button onclick="showPage('live')"><b>📡</b>Live</button>
+<button onclick="showPage('you')"><b class="plus">+</b></button>
+<button onclick="showPage('reels')"><b>🎬</b>Reels</button>
+<button onclick="showPage('you')"><b>◉</b>You</button>
+</nav>
 
 <script>
 var V="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/";
-var vids=[["DKC Music Video 1","Music Videos",V+"ForBiggerFun.mp4"],["DKC Music Video 2","Music Videos",V+"ForBiggerJoyrides.mp4"],["Big Buck Bunny","Videos",V+"BigBuckBunny.mp4"],["Sintel","Videos",V+"Sintel.mp4"],["Tears of Steel","Videos",V+"TearsOfSteel.mp4"],["DKC Trending","Trending",V+"ForBiggerBlazes.mp4"]];
-function playV(i){var p=document.getElementById("player");p.src=vids[i][2];p.play();document.getElementById("vtitle").textContent=vids[i][0];window.scrollTo(0,300)}
-function cards(id){document.getElementById(id).innerHTML=vids.map(function(v,i){return '<div class="vid" onclick="playV('+i+')"><div class="thumb">▶</div><p>'+v[0]+'</p><small>'+v[1]+' • DKC GLOBAL NETWORKS</small></div>'}).join("")}
-cards("videos");cards("shortgrid");document.getElementById("player").src=vids[0][2];
+var vids=[
+["The Last Kingdom - DKC GLOBAL NETWORKS","1.2M views","Movies","9:56",V+"ForBiggerFun.mp4"],
+["DKC Music Video - Global Hit","850K views","Music Videos","4:20",V+"ForBiggerJoyrides.mp4"],
+["Big Buck Bunny - Full Movie","2.1M views","Movies","9:56",V+"BigBuckBunny.mp4"],
+["Sintel - Fantasy Movie","980K views","Movies","14:48",V+"Sintel.mp4"],
+["Tears of Steel - Sci-Fi","760K views","Trending","12:14",V+"TearsOfSteel.mp4"]];
+function showPage(p){document.querySelectorAll(".page").forEach(function(x){x.classList.remove("on")});
+document.getElementById("page-"+p).classList.add("on");window.scrollTo(0,0);if(p=="news")loadNews()}
+function playV(i){document.getElementById("playerWrap").style.display="block";var p=document.getElementById("player");
+p.src=vids[i][4];p.play();document.getElementById("vtitle").textContent=vids[i][0];window.scrollTo(0,110)}
+function card(v,i){return '<div class="vcard" onclick="playV('+i+')"><div class="thumb">▶<div class="time">'+v[3]+'</div></div><div class="meta"><div class="avatar">DKC</div><div><h3>'+v[0]+'</h3><p>@DKCGLOBAL • '+v[1]+' • '+v[2]+'</p></div><div class="dots">⋮</div></div></div>'}
+function drawFeed(){var q=(document.getElementById("q").value||"").toLowerCase();
+var h=vids.map(card).join("");document.getElementById("feed").innerHTML=h;
+document.getElementById("searchfeed").innerHTML=vids.map(function(v,i){return v[0].toLowerCase().includes(q)?card(v,i):""}).join("")}
+drawFeed();
+var sh=vids.map(function(v,i){return '<div class="short" onclick="playV('+i+')">⚡<span>'+v[0]+'</span></div>'}).join("");
+document.getElementById("shortgrid").innerHTML=sh;document.getElementById("reelgrid").innerHTML=sh;
 document.getElementById("songs").innerHTML=[1,2,3,4,5].map(function(n){return '<div class="song" onclick="playSong('+n+')"><strong>DKC Hit '+n+'</strong><b>▶ Play Audio</b></div>'}).join("");
+document.getElementById("podcasts").innerHTML=[1,2,3].map(function(n){return '<div class="song" onclick="playSong('+n+')"><strong>DKC Podcast '+n+'</strong><b>▶ Play</b></div>'}).join("");
 function playSong(n){var a=document.getElementById("audio");a.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+n+".mp3";a.play()}
-function shareApp(){if(navigator.share)navigator.share({title:"DKC GLOBAL NETWORKS",url:location.href});else alert(location.href)}
-fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://feeds.bbci.co.uk/news/world/rss.xml")).then(function(r){return r.json()}).then(function(d){
-document.getElementById("newsbox").innerHTML=d.items.slice(0,8).map(function(x){return '<div class="item"><small style="color:#f5c542">DKC TRENDING NEWS</small><p><b>'+x.title+'</b></p></div>'}).join("");
-document.getElementById("ticker").textContent="🔴 "+d.items.slice(0,5).map(function(x){return x.title}).join("  •  ");
-}).catch(function(){});
+var newsDone=false;
+function loadNews(){if(newsDone)return;newsDone=true;
+fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://feeds.bbci.co.uk/news/world/rss.xml"))
+.then(function(r){return r.json()}).then(function(d){
+document.getElementById("newsbox").innerHTML=d.items.slice(0,10).map(function(x){return '<div class="item"><small>DKC TRENDING NEWS</small><p><b>'+x.title+'</b></p></div>'}).join("")})
+.catch(function(){document.getElementById("newsbox").innerHTML='<div class="item">News will load with internet</div>'})}
 </script>
 
 <script type="module">
