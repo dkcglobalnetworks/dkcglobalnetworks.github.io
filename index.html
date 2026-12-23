@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DKC Global Networks</title>
+<style>
+body{margin:0;font-family:Arial;background:#07111f;color:white;text-align:center}
+header{padding:50px 20px;background:linear-gradient(135deg,#0b2a5b,#00a6ff)}
+h1{font-size:42px;margin:0} h2{color:#00c2ff}
+.card{background:#10233f;margin:20px;padding:25px;border-radius:18px}
+input,button{width:90%;max-width:350px;padding:15px;margin:8px;border:0;border-radius:12px;font-size:16px}
+button{background:#00a6ff;color:white;font-weight:bold}
+.google{background:white;color:#111}
+#msg{color:#7dff9a;padding:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 DKC GLOBAL</h1>
+<p>Networks • Opportunities • Community</p>
+</header>
+<div class="card" id="authBox">
+<h2>Join DKC Global</h2>
+<input id="name" placeholder="Your full name">
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="register()">Create Account</button>
+<button onclick="login()">Login</button>
+<button class="google" onclick="googleLogin()">Continue with Google</button>
+<p id="msg"></p>
+</div>
+<div class="card" id="home" style="display:none">
+<h2>Welcome 🎉</h2>
+<p id="userInfo"></p>
+<button onclick="logout()">Logout</button>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={
+apiKey:"AIzaSyDzn1oYziHeN-4kkTjmoJCZqNbgTiwFwa8",
+authDomain:"dkc-global.firebaseapp.com",
+projectId:"dkc-global",
+storageBucket:"dkc-global.firebasestorage.app",
+messagingSenderId:"122744000738",
+appId:"1:122744000738:web:956f45d34f352d3c28cebb",
+measurementId:"G-NLJPK1CNBV"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+async function save(u){await setDoc(doc(db,"users",u.uid),{name:$("name").value||u.displayName||"",email:u.email,created:new Date().toISOString()},{merge:true});}
+window.register=async()=>{try{let r=await createUserWithEmailAndPassword(auth,$("email").value,$("pass").value);await save(r.user);$("msg").textContent="Account created!"}catch(e){$("msg").textContent=e.message}};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("pass").value)}catch(e){$("msg").textContent=e.message}};
+window.googleLogin=async()=>{try{let r=await signInWithPopup(auth,new GoogleAuthProvider());await save(r.user)}catch(e){$("msg").textContent=e.message}};
+window.logout=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{$("authBox").style.display=u?"none":"block";$("home").style.display=u?"block":"none";if(u)$("userInfo").textContent=u.email;});
+</script>
+</body>
+</html>
