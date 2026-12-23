@@ -30,7 +30,6 @@ nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:bloc
 <div class="ic">📡<span class="badge">LIVE</span></div><div class="ic">🔔</div><div class="ic">⌕</div></div>
 <div class="chips" id="chips"></div></header>
 <div class="ticker">🔴 DKC GLOBAL • Jobs • Business • Opportunities Worldwide • Advertise With Us</div>
-
 <section class="page on" id="pHome">
 <div id="playerWrap" style="display:none"><video id="player" controls playsinline></video><div id="now"></div>
 <div class="act"><button onclick="like()">❤️ <span id="likes">0</span></button><button>Follow</button><button onclick="shareApp()">Share</button><button>Save</button></div></div>
@@ -39,7 +38,6 @@ nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:bloc
 <h2>📰 Trending News</h2><div id="news"><div class="box">Loading news...</div></div>
 <h2>🎬 Episodes</h2><div class="box"><b>Season 1</b><p>Episode 1 • Episode 2 • Episode 3</p></div>
 </section>
-
 <section class="page" id="pShorts"><h2>⚡ Shorts</h2><div id="shorts"></div></section>
 <section class="page" id="pLive"><h2>📡 Live</h2><div class="box"><b>🔴 DKC LIVE</b><p>Live sources connected by Dan, controller.</p><button class="red" onclick="play(0)">Watch Live</button></div></section>
 <section class="page" id="pCreate"><h2>+ Create / Upload</h2><div class="box">
@@ -48,7 +46,6 @@ nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:bloc
 <h2>📢 Advertise</h2><div class="box"><input placeholder="Business name"><textarea placeholder="Your advert"></textarea>
 <button class="red" onclick="alert('Advert sent to Dan for approval')">Send Advert to Dan</button></div></section>
 <section class="page" id="pReels"><h2>🎬 Reels</h2><div id="reels"></div></section>
-
 <section class="page" id="pYou"><h2>👤 You / Profile</h2>
 <div class="box"><b>Dan KC Global Networks</b><p>Founder of DKC Global Networks. Connecting people to jobs, business and opportunities worldwide.</p></div>
 <h2>💰 Wallet</h2><div class="grid">
@@ -59,7 +56,6 @@ nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:bloc
 <h2>💼 Jobs & Posts</h2><div class="box"><b>Jobs worldwide</b><p>Post job, business and opportunities.</p></div>
 <h2>⭐ Premium & Shop</h2><div class="box"><b>Premium $4.99</b><p>Premium+ $9.99 • Shop • VIP</p></div>
 <div class="box"><p>Login • Support • About • Privacy • Terms • DMCA</p></div></section>
-
 <nav>
 <button onclick="show('Home')"><b>⌂</b>Home</button>
 <button onclick="show('Shorts')"><b style="color:#ffd400">⚡</b>Shorts</button>
@@ -90,8 +86,7 @@ function upload(){if(!ut.value||!ul.value)return alert('Write title and link');
 V.unshift([ut.value,ul.value,'User Upload']);draw();show('Home');alert('Published, waiting Dan approval')}
 ['All','🔴 Live','🎬 Movies','⚽ Sports','🎵 Music','📰 News','Episodes','Jobs'].forEach((c,i)=>{
 let b=document.createElement('button');b.className='chip'+(i==0?' on':'')+(i==1?' redchip':'');b.textContent=c;
-b.onclick=()=>{if(c.includes('Live'))show('Live');else if(c.includes('Music')||c.includes('News')||c=='Episodes'||c=='Jobs')show('Home');else show('Home')};
-chips.appendChild(b)});
+b.onclick=()=>{if(c.includes('Live'))show('Live');else show('Home')};chips.appendChild(b)});
 draw();
 fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml'))
 .then(r=>r.json()).then(d=>news.innerHTML=d.items.slice(0,5).map(x=>`<div class="box"><b>${x.title}</b></div>`).join(''))
