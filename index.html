@@ -1,50 +1,99 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DKC GLOBAL</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:78px}
-header{position:sticky;top:0;background:#0f0f0f;z-index:5;padding:10px 14px 6px}
-.top{display:flex;align-items:center;gap:10px}.logoimg{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
-.logo{font-size:21px;font-weight:900;letter-spacing:-1px}.sp{flex:1}.ic{font-size:23px;position:relative}
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DKC GLOBAL</title><meta name="theme-color" content="#0f0f0f">
+<link rel="manifest" href="manifest.json"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:80px}
+header{position:sticky;top:0;background:#0f0f0f;z-index:5;padding:10px 14px}
+.top{display:flex;align-items:center;gap:10px}.logoimg,.ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
+.logo{font-size:21px;font-weight:900}.sp{flex:1}.ic{font-size:23px;position:relative}
 .badge{position:absolute;top:-7px;right:-11px;background:#e50914;font-size:11px;padding:2px 6px;border-radius:12px}
-.chips{display:flex;gap:9px;overflow-x:auto;padding:12px 2px}.chip{background:#272727;color:#fff;border:0;padding:9px 15px;border-radius:10px;font-weight:700;white-space:nowrap}
-.chip.on{background:#fff;color:#000}.livechip{background:#e50914}
-#playerWrap{display:none;background:#000}video{width:100%;aspect-ratio:16/9;background:#000}
-#now{padding:12px 14px;font-size:18px;font-weight:800}
-.vcard{margin-bottom:28px;cursor:pointer}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
-.meta{display:flex;gap:12px;padding:12px 14px 0}.ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
-.meta h3{margin:1px 0 5px;font-size:17px}.meta p{margin:0;color:#aaa;font-size:14px}
+.ticker{background:#e50914;padding:8px;font-weight:800;white-space:nowrap;overflow:hidden}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:12px 0}.chip{background:#272727;color:#fff;border:0;padding:9px 15px;border-radius:10px;font-weight:700;white-space:nowrap}
+.chip.on{background:#fff;color:#000}.redchip{background:#e50914}
+.page{display:none}.page.on{display:block}h2{margin:20px 14px 10px}
+video{width:100%;aspect-ratio:16/9;background:#000}#now{padding:12px 14px;font-weight:800;font-size:18px}
+.act{display:flex;gap:8px;padding:0 14px 14px}.act button{flex:1;padding:11px;border:0;border-radius:20px;font-weight:800}
+.vcard{margin-bottom:26px}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.meta{display:flex;gap:12px;padding:12px 14px}.meta h3{margin:0 0 5px}.meta p{margin:0;color:#aaa}
+.box{background:#1c1c1c;margin:12px 14px;padding:16px;border-radius:14px}.box p{color:#bbb}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:0;border-radius:10px}
+.red{background:#e50914;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-weight:900}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.stat{background:#1c1c1c;padding:18px;border-radius:14px;text-align:center}.stat b{font-size:24px;color:#ffd400}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;border-top:1px solid #272727;display:flex;justify-content:space-around;padding:8px 2px;z-index:9}
-nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:block;font-size:24px;line-height:1}
+nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:block;font-size:24px}
 .plus{border:2px solid #fff;border-radius:9px;padding:0 7px!important}
 </style></head><body>
 <header><div class="top">
-<img class="logoimg" src="logo.png" onerror="this.src='https://placehold.co/100x100/ffffff/e50914?text=DKC'">
+<img class="logoimg" src="logo.png" onerror="this.src='https://placehold.co/100x100/fff/e50914?text=DKC'">
 <div class="logo">DKC GLOBAL</div><div class="sp"></div>
 <div class="ic">📡<span class="badge">LIVE</span></div><div class="ic">🔔</div><div class="ic">⌕</div></div>
-<div class="chips"><button class="chip on">All</button><button class="chip livechip">🔴 Live</button><button class="chip">🎬 Movies</button><button class="chip">⚽ Sports</button><button class="chip">🎵 Music</button><button class="chip">📰 News</button></div>
-</header>
-<div id="playerWrap"><video id="player" controls playsinline></video><div id="now"></div></div>
-<main id="feed"></main>
+<div class="chips" id="chips"></div></header>
+<div class="ticker">🔴 DKC GLOBAL • Jobs • Business • Opportunities Worldwide • Advertise With Us</div>
+
+<section class="page on" id="pHome">
+<div id="playerWrap" style="display:none"><video id="player" controls playsinline></video><div id="now"></div>
+<div class="act"><button onclick="like()">❤️ <span id="likes">0</span></button><button>Follow</button><button onclick="shareApp()">Share</button><button>Save</button></div></div>
+<div id="feed"></div>
+<h2>🎵 Music - Audios</h2><div class="box"><audio id="audio" controls style="width:100%"></audio><p onclick="song(1)">▶ DKC Hit 1</p><p onclick="song(2)">▶ DKC Hit 2</p><p onclick="song(3)">▶ DKC Hit 3</p></div>
+<h2>📰 Trending News</h2><div id="news"><div class="box">Loading news...</div></div>
+<h2>🎬 Episodes</h2><div class="box"><b>Season 1</b><p>Episode 1 • Episode 2 • Episode 3</p></div>
+</section>
+
+<section class="page" id="pShorts"><h2>⚡ Shorts</h2><div id="shorts"></div></section>
+<section class="page" id="pLive"><h2>📡 Live</h2><div class="box"><b>🔴 DKC LIVE</b><p>Live sources connected by Dan, controller.</p><button class="red" onclick="play(0)">Watch Live</button></div></section>
+<section class="page" id="pCreate"><h2>+ Create / Upload</h2><div class="box">
+<input id="ut" placeholder="Video title"><input id="ul" placeholder="Paste video link">
+<button class="red" onclick="upload()">Publish</button><p>Dan approves uploads.</p></div>
+<h2>📢 Advertise</h2><div class="box"><input placeholder="Business name"><textarea placeholder="Your advert"></textarea>
+<button class="red" onclick="alert('Advert sent to Dan for approval')">Send Advert to Dan</button></div></section>
+<section class="page" id="pReels"><h2>🎬 Reels</h2><div id="reels"></div></section>
+
+<section class="page" id="pYou"><h2>👤 You / Profile</h2>
+<div class="box"><b>Dan KC Global Networks</b><p>Founder of DKC Global Networks. Connecting people to jobs, business and opportunities worldwide.</p></div>
+<h2>💰 Wallet</h2><div class="grid">
+<div class="stat"><b>$0.00</b><br>Balance</div><div class="stat"><b>$0.00</b><br>Ad Earnings</div>
+<div class="stat"><b id="views">0</b><br>Views</div><div class="stat"><b>0</b><br>Followers</div></div>
+<div class="box"><button class="red">Withdraw</button><p>Ads money like YouTube system.</p></div>
+<h2>📊 Dashboard - Controller</h2><div class="box"><p>Users • Uploads • Ads • Analytics location • Sources</p></div>
+<h2>💼 Jobs & Posts</h2><div class="box"><b>Jobs worldwide</b><p>Post job, business and opportunities.</p></div>
+<h2>⭐ Premium & Shop</h2><div class="box"><b>Premium $4.99</b><p>Premium+ $9.99 • Shop • VIP</p></div>
+<div class="box"><p>Login • Support • About • Privacy • Terms • DMCA</p></div></section>
+
 <nav>
-<button><b>⌂</b>Home</button><button><b style="color:#ffd400">⚡</b>Shorts</button>
-<button><b>📡</b>Live</button><button><b class="plus">+</b></button>
-<button><b>🎬</b>Reels</button><button><b style="color:#3ea6ff">👤</b>You</button>
-</nav>
+<button onclick="show('Home')"><b>⌂</b>Home</button>
+<button onclick="show('Shorts')"><b style="color:#ffd400">⚡</b>Shorts</button>
+<button onclick="show('Live')"><b>📡</b>Live</button>
+<button onclick="show('Create')"><b class="plus">+</b></button>
+<button onclick="show('Reels')"><b>🎬</b>Reels</button>
+<button onclick="show('You')"><b style="color:#3ea6ff">👤</b>You</button></nav>
 <script>
 const B='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/';
-const V=[
-['Big Buck Bunny - Full Movie','BigBuckBunny','1.2M views • 2 days ago'],
-['Sintel - Fantasy Movie','Sintel','856K views • 5 days ago'],
-['Tears of Steel - Sci-Fi Movie','TearsOfSteel','642K views • 1 week ago'],
-['Elephants Dream - Full Movie','ElephantsDream','431K views • 2 weeks ago']];
-const feed=document.getElementById('feed');
-V.forEach(v=>{
-let d=document.createElement('div');d.className='vcard';
-d.innerHTML=`<img class="thumb" src="${B}images/${v[1]}.jpg">
-<div class="meta"><img class="ava" src="logo.png" onerror="this.src='https://placehold.co/100x100/ffffff/e50914?text=DKC'">
-<div><h3>${v[0]}</h3><p>DKC GLOBAL NETWORKS ✓<br>${v[2]}</p></div></div>`;
-d.onclick=()=>{let w=document.getElementById('playerWrap'),p=document.getElementById('player');
-w.style.display='block';document.getElementById('now').textContent=v[0];
-p.src=B+v[1]+'.mp4';window.scrollTo({top:0,behavior:'smooth'});p.play()};
-feed.appendChild(d)});
+let V=[['Big Buck Bunny - Full Movie','BigBuckBunny','Movies'],['Sintel - Fantasy Movie','Sintel','Movies'],
+['Tears of Steel - Sci-Fi Movie','TearsOfSteel','Movies'],['Elephants Dream - Full Movie','ElephantsDream','Movies'],
+['DKC Music Video','ForBiggerFun','Music'],['DKC Short','ForBiggerBlazes','Shorts']];
+let likes=0,views=0;
+function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+document.getElementById('p'+p).classList.add('on');window.scrollTo(0,0)}
+function card(v,i){return `<div class="vcard" onclick="play(${i})"><img class="thumb" src="${B}images/${v[1]}.jpg">
+<div class="meta"><img class="ava" src="logo.png" onerror="this.src='https://placehold.co/100x100/fff/e50914?text=DKC'">
+<div><h3>${v[0]}</h3><p>DKC GLOBAL NETWORKS ✓<br>${v[2]}</p></div></div></div>`}
+function draw(){feed.innerHTML=V.map(card).join('');shorts.innerHTML=V.slice(4).map((v,i)=>card(v,i+4)).join('');
+reels.innerHTML=V.slice(0,3).map(card).join('')}
+function play(i){show('Home');playerWrap.style.display='block';now.textContent=V[i][0];
+player.src=V[i][1].startsWith('http')?V[i][1]:B+V[i][1]+'.mp4';views++;document.getElementById('views').textContent=views;
+window.scrollTo(0,0);player.play()}
+function like(){likes++;document.getElementById('likes').textContent=likes}
+function shareApp(){navigator.share?navigator.share({title:'DKC GLOBAL',url:location.href}):alert(location.href)}
+function song(n){audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-'+n+'.mp3';audio.play()}
+function upload(){if(!ut.value||!ul.value)return alert('Write title and link');
+V.unshift([ut.value,ul.value,'User Upload']);draw();show('Home');alert('Published, waiting Dan approval')}
+['All','🔴 Live','🎬 Movies','⚽ Sports','🎵 Music','📰 News','Episodes','Jobs'].forEach((c,i)=>{
+let b=document.createElement('button');b.className='chip'+(i==0?' on':'')+(i==1?' redchip':'');b.textContent=c;
+b.onclick=()=>{if(c.includes('Live'))show('Live');else if(c.includes('Music')||c.includes('News')||c=='Episodes'||c=='Jobs')show('Home');else show('Home')};
+chips.appendChild(b)});
+draw();
+fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml'))
+.then(r=>r.json()).then(d=>news.innerHTML=d.items.slice(0,5).map(x=>`<div class="box"><b>${x.title}</b></div>`).join(''))
+.catch(()=>news.innerHTML='<div class="box">News loads with internet</div>');
 </script></body></html>
