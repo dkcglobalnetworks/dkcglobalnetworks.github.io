@@ -5,12 +5,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:72px;font-size:13px}
 button{background:none!important;color:#fff!important;border:0;cursor:pointer;font-family:Arial}
-header{position:sticky;top:0;background:#0f0f0f;z-index:20;padding:10px 14px 0}
-.top{display:flex;align-items:center;gap:9px}.toplogo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
-.logo{font-size:20px;font-weight:900}.sp{flex:1}.cntr{font-size:21px;font-weight:900}
-.back{font-size:26px;font-weight:900}.icon{font-size:22px;position:relative;margin-left:18px;filter:grayscale(1) brightness(3);cursor:pointer}
-.badge{position:absolute;top:-10px;right:-14px;color:#ff0000;font-size:15px;font-weight:900}
-.searchicon,.refresh{font-size:26px;margin-left:16px;cursor:pointer}
+header{position:sticky;top:0;background:#0f0f0f;z-index:20;padding:10px 12px 0}
+.top{display:flex;align-items:center;gap:8px}.toplogo{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.logo{font-size:17px;font-weight:900;white-space:nowrap}.sp{flex:1}.cntr{font-size:19px;font-weight:900;white-space:nowrap}
+.bellwrap{position:relative;margin-left:16px;cursor:pointer;line-height:1}
+.bell{font-size:28px;filter:grayscale(1) brightness(3)}
+.badge{position:absolute;top:-9px;right:-15px;color:#ff0000;font-size:15px;font-weight:900}
+.searchicon{font-size:30px;margin-left:22px;cursor:pointer;line-height:1;font-weight:700}
 .tabs{display:flex;gap:20px;overflow-x:auto;padding:14px 2px 12px;font-size:15px;font-weight:600;white-space:nowrap;scrollbar-width:none}
 .tabs span{cursor:pointer}.tabs .on{border-bottom:2px solid #fff;padding-bottom:4px}
 .search{display:none;margin:8px 0;border:1px solid #444;border-radius:24px;overflow:hidden}
@@ -49,15 +50,13 @@ nav button span{display:block;font-size:24px;line-height:1.2}
 .song img{width:56px;height:56px;border-radius:8px;object-fit:cover}
 </style></head><body>
 <header><div class="top">
-<button class="back" onclick="goBack()">←</button>
 <img class="toplogo" src="IMG-20261223-WA0098.jpg">
 <div class="logo">DKC GLOBAL</div><div class="sp"></div>
 <button class="cntr" onclick="ownerLogin()">CNTR</button>
-<div class="refresh" onclick="refreshFeed()">↻</div>
-<div class="icon" onclick="show('Alerts')">🔔<span class="badge">9+</span></div>
+<div class="bellwrap" onclick="show('Alerts')"><span class="bell">🔔</span><span class="badge">9+</span></div>
 <div class="searchicon" onclick="toggleSearch()">⌕</div></div>
 <div class="search" id="searchBox"><input id="q" placeholder="Search DKC GLOBAL" oninput="searchVideos()"><button>⌕</button></div>
-<div class="tabs"><span onclick="togglePlus()">+</span>
+<div class="tabs">
 <span class="on" onclick="show('Home')">Home</span><span onclick="show('Subs')">Subs</span>
 <span onclick="show('Music')">Music</span><span onclick="show('News')">News</span>
 <span onclick="show('Live')">Podcasts</span><span onclick="show('Reels')">Posts</span>
@@ -85,8 +84,7 @@ nav button span{display:block;font-size:24px;line-height:1.2}
 <section class="page" id="pMusic"><h2>🎵 Music - Audio</h2>
 <div class="box"><audio id="audio" controls style="width:100%"></audio><p id="nowSong">Choose song</p></div>
 <div id="songs"></div></section>
-<section class="page" id="pNews"><h2>📰 News Trends <button onclick="loadNews()" style="font-size:22px">↻</button></h2>
-<div id="news"><div class="box">Loading...</div></div></section>
+<section class="page" id="pNews"><h2>📰 News Trends</h2><div id="news"><div class="box">Loading...</div></div></section>
 <section class="page" id="pHistory"><h2>🕘 History</h2>
 <div class="box"><p id="histPrivacy">🔒 Private - only you see this</p>
 <button class="blue" onclick="togglePublic()">Make Public / Private</button>
@@ -113,7 +111,6 @@ nav button span{display:block;font-size:24px;line-height:1.2}
 <button class="blue" onclick="show('Music')">🎵 Music Audio</button>
 <button class="blue" onclick="show('News')">📰 News Trends</button>
 <button class="blue" onclick="show('History')">🕘 History</button>
-<button class="blue" onclick="refreshFeed()">↻ Refresh Feed</button>
 <button class="blue" onclick="show('Member')">Membership</button>
 <button class="blue" onclick="show('Earn')">Earn Money</button>
 <button class="blue" onclick="show('Account')">Create Account</button>
@@ -174,19 +171,14 @@ let V=[['WAKE UP! (Composed by Kinga Daniel)','ForBiggerFun','3:21','https://pic
 ['Tears of Steel - Sci-Fi','TearsOfSteel','12:14','https://picsum.photos/seed/dkc4/1280/720',0],
 ['Elephants Dream','ElephantsDream','10:53','https://picsum.photos/seed/dkc5/1280/720',0],
 ['DKC Short','ForBiggerBlazes','0:15','https://picsum.photos/seed/dkc6/1280/720',0]],
-likes=0,views=0,reports=0,pending=null,current=0,adTimer=null,stack=['Home'],
+likes=0,views=0,reports=0,pending=null,current=0,adTimer=null,
 isPremium=localStorage.getItem('dkcPremium')=='1',
 hist=JSON.parse(localStorage.getItem('dkcHist')||'[]'),
 liked=JSON.parse(localStorage.getItem('dkcLiked')||'[]'),
 saved=JSON.parse(localStorage.getItem('dkcSaved')||'[]');
 function saveAll(){localStorage.setItem('dkcHist',JSON.stringify(hist));localStorage.setItem('dkcLiked',JSON.stringify(liked));localStorage.setItem('dkcSaved',JSON.stringify(saved));drawHistory()}
-function show(p){if(stack[stack.length-1]!==p)stack.push(p);
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
 document.getElementById('p'+p).classList.add('on');scrollTo(0,0);if(p=='History')drawHistory()}
-function goBack(){if(stack.length>1)stack.pop();let p=stack[stack.length-1]||'Home';
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
-document.getElementById('p'+p).classList.add('on');scrollTo(0,0)}
-function refreshFeed(){V.sort(()=>Math.random()-.5);draw();loadNews();show('Home');alert('↻ New feed loaded')}
 function toggleSearch(){searchBox.style.display=searchBox.style.display=='flex'?'none':'flex';q.focus()}
 function togglePlus(){plusMenu.style.display=plusMenu.style.display=='block'?'none':'block'}
 function hidePlus(){plusMenu.style.display='none'}
@@ -244,10 +236,9 @@ function drawMonitor(){monitor.innerHTML=['Reports ('+reports+')','Uploads','Ads
 settings.innerHTML=['Live','Sources','Users','Ads','Wallet','Membership','Filter','Music','News','Jobs'].map(s=>`<div class="set"><span>${s}</span><button onclick="this.textContent=this.textContent=='ON'?'OFF':'ON'">ON</button></div>`).join('');
 appset.innerHTML=[['History',"show('History')"],['Music',"show('Music')"],['News',"show('News')"],['Notifications',"show('Alerts')"],['Support',"show('More')"]]
 .map(s=>`<div class="set" onclick="${s[1]}"><span>${s[0]}</span><button>›</button></div>`).join('');
-function loadNews(){news.innerHTML='<div class="box">Loading...</div>';
-fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml'))
+function loadNews(){fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml'))
 .then(r=>r.json()).then(d=>news.innerHTML=d.items.slice(0,10).map(x=>`<div class="box"><b>${x.title}</b><p>${x.pubDate||''}</p></div>`).join(''))
-.catch(()=>news.innerHTML='<div class="box">Tap ↻, needs internet</div>')}
+.catch(()=>news.innerHTML='<div class="box">News needs internet</div>')}
 draw();drawMonitor();drawHistory();loadNews();
 if(localStorage.getItem('dkcHistPublic')=='1')histPrivacy.textContent='🌍 Public - everyone can see';
 </script></body></html>
