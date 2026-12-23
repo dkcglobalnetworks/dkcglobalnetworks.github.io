@@ -1,62 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DKC Global Networks</title>
 <style>
-body{margin:0;font-family:Arial;background:#07111f;color:white;text-align:center}
-header{padding:50px 20px;background:linear-gradient(135deg,#0b2a5b,#00a6ff)}
-h1{font-size:42px;margin:0} h2{color:#00c2ff}
-.card{background:#10233f;margin:20px;padding:25px;border-radius:18px}
-input,button{width:90%;max-width:350px;padding:15px;margin:8px;border:0;border-radius:12px;font-size:16px}
-button{background:#00a6ff;color:white;font-weight:bold}
-.google{background:white;color:#111}
-#msg{color:#7dff9a;padding:10px}
-</style>
-</head>
-<body>
-<header>
-<h1>🌍 DKC GLOBAL</h1>
-<p>Networks • Opportunities • Community</p>
-</header>
-<div class="card" id="authBox">
-<h2>Join DKC Global</h2>
-<input id="name" placeholder="Your full name">
-<input id="email" type="email" placeholder="Email">
+body{margin:0;font-family:Arial;background:#07111f;color:#fff}
+header{padding:40px 20px;text-align:center;background:linear-gradient(135deg,#0b2a5b,#00a6ff)}
+h1{margin:0;font-size:38px}h2{color:#00c2ff}
+.card{background:#10233f;margin:16px;padding:20px;border-radius:18px}
+input,textarea,button{width:92%;padding:14px;margin:7px 0;border:0;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{background:#00a6ff;color:#fff;font-weight:bold}.google{background:#fff;color:#111}
+.item{background:#0a1a30;padding:14px;margin:10px 0;border-radius:12px;text-align:left}
+small{color:#9fc7e8}a{color:#00c2ff}
+</style></head><body>
+<header><h1>🌍 DKC GLOBAL</h1><p>Networks • Opportunities • Community</p></header>
+
+<div class="card" id="authBox"><h2>Join DKC Global</h2>
+<input id="name" placeholder="Your full name"><input id="email" type="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Password">
-<button onclick="register()">Create Account</button>
-<button onclick="login()">Login</button>
-<button class="google" onclick="googleLogin()">Continue with Google</button>
-<p id="msg"></p>
+<button onclick="register()">Create Account</button><button onclick="login()">Login</button>
+<button class="google" onclick="googleLogin()">Continue with Google</button><p id="msg"></p></div>
+
+<div id="app" style="display:none">
+<div class="card"><h2>👤 A. My Profile</h2><p id="userInfo"></p>
+<input id="pName" placeholder="Full name"><input id="pCountry" placeholder="Country / City">
+<input id="pPhone" placeholder="Phone / WhatsApp"><textarea id="pBio" placeholder="About me / my skills"></textarea>
+<button onclick="saveProfile()">Save Profile</button><p id="pMsg"></p>
+<button onclick="logout()">Logout</button></div>
+
+<div class="card"><h2>💬 B. Community Posts</h2>
+<textarea id="postText" placeholder="Write a post..."></textarea>
+<button onclick="addPost()">Post</button><div id="posts">Loading...</div></div>
+
+<div class="card"><h2>💼 C. Jobs & Opportunities</h2>
+<input id="jTitle" placeholder="Job title"><input id="jCompany" placeholder="Company">
+<input id="jPlace" placeholder="Location"><input id="jLink" placeholder="Apply link (https://...)">
+<textarea id="jDesc" placeholder="Job description"></textarea>
+<button onclick="addJob()">Publish Job</button><div id="jobs">Loading...</div></div>
 </div>
-<div class="card" id="home" style="display:none">
-<h2>Welcome 🎉</h2>
-<p id="userInfo"></p>
-<button onclick="logout()">Logout</button>
-</div>
+
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig={
-apiKey:"AIzaSyDzn1oYziHeN-4kkTjmoJCZqNbgTiwFwa8",
-authDomain:"dkc-global.firebaseapp.com",
-projectId:"dkc-global",
-storageBucket:"dkc-global.firebasestorage.app",
-messagingSenderId:"122744000738",
-appId:"1:122744000738:web:956f45d34f352d3c28cebb",
-measurementId:"G-NLJPK1CNBV"
-};
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app), db=getFirestore(app);
-const $=id=>document.getElementById(id);
-async function save(u){await setDoc(doc(db,"users",u.uid),{name:$("name").value||u.displayName||"",email:u.email,created:new Date().toISOString()},{merge:true});}
-window.register=async()=>{try{let r=await createUserWithEmailAndPassword(auth,$("email").value,$("pass").value);await save(r.user);$("msg").textContent="Account created!"}catch(e){$("msg").textContent=e.message}};
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDzn1oYziHeN-4kkTjmoJCZqNbgTiwFwa8",authDomain:"dkc-global.firebaseapp.com",projectId:"dkc-global",storageBucket:"dkc-global.firebasestorage.app",messagingSenderId:"122744000738",appId:"1:122744000738:web:956f45d34f352d3c28cebb",measurementId:"G-NLJPK1CNBV"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$ =id=>document.getElementById(id);
+let me=null;
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+window.register=async()=>{try{let r=await createUserWithEmailAndPassword(auth,$("email").value,$("pass").value);await setDoc(doc(db,"users",r.user.uid),{name:$("name").value,email:r.user.email},{merge:true})}catch(e){$("msg").textContent=e.message}};
 window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("pass").value)}catch(e){$("msg").textContent=e.message}};
-window.googleLogin=async()=>{try{let r=await signInWithPopup(auth,new GoogleAuthProvider());await save(r.user)}catch(e){$("msg").textContent=e.message}};
+window.googleLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("msg").textContent=e.message}};
 window.logout=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{$("authBox").style.display=u?"none":"block";$("home").style.display=u?"block":"none";if(u)$("userInfo").textContent=u.email;});
-</script>
-</body>
-</html>
+window.saveProfile=async()=>{await setDoc(doc(db,"users",me.uid),{name:$("pName").value,country:$("pCountry").value,phone:$("pPhone").value,bio:$("pBio").value,email:me.email},{merge:true});$("pMsg").textContent="✅ Profile saved!"};
+window.addPost=async()=>{if(!$("postText").value)return;await addDoc(collection(db,"posts"),{text:$("postText").value,name:$("pName").value||me.displayName||me.email,email:me.email,created:serverTimestamp()});$("postText").value=""};
+window.addJob=async()=>{if(!$("jTitle").value)return;await addDoc(collection(db,"jobs"),{title:$("jTitle").value,company:$("jCompany").value,place:$("jPlace").value,link:$("jLink").value,desc:$("jDesc").value,by:me.email,created:serverTimestamp()});$("jTitle").value=$("jCompany").value=$("jPlace").value=$("jLink").value=$("jDesc").value=""};
+function load(){
+onSnapshot(query(collection(db,"posts"),orderBy("created","desc")),s=>{$("posts").innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="item"><b>${esc(x.name)}</b><p>${esc(x.text)}</p><small>${esc(x.email)}</small></div>`}).join("")||"No posts yet"});
+onSnapshot(query(collection(db,"jobs"),orderBy("created","desc")),s=>{$("jobs").innerHTML=s.docs.map(d=>{let x=d.data();return `<div class="item"><b>${esc(x.title)}</b><p>${esc(x.company)} • ${esc(x.place)}</p><p>${esc(x.desc)}</p>${x.link?`<a href="${esc(x.link)}" target="_blank">Apply Now</a>`:""}</div>`}).join("")||"No jobs yet"});
+}
+onAuthStateChanged(auth,async u=>{me=u;$("authBox").style.display=u?"none":"block";$("app").style.display=u?"block":"none";
+if(u){$("userInfo").textContent=u.email;let s=await getDoc(doc(db,"users",u.uid));if(s.exists()){let x=s.data();$("pName").value=x.name||u.displayName||"";$("pCountry").value=x.country||"";$("pPhone").value=x.phone||"";$("pBio").value=x.bio||""}load()}});
+</script></body></html>
