@@ -1000,5 +1000,43 @@ document.getElementById('loanBtn').onclick=()=>{let p=+document.getElementById('
 clearInterval(mega6);
 },600);
 setTimeout(()=>clearInterval(mega6),20000);
-                                                                                                                                                                                                                                                                                         </script></body>
+ <script>
+let mega7=setInterval(()=>{
+let m=document.getElementById('mega6');if(!m)return;
+if(document.getElementById('mega7')){clearInterval(mega7);return}
+let d=document.createElement('div');d.id='mega7';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">🧾 Split Bill Calculator</h3>
+<input id="billAmt" type="number" placeholder="Bill total e.g. 200" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="billPeople" type="number" placeholder="People e.g. 4" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="billTip" type="number" placeholder="Tip % e.g. 10" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="billBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Split Bill</button>
+<p id="billRes" style="color:#000!important;font-weight:bold;text-align:center"></p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">📏 Unit Converter</h3>
+<input id="unitVal" type="number" placeholder="Enter number e.g. 10" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="unitBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Convert All</button>
+<p id="unitRes" style="color:#000!important;font-weight:bold;text-align:center"></p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">🔐 Password Generator</h3>
+<button id="passBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Generate Strong Password</button>
+<p id="passRes" style="color:#000!important;font-weight:bold;text-align:center;word-break:break-all"></p>
+</div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center">
+<h3 style="display:block!important;color:#fff">⏳ Countdown to 2027</h3>
+<p id="countRes" style="color:#fff!important;font-weight:bold;font-size:20px"></p>
+</div>`;
+m.after(d);
+['billBtn','unitBtn','passBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+document.getElementById('billBtn').onclick=()=>{let a=+document.getElementById('billAmt').value,p=+document.getElementById('billPeople').value||1,t=+document.getElementById('billTip').value||0;if(!a)return alert('Enter bill');document.getElementById('billRes').textContent='Each pays: '+(a*(1+t/100)/p).toFixed(2)};
+document.getElementById('unitBtn').onclick=()=>{let v=+document.getElementById('unitVal').value;if(!v)return alert('Enter number');document.getElementById('unitRes').innerHTML=v+' km = '+(v*0.621).toFixed(2)+' miles<br>'+v+' kg = '+(v*2.205).toFixed(2)+' lbs<br>'+v+' °C = '+(v*9/5+32).toFixed(1)+' °F'};
+document.getElementById('passBtn').onclick=()=>{let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let s='';for(let i=0;i<14;i++)s+=c[Math.floor(Math.random()*c.length)];document.getElementById('passRes').textContent=s};
+function tick(){let diff=new Date('2027-01-01T00:00:00')-new Date();let days=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,min=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;document.getElementById('countRes').textContent=days+'d '+h+'h '+min+'m '+sec+'s'}tick();setInterval(tick,1000);
+clearInterval(mega7);
+},600);
+setTimeout(()=>clearInterval(mega7),20000);
+</script>                                                                                                                                                                                                                                                                                        </script></body>
 </html>
