@@ -1135,4 +1135,25 @@ pickBtn.onclick=()=>{let a=pickTxt.value.split('\n').map(x=>x.trim()).filter(Boo
 clearInterval(mega10);
 },800);
 setTimeout(()=>clearInterval(mega10),120000);
-                                                                             </script>
+<script>
+let mega11=setInterval(()=>{
+let m=document.getElementById('mega10');if(!m)return;
+if(document.getElementById('mega11')){clearInterval(mega11);return}
+let d=document.createElement('div');d.id='mega11';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">📊 Percentage Calculator</h3><input id="pctA" type="number" placeholder="Number e.g. 50" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="pctB" type="number" placeholder="Of total e.g. 200" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="pctBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate %</button><p id="pctRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">📅 Days Between Dates</h3><input id="date1" type="date" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="date2" type="date" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="dateBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Count Days</button><p id="dateRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">🔤 Text Case Converter</h3><textarea id="caseTxt" placeholder="Type text..." style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"></textarea><button id="upperBtn" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">UPPER</button> <button id="lowerBtn" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">lower</button><p id="caseRes" style="color:#000!important;font-weight:bold;word-break:break-word"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🍀 Lucky Number Today</h3><p id="luckyRes" style="color:#fff!important;font-weight:bold;font-size:36px"></p><button id="luckyBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Get Lucky Number</button></div>`;
+m.after(d);
+['pctBtn','dateBtn','upperBtn','lowerBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+luckyBtn.style.setProperty('background','#fff','important');luckyBtn.style.setProperty('color','#000','important');
+pctBtn.onclick=()=>{let a=+pctA.value,b=+pctB.value;if(!b)return alert('Enter total');pctRes.textContent=a+' is '+(a/b*100).toFixed(1)+'% of '+b};
+dateBtn.onclick=()=>{if(!date1.value||!date2.value)return alert('Pick both dates');dateRes.textContent=Math.abs(Math.round((new Date(date2.value)-new Date(date1.value))/864e5))+' days'};
+upperBtn.onclick=()=>caseRes.textContent=caseTxt.value.toUpperCase();
+lowerBtn.onclick=()=>caseRes.textContent=caseTxt.value.toLowerCase();
+luckyBtn.onclick=()=>{let n=new Date(),seed=n.getFullYear()*372+(n.getMonth()+1)*31+n.getDate();luckyRes.textContent='🍀 '+(seed%99+1)};
+clearInterval(mega11);
+},800);
+setTimeout(()=>clearInterval(mega11),120000);
+</script>                                                                             </script>
