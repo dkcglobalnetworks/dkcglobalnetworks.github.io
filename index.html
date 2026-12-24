@@ -411,4 +411,4 @@ function loadNews(){fetch('https://api.rss2json.com/v1/api.json?rss_url='+encode
 .catch(()=>news.innerHTML='<div class="box">News needs internet</div>')}
 draw();drawMonitor();drawHistory();loadNews();regionInfo();drawSettings();
 if(localStorage.getItem('dkcUser'))profileName.textContent=localStorage.getItem('dkcUser');
-</script></body></html>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script></body></html>
