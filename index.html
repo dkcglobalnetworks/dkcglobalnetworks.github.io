@@ -731,6 +731,19 @@ let s=document.getElementById('hideHeads');
 if(!s){s=document.createElement('style');s.id='hideHeads';s.textContent='#guideCentre h3{display:none!important}';document.head.appendChild(s)}
 },300);
 setTimeout(()=>clearInterval(fix),15000);
+  </script><script>
+setTimeout(()=>{
+let g=document.getElementById('guideCentre');if(!g||document.getElementById('allInOne'))return;
+let inp=document.querySelector('input[placeholder*="Search DKC"]');if(!inp)return;
+let box=document.createElement('div');box.id='allInOne';
+box.innerHTML='<div style="background:#111;color:#fff;padding:18px;border-radius:16px;text-align:center;margin:12px 0"><h2>🌍 DKC GLOBAL</h2><h3>2246 Areas LIVE 🚀</h3><p>Jobs • Food • Fashion • Cars • Tech • Education • Sports • Travel • Business</p><a href="https://wa.me/?text='+encodeURIComponent('🌍 DKC GLOBAL - 2246 Areas LIVE! Jobs, Food, Fashion, Cars, Tech, Education and more: https://dkcglobalnetworks.github.io/?v=736')+'" target="_blank" style="background:#25D366;color:#fff;padding:12px 18px;border-radius:30px;text-decoration:none;font-weight:bold">📲 Share on WhatsApp</a></div><div id="catBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div>';
+inp.after(box);
+let cats=[['🍲 Food','Food'],['👗 Fashion','Braids'],['🏠 Home','Houses'],['🚗 Cars','Cars'],['📱 Tech','Phones'],['🎓 Education','School'],['💼 Jobs','Jobs'],['⚽ Sports','Football'],['🎬 Music','Music'],['🙏 Faith','Churches'],['🐶 Pets','Dogs'],['✈️ Travel','Safari'],['💰 Business','Startup'],['❤️ Health','Yoga']];
+let cb=document.getElementById('catBtns');
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c[0];b.style.cssText='padding:10px 14px;border-radius:30px;border:1px solid #ddd;background:#fff;font-weight:bold';b.onclick=()=>{inp.value=c[1];inp.dispatchEvent(new Event('input',{bubbles:true}));inp.scrollIntoView({behavior:'smooth'})};cb.appendChild(b)});
+let res=document.getElementById('fastResults');
+if(res){new MutationObserver(()=>{res.querySelectorAll('details').forEach(d=>{if(d.dataset.done)return;d.dataset.done=1;let t=d.querySelector('summary').textContent.trim();let p=d.querySelector('p');if(p)p.innerHTML+='<br><br><a href="https://wa.me/?text='+encodeURIComponent('I need help with '+t+' - DKC GLOBAL https://dkcglobalnetworks.github.io/?v=736')+'" target="_blank" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold">📲 Ask / Share on WhatsApp</a>'})}).observe(res,{childList:true})}
+},4500);
   </script>
 </body>
 </html>
