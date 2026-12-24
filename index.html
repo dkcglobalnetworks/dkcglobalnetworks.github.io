@@ -1249,3 +1249,28 @@ clearInterval(megaF);
 },800);
 setTimeout(()=>clearInterval(megaF),180000);
           </script>
+<script>
+let polish=setInterval(()=>{
+let m=document.getElementById('megaF');if(!m)return;
+if(document.getElementById('polish')){clearInterval(polish);return}
+let d=document.createElement('div');d.id='polish';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#000">🔍 Find a Tool</h3><input id="toolSearch" placeholder="Type: loan, qr, weather, bmi..." style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="toolBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Search Tool</button><p id="toolRes" style="color:#000!important;font-weight:bold"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">📲 Install DKC GLOBAL</h3><p id="visitRes" style="color:#fff!important;font-weight:bold"></p><button id="installBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Install / Add to Home Screen</button></div>`;
+m.after(d);
+toolBtn.style.setProperty('background','#111','important');toolBtn.style.setProperty('color','#fff','important');
+installBtn.style.setProperty('background','#fff','important');installBtn.style.setProperty('color','#000','important');
+let visits=+localStorage.getItem('dkcVisits')||0;visits++;localStorage.setItem('dkcVisits',visits);
+visitRes.innerHTML='👁️ Your visits: '+visits+'<br>🏆 DKC Tools: 50+ FREE';
+toolBtn.onclick=()=>{
+let q=toolSearch.value.toLowerCase().trim();if(!q)return alert('Type tool name');
+let heads=[...document.querySelectorAll('h3')];let found=heads.find(h=>h.textContent.toLowerCase().includes(q));
+if(found){found.scrollIntoView({behavior:'smooth',block:'center'});toolRes.textContent='Found: '+found.textContent+' ✅'}
+else toolRes.textContent='Not found, try: loan, qr, bmi, weather';
+};
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+installBtn.onclick=async()=>{if(deferred){deferred.prompt()}else alert('Tap browser menu ⋮ then Add to Home screen / Install app 📲')};
+clearInterval(polish);
+},800);
+setTimeout(()=>clearInterval(polish),180000);
+</script>
