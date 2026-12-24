@@ -41,6 +41,10 @@ label{display:block;margin:9px 0;color:#ccc}label input{width:auto}
 .bigbtn{border:2px dashed #555;border-radius:14px;padding:20px;text-align:center;font-size:15px;font-weight:900;width:100%}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
 .stat{padding:16px;text-align:center;color:#aaa;border:1px solid #272727;border-radius:12px}.stat b{font-size:18px;color:#fff;display:block}
+.accessrow{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #272727}
+.accessrow div{flex:1}.accessrow p{margin:3px 0;color:#aaa}.accessrow button{font-weight:900;border:1px solid #555!important;border-radius:999px;padding:8px 13px}
+.ok{color:#4caf50;font-weight:900}.bad{color:#ff5252;font-weight:900}.wait{color:#ffd400;font-weight:900}
+#toast{display:none;position:fixed;left:14px;right:14px;bottom:76px;background:#fff;color:#000;font-weight:900;padding:14px;border-radius:12px;z-index:99;text-align:center}
 nav.mainnav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;display:flex;justify-content:space-around;align-items:center;padding:7px 6px 10px;z-index:30;border-top:1px solid #222}
 nav.mainnav button{font-size:10.5px;font-weight:600;text-align:center}nav.mainnav button span{display:block;font-size:21px;line-height:1.2}
 .plusbox{border:2px solid #fff;border-radius:8px;width:32px;height:32px;line-height:28px!important;margin:auto}
@@ -81,17 +85,36 @@ footer img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:
 <input id="comment" placeholder="Comment..."><button class="blue" onclick="addComment()">Comment</button></div></div>
 <div id="feed"></div><h2>Shorts</h2><div class="shortsrow" id="shortsRow"></div></section>
 
+<section class="page" id="pAccess">
+<div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>Access Information</h2></div>
+<div class="box"><b>DKC GLOBAL Access Centre</b>
+<p>See exactly what is allowed. Tap Allow All, or allow one by one. Feedback shows immediately after every action.</p>
+<button class="allowall" id="allowAllBtn" onclick="allowAll()">ALLOW ALL ACCESS</button>
+<p id="allowSummary">⏳ Checking your access...</p>
+<video id="camPreview" autoplay muted playsinline></video>
+<button class="blue" onclick="stopCamera()">Stop Camera Preview</button></div>
+<div class="box" id="accessList"></div>
+<div class="box"><b>Device & Network Information</b><div id="deviceInfo"></div></div>
+<div class="box"><b>What access is used for</b>
+<p>📍 Location: local news, jobs, trending near you<br>
+📷 Camera: Live, record Shorts/Reels, profile photo<br>
+🎤 Microphone: Live voice, record videos, podcasts<br>
+🔔 Notifications: new videos, Live, comments, subscriptions<br>
+📁 Storage: upload, download, save videos offline<br>
+🌍 Network: choose HD or Data Saver automatically</p>
+<p>DKC GLOBAL never asks for your password, SMS code or bank PIN here.</p></div></section>
+
 <section class="page" id="pSettings"><div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>⚙️ Settings</h2></div>
-<div class="box"><button class="allowall" onclick="allowAll()">🔓 ALLOW ALL ACCESS</button><p id="allowStatus"></p>
+<div class="box"><button class="allowall" onclick="openAccess()">ALLOW ALL ACCESS</button>
 <label>Quality</label><select onchange="localStorage.setItem('dkcQuality',this.value)"><option>Auto HD</option><option>1080p</option><option>720p</option><option>480p</option></select>
 <label>Fast Mode</label><select id="dataMode" onchange="saveDataMode()">
 <option value="auto">Auto Fast</option><option value="saver">Data Saver</option><option value="hd">Fast HD</option></select>
 <button class="blue" onclick="show('Account')">👤 Account</button>
-<button class="blue" onclick="askNotify()">🔔 Notifications</button>
-<button class="blue" onclick="clearHistory()">🕘 Clear History / Recommendations</button></div></section>
+<button class="blue" onclick="openAccess()">Access Information</button>
+<button class="blue" onclick="clearHistory()">🕘 Clear History</button></div></section>
 
 <section class="page" id="pMore"><div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>More</h2></div>
-<div class="box"><button class="allowall" onclick="allowAll()">🔓 ALLOW ALL ACCESS</button>
+<div class="box"><button class="allowall" onclick="openAccess()">ALLOW ALL ACCESS</button>
 <button class="blue" onclick="show('Create')">📤 Upload Worldwide</button>
 <button class="blue" onclick="show('Account')">👤 Registration</button>
 <button class="blue" onclick="show('Settings')">⚙️ Settings</button>
@@ -116,7 +139,7 @@ footer img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:
 <section class="page" id="pShorts"><div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>⚡ Shorts</h2></div><div id="shorts"></div></section>
 <section class="page" id="pLive"><div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>📡 Live</h2></div>
 <img class="hero" src="https://picsum.photos/seed/dkclive/1280/500">
-<div class="box"><button class="allowall" onclick="allowAll()">🔓 ALLOW CAMERA + MIC</button>
+<div class="box"><button class="allowall" onclick="openAccess()">ALLOW ALL ACCESS</button>
 <button class="red" onclick="play(0)">Watch Live</button></div><div id="liveList"></div></section>
 
 <section class="page" id="pCreate"><div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>📤 Upload Worldwide</h2></div>
@@ -158,16 +181,17 @@ footer img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:
 <section class="page" id="pYou"><div class="pagehead"><span class="back" onclick="goBack()">←</span><h2>You</h2></div>
 <div class="box"><div class="channel" style="padding:0"><img class="ava" style="width:54px;height:54px" src="IMG-20261223-WA0098.jpg">
 <div><b id="profileName">Dan KC Global Networks</b><p>@kingadaniel9837</p></div></div>
-<button class="allowall" onclick="allowAll()">🔓 ALLOW ALL ACCESS</button>
+<button class="allowall" onclick="openAccess()">ALLOW ALL ACCESS</button>
 <button class="blue" onclick="show('Settings')">⚙️ Settings</button>
 <button class="blue" onclick="show('Create')">📤 Upload</button>
 <button class="blue" onclick="show('History')">🕘 History / Saved / Subs</button></div></section>
 </main>
 <footer><img src="IMG-20261223-WA0098.jpg"><br><b>DKC GLOBAL</b><br>© 2026 All Rights Reserved</footer>
+<div id="toast"></div>
 <div id="plusMenu"><button onclick="hidePlus();show('Create')">📤 Upload Worldwide</button>
 <button onclick="hidePlus();show('Live')">📡 Live</button>
 <button onclick="hidePlus();show('Music')">🎵 Music</button>
-<button onclick="hidePlus();allowAll()">🔓 Allow All</button></div>
+<button onclick="hidePlus();openAccess()">ALLOW ALL ACCESS</button></div>
 <nav class="mainnav"><button onclick="show('Home',true)"><span>⌂</span>Home</button>
 <button onclick="show('Shorts')"><span style="color:#ffd400">⚡</span>Shorts</button>
 <button onclick="show('Live')"><span>📡</span>Live</button>
@@ -188,29 +212,110 @@ let V=[
 ['DKC Comedy',B+'ForBiggerJoyrides.mp4','0:15','https://picsum.photos/seed/dkc8/1280/720','Comedy',null,'@kingadaniel9837','comedy funny laugh'],
 ['Learn Technology',B+'ForBiggerMeltdowns.mp4','0:15','https://picsum.photos/seed/dkc9/1280/720','Learn',null,'@kingadaniel9837','education technology training']],
 current=0,views=0,camStream=null,installPrompt=null,pageStack=['Home'],currentPage='Home',activeCat='For You';
-let hist=JSON.parse(localStorage.getItem('dkcHist')||'[]'),
-liked=JSON.parse(localStorage.getItem('dkcLiked')||'[]'),
-saved=JSON.parse(localStorage.getItem('dkcSaved')||'[]'),
-subs=JSON.parse(localStorage.getItem('dkcSubs')||'[]'),
-interest=JSON.parse(localStorage.getItem('dkcInterest')||'{}'),
-watchSec=JSON.parse(localStorage.getItem('dkcWatchSec')||'{}');
+let hist=JSON.parse(localStorage.getItem('dkcHist')||'[]'),liked=JSON.parse(localStorage.getItem('dkcLiked')||'[]'),
+saved=JSON.parse(localStorage.getItem('dkcSaved')||'[]'),subs=JSON.parse(localStorage.getItem('dkcSubs')||'[]'),
+interest=JSON.parse(localStorage.getItem('dkcInterest')||'{}');
 const esc=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function toast(msg){toastEl=document.getElementById('toast');toastEl.textContent=msg;toastEl.style.display='block';
+clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toastEl.style.display='none',3500)}
 function saveAll(){localStorage.setItem('dkcHist',JSON.stringify(hist));localStorage.setItem('dkcLiked',JSON.stringify(liked));
 localStorage.setItem('dkcSaved',JSON.stringify(saved));localStorage.setItem('dkcSubs',JSON.stringify(subs));
-localStorage.setItem('dkcInterest',JSON.stringify(interest));localStorage.setItem('dkcWatchSec',JSON.stringify(watchSec));drawHistory()}
-function learn(text,points){text.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2)
-.forEach(w=>interest[w]=(interest[w]||0)+points);saveAll()}
+localStorage.setItem('dkcInterest',JSON.stringify(interest));drawHistory()}
+function learn(text,p){text.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2).forEach(w=>interest[w]=(interest[w]||0)+p);saveAll()}
 function score(v){let s=v[5]?20:0,text=(v[0]+' '+v[4]+' '+(v[7]||'')).toLowerCase();
 Object.keys(interest).forEach(w=>{if(text.includes(w))s+=interest[w]});
-if(subs.includes(v[6]))s+=50;if(liked.includes(v[0]))s+=15;if(saved.includes(v[0]))s+=10;
-s+=(watchSec[v[0]]||0);return s}
+if(subs.includes(v[6]))s+=50;return s}
 function recommended(){return [...V].sort((a,b)=>score(b)-score(a))}
 function dataSaver(){let m=localStorage.getItem('dkcDataMode')||'auto',c=navigator.connection||{};
 return m=='saver'||(m=='auto'&&(c.saveData||['slow-2g','2g','3g'].includes(c.effectiveType)))}
 function netInfo(){dataStatus.textContent=dataSaver()?'📱 Data Saver: tap to play':'📶 Fast: play on scroll, previous pauses'}
-function saveDataMode(){localStorage.setItem('dkcDataMode',dataMode.value);netInfo();draw()}
+function saveDataMode(){localStorage.setItem('dkcDataMode',dataMode.value);netInfo();draw();toast('✅ Fast Mode saved')}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 function installApp(){installPrompt?installPrompt.prompt():alert('⋮ Install app')}
+
+/* ACCESS CENTRE */
+const ACCESS=[
+['location','📍 Location','Local news, jobs and trending near you','askLocation'],
+['camera','📷 Camera','Live, record Shorts/Reels, profile photo','askCamera'],
+['microphone','🎤 Microphone','Live voice, videos and podcasts','askMic'],
+['notifications','🔔 Notifications','New videos, Live and comments','askNotify'],
+['storage','📁 Storage','Upload, download and offline saving','askStorage'],
+['network','🌍 Network','HD or Data Saver automatically','checkNetwork']];
+let accessState={};
+function openAccess(){show('Access');renderAccess();checkAllAccess()}
+function statusHtml(s){return s=='granted'?'<span class="ok">✅ Allowed</span>':
+s=='denied'?'<span class="bad">❌ Denied</span>':
+s=='checking'?'<span class="wait">⏳ Checking...</span>':'<span class="wait">Tap Allow</span>'}
+function renderAccess(){accessList.innerHTML=ACCESS.map(a=>`<div class="accessrow">
+<div><b>${a[1]}</b><p>${a[2]}</p><p id="st-${a[0]}">${statusHtml(accessState[a[0]])}</p>
+<p id="dt-${a[0]}">${esc(accessState[a[0]+'Detail']||'')}</p></div>
+<button onclick="${a[3]}()">Allow</button></div>`).join('');updateSummary()}
+function setAccess(id,state,detail){accessState[id]=state;accessState[id+'Detail']=detail||'';
+let el=document.getElementById('st-'+id),dt=document.getElementById('dt-'+id);
+if(el)el.innerHTML=statusHtml(state);if(dt)dt.textContent=detail||'';updateSummary()}
+function updateSummary(){let ok=ACCESS.filter(a=>accessState[a[0]]=='granted').length;
+if(allowSummary)allowSummary.innerHTML=ok==ACCESS.length
+?'<span class="ok">🎉 All access allowed. DKC GLOBAL is ready.</span>'
+:`<b>${ok} of ${ACCESS.length} allowed.</b> Tap ALLOW ALL ACCESS to finish.`}
+async function permState(name){try{return (await navigator.permissions.query({name})).state}catch(e){return 'prompt'}}
+async function checkAllAccess(){
+setAccess('notifications',Notification?.permission=='granted'?'granted':Notification?.permission=='denied'?'denied':'prompt',
+'Permission: '+(Notification?.permission||'not supported'));
+for(let [id,name] of [['location','geolocation'],['camera','camera'],['microphone','microphone']]){
+let s=await permState(name);setAccess(id,s=='granted'?'granted':s=='denied'?'denied':'prompt','Status: '+s)}
+checkNetwork(false);deviceDetails();
+try{let est=await navigator.storage?.estimate();
+setAccess('storage',await navigator.storage?.persisted()?'granted':'prompt',
+est?'Used '+(est.usage/1048576).toFixed(1)+' MB of '+(est.quota/1073741824).toFixed(1)+' GB':'Storage available')}catch(e){}}
+async function deviceDetails(){let c=navigator.connection||{},batt='Not available';
+try{let b=await navigator.getBattery();batt=Math.round(b.level*100)+'%'+(b.charging?' charging':'')}catch(e){}
+deviceInfo.innerHTML=[
+['🌍 Online',navigator.onLine?'Yes':'No'],['📶 Network',(c.effectiveType||'Unknown')+' • '+(c.downlink||'?')+' Mbps'],
+['📱 Device',navigator.userAgentData?.platform||navigator.platform||'Phone'],
+['🖥️ Screen',screen.width+' x '+screen.height],['🧠 Memory',(navigator.deviceMemory||'?')+' GB'],
+['⚙️ Processor cores',navigator.hardwareConcurrency||'?'],['🔋 Battery',batt],
+['🗣️ Language',navigator.language],['🕘 Timezone',Intl.DateTimeFormat().resolvedOptions().timeZone],
+['👤 Account',localStorage.getItem('dkcUser')||'Guest'],['📍 Saved region',localStorage.getItem('dkcRegion')||'Not set']]
+.map(x=>`<div class="accessrow"><div><b>${x[0]}</b></div><span>${esc(x[1])}</span></div>`).join('')}
+function askLocation(){setAccess('location','checking','Finding location...');
+navigator.geolocation?.getCurrentPosition(p=>{
+let detail=p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4)+' • Accuracy '+Math.round(p.coords.accuracy)+'m';
+localStorage.setItem('dkcRegion',detail);setAccess('location','granted',detail);
+toast('✅ Location allowed');deviceDetails()},
+e=>{setAccess('location','denied','Denied. Allow Location in browser/app settings.');toast('❌ Location denied')},
+{enableHighAccuracy:true,timeout:15000})}
+async function askCamera(){setAccess('camera','checking','Opening camera...');
+try{camStream=await navigator.mediaDevices.getUserMedia({video:true});
+camPreview.srcObject=camStream;camPreview.style.display='block';
+let track=camStream.getVideoTracks()[0];
+setAccess('camera','granted',track.label||'Camera working');toast('✅ Camera allowed')}
+catch(e){setAccess('camera','denied','Denied. Allow Camera in settings.');toast('❌ Camera denied')}}
+async function askMic(){setAccess('microphone','checking','Checking microphone...');
+try{let s=await navigator.mediaDevices.getUserMedia({audio:true});
+let label=s.getAudioTracks()[0]?.label||'Microphone working';
+s.getTracks().forEach(t=>t.stop());
+setAccess('microphone','granted',label);toast('✅ Microphone allowed')}
+catch(e){setAccess('microphone','denied','Denied. Allow Microphone in settings.');toast('❌ Microphone denied')}}
+async function askNotify(){setAccess('notifications','checking','Asking permission...');
+try{let r=await Notification.requestPermission();
+setAccess('notifications',r=='granted'?'granted':'denied','Permission: '+r);
+toast(r=='granted'?'✅ Notifications allowed':'❌ Notifications denied');
+if(r=='granted')new Notification('DKC GLOBAL',{body:'Notifications are ON.'})}
+catch(e){setAccess('notifications','denied','Not supported on this browser');toast('❌ Notifications not supported')}}
+async function askStorage(){setAccess('storage','checking','Checking storage...');
+try{let ok=await navigator.storage?.persist();let est=await navigator.storage?.estimate();
+setAccess('storage','granted',(ok?'Protected storage • ':'')+'Used '+(est.usage/1048576).toFixed(1)+' MB');
+toast('✅ Storage ready')}catch(e){setAccess('storage','granted','Upload storage ready');toast('✅ Storage ready')}}
+function checkNetwork(showToast=true){let c=navigator.connection||{};
+setAccess('network',navigator.onLine?'granted':'denied',
+(navigator.onLine?'Online':'Offline')+' • '+(c.effectiveType||'')+' • '+(c.downlink||'?')+' Mbps • '+(dataSaver()?'Data Saver':'Fast HD'));
+if(showToast)toast(navigator.onLine?'✅ Network connected':'❌ No internet');deviceDetails()}
+function stopCamera(){camStream?.getTracks().forEach(t=>t.stop());camPreview.style.display='none';toast('Camera preview stopped')}
+async function allowAll(){openAccess();allowAllBtn.textContent='⏳ ALLOWING... PLEASE TAP ALLOW';
+await askNotify();askLocation();await askCamera();await askMic();await askStorage();checkNetwork(false);
+allowAllBtn.textContent='ALLOW ALL ACCESS';updateSummary();
+toast('Access check finished. See ✅ and ❌ above.')}
+
 async function loadOnline(){try{
 let {data,error}=await db.from('videos').select('*').order('created_at',{ascending:false}).limit(50);
 if(error)throw error;
@@ -226,23 +331,16 @@ function drawAlerts(online=[]){let items=online.slice(0,10).map(v=>[v[6],'upload
 if(!items.length)items=[['DKC GLOBAL','New videos for you',0],['DKC GLOBAL','Live coming soon',5]];
 bellBadge.textContent=items.length;
 alerts.innerHTML=items.map(a=>`<div class="row" onclick="play(${a[2]})"><img src="${AV}"><div><b>${esc(a[0])}</b><p>${esc(a[1])}</p></div></div>`).join('')}
-async function allowAll(){let done=[];
-try{done.push('🔔 '+await Notification.requestPermission())}catch(e){}
-await new Promise(res=>navigator.geolocation?navigator.geolocation.getCurrentPosition(()=>{done.push('📍 ✅');res()},()=>{done.push('📍 ❌');res()}):res());
-try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});done.push('📷🎤 ✅')}catch(e){done.push('📷🎤 ❌')}
-allowStatus.textContent=done.join(' • ');alert(done.join('\n'))}
-function askNotify(){Notification?.requestPermission().then(x=>{alert('🔔 '+x);
-if(x=='granted')new Notification('DKC GLOBAL',{body:'Notifications on. New videos will alert you.'})})}
 function show(p,reset){if(reset)pageStack=['Home'];else if(p!==currentPage)pageStack.push(p);
 currentPage=p;document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
 document.getElementById('p'+p).classList.add('on');scrollTo(0,0);
 if(p=='History')drawHistory();if(p=='Subs')drawSubs()}
-function goBack(){if(pageStack.length>1)pageStack.pop();let p=pageStack.at(-1)||'Home';currentPage=p;
+function goBack(){stopCamera();if(pageStack.length>1)pageStack.pop();let p=pageStack.at(-1)||'Home';currentPage=p;
 document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById('p'+p).classList.add('on')}
 function toggleSearch(){searchBox.style.display=searchBox.style.display=='flex'?'none':'flex';q.focus()}
 function togglePlus(){plusMenu.style.display=plusMenu.style.display=='block'?'none':'block'}
 function hidePlus(){plusMenu.style.display='none'}
-function ownerLogin(){prompt('CNTR PIN')=='2026'?show('Owner'):alert('Owner only')}
+function ownerLogin(){prompt('CNTR PIN')=='2026'?show('Owner'):toast('Owner only')}
 function previewFile(){let f=filePick.files[0];if(!f)return;fileName.textContent=f.name;
 if(!ut.value)ut.value=f.name.replace(/\.[^.]+$/,'');
 if(f.type.startsWith('video')){preview.src=URL.createObjectURL(f);preview.style.display='block'}}
@@ -256,69 +354,53 @@ function card(v){let i=V.indexOf(v),media=dataSaver()?`<img class="thumb" loadin
 :`<video class="thumb scrollplay" muted loop playsinline preload="metadata" poster="${v[3]}" src="${v[1]}"></video>`;
 return `<div><div class="thumbwrap" onclick="play(${i})">${media}<span class="time">${v[2]}</span></div>
 <div class="meta"><h3 onclick="play(${i})">${esc(v[0])}</h3><div class="mrow"><img class="ava" src="${AV}">
-<div><p>${esc(v[6])}</p><p>${esc(v[4])} • ${v[5]?'🌍 Online':'HD'} ${subs.includes(v[6])?'• Subscribed':''}</p></div>
+<div><p>${esc(v[6])}</p><p>${esc(v[4])} • ${v[5]?'🌍 Online':'HD'}</p></div>
 <div class="micons"><span onclick="likeVideo(${i},this)">${liked.includes(v[0])?'♥':'♡'}</span>
 <span onclick="saveVideo(${i},this)">${saved.includes(v[0])?'▣':'▭'}</span>
 <span onclick="subscribeChannel('${esc(v[6])}')">${subs.includes(v[6])?'✓':'＋'}</span></div></div></div></div>`}
 let obs=new IntersectionObserver(es=>es.forEach(e=>{
 if(dataSaver()){e.target.pause();return}
-if(e.isIntersecting&&e.intersectionRatio>.65){e.target.play().catch(()=>{})}else e.target.pause()}),{threshold:[0,.65,1]});
-function draw(list=recommended()){feed.innerHTML=list.map(card).join('')||'<div class="box">No results. Try another spelling.</div>';
+if(e.isIntersecting&&e.intersectionRatio>.65)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:[0,.65,1]});
+function draw(list=recommended()){feed.innerHTML=list.map(card).join('')||'<div class="box">No results.</div>';
 shorts.innerHTML=V.slice(4).map(card).join('');reels.innerHTML=recommended().slice(0,4).map(card).join('');
 shortsRow.innerHTML=recommended().map(v=>`<div class="short" onclick="play(${V.indexOf(v)})"><img loading="lazy" src="${v[3]}"><p>${esc(v[0])}</p><span>${esc(v[6])}</span></div>`).join('');
 setTimeout(()=>document.querySelectorAll('.scrollplay').forEach(v=>obs.observe(v)),50)}
 function drawSubs(){let list=V.filter(v=>subs.includes(v[6]));
-subsFeed.innerHTML=list.length?list.map(card).join(''):'<div class="box">No subscriptions yet. Tap ＋ on a video.</div>';
-setTimeout(()=>document.querySelectorAll('#subsFeed .scrollplay').forEach(v=>obs.observe(v)),50)}
-function norm(s){return s.toLowerCase().replace(/soccer|futbol|futball/g,'football')
-.replace(/song|songs|audio/g,'music').replace(/film|films/g,'movie').replace(/funy/g,'funny')}
-function searchVideos(){let s=norm(q.value.trim());show('Home',true);if(!s)return draw();
-learn(s,3);let words=s.split(/\s+/);
-let results=V.map(v=>{let text=norm(v[0]+' '+v[4]+' '+v[6]+' '+(v[7]||''));
-let sc=words.reduce((a,w)=>a+(text.includes(w)?10:text.split(/\s+/).some(t=>t.startsWith(w.slice(0,4)))?4:0),0);
-return[v,sc]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-draw(results)}
+subsFeed.innerHTML=list.length?list.map(card).join(''):'<div class="box">No subscriptions yet.</div>'}
+function searchVideos(){let s=q.value.toLowerCase().replace(/soccer|futbol/g,'football').replace(/song|audio/g,'music').replace(/film/g,'movie');
+show('Home',true);if(!s)return draw();learn(s,3);
+draw(V.filter(v=>(v[0]+v[4]+v[6]+(v[7]||'')).toLowerCase().includes(s)))}
 function play(i){current=i;show('Home',true);playerWrap.style.display='block';
 document.querySelectorAll('.scrollplay').forEach(v=>v.pause());
-player.src=V[i][1];player.play().catch(()=>{});
-now.textContent=V[i][0];chanName.textContent=V[i][6];
+player.src=V[i][1];player.play().catch(()=>{});now.textContent=V[i][0];chanName.textContent=V[i][6];
 subBtn.textContent=subs.includes(V[i][6])?'Subscribed ✓':'Subscribe';
 likeBtn.textContent=liked.includes(V[i][0])?'♥ Liked':'♡ Like';
 views++;viewCount.textContent=views;ownerViews.textContent=views;
-if(!hist.includes(V[i][0]))hist.unshift(V[i][0]);
-learn(V[i][0]+' '+V[i][4]+' '+(V[i][7]||''),3);saveAll();
-comments.innerHTML='<p>Respect everyone.</p>';if(V[i][5])loadComments(V[i][5]);
-scrollTo(0,0)}
-player.addEventListener('timeupdate',()=>{if(!player.paused&&Math.floor(player.currentTime)%5==0){
-watchSec[V[current][0]]=(watchSec[V[current][0]]||0)+1;localStorage.setItem('dkcWatchSec',JSON.stringify(watchSec))}});
-async function loadComments(id){let {data}=await db.from('comments').select('*').eq('video_id',id).order('created_at');
+if(!hist.includes(V[i][0]))hist.unshift(V[i][0]);learn(V[i][0]+' '+V[i][4],3);saveAll();
+comments.innerHTML='<p>Respect everyone.</p>';if(V[i][5])loadComments(V[i][5]);scrollTo(0,0)}
+async function loadComments(id){let {data}=await db.from('comments').select('*').eq('video_id',id);
 if(data)comments.innerHTML=data.map(c=>`<p><b>${esc(c.name)}</b> ${esc(c.text)}</p>`).join('')||'<p>No comments</p>'}
 function likeVideo(i,el){let t=V[i][0];
-if(liked.includes(t)){liked=liked.filter(x=>x!=t);if(el)el.textContent='♡'}
-else{liked.unshift(t);learn(t+' '+V[i][4],5);if(el)el.textContent='♥';
-if(V[i][5])db.from('likes').insert({video_id:V[i][5],email:localStorage.getItem('dkcEmail')||'guest'}).then(()=>{})}
-saveAll()}
+if(liked.includes(t)){liked=liked.filter(x=>x!=t);if(el)el.textContent='♡';toast('Removed like')}
+else{liked.unshift(t);learn(t,5);if(el)el.textContent='♥';toast('♥ Liked');
+if(V[i][5])db.from('likes').insert({video_id:V[i][5],email:localStorage.getItem('dkcEmail')||'guest'}).then(()=>{})}saveAll()}
 function saveVideo(i,el){let t=V[i][0];
-if(saved.includes(t)){saved=saved.filter(x=>x!=t);if(el)el.textContent='▭'}
-else{saved.unshift(t);learn(t+' '+V[i][4],4);if(el)el.textContent='▣'}saveAll()}
-function subscribeChannel(name){if(subs.includes(name)){subs=subs.filter(x=>x!=name);alert('Unsubscribed '+name)}
-else{subs.unshift(name);alert('✅ Subscribed '+name);
-if(Notification?.permission=='granted')new Notification('DKC GLOBAL',{body:'Subscribed to '+name})}
-saveAll();draw();if(currentPage=='Subs')drawSubs()}
-function subscribeCurrent(){subscribeChannel(V[current][6]);
-subBtn.textContent=subs.includes(V[current][6])?'Subscribed ✓':'Subscribe'}
+if(saved.includes(t)){saved=saved.filter(x=>x!=t);if(el)el.textContent='▭';toast('Removed from Saved')}
+else{saved.unshift(t);if(el)el.textContent='▣';toast('✅ Saved')}saveAll()}
+function subscribeChannel(name){if(subs.includes(name)){subs=subs.filter(x=>x!=name);toast('Unsubscribed')}
+else{subs.unshift(name);toast('✅ Subscribed '+name)}saveAll();draw()}
+function subscribeCurrent(){subscribeChannel(V[current][6]);subBtn.textContent=subs.includes(V[current][6])?'Subscribed ✓':'Subscribe'}
 function likeCurrent(){likeVideo(current);likeBtn.textContent=liked.includes(V[current][0])?'♥ Liked':'♡ Like'}
-function saveCurrent(){saveVideo(current);alert(saved.includes(V[current][0])?'Saved':'Removed from Saved')}
+function saveCurrent(){saveVideo(current)}
 function drawHistory(){let f=a=>a.length?a.map(x=>`<div class="box"><b>${esc(x)}</b></div>`).join(''):'<div class="box">Empty</div>';
 histList.innerHTML=f(hist);likedList.innerHTML=f(liked);savedList.innerHTML=f(saved);subList.innerHTML=f(subs)}
-function clearHistory(){hist=[];liked=[];saved=[];interest={};watchSec={};saveAll();draw();alert('History cleared')}
-function subscribePlan(p){localStorage.setItem('dkcPremium','1');subMsg.textContent='✅ '+p+' selected'}
+function clearHistory(){hist=[];liked=[];saved=[];interest={};saveAll();draw();toast('✅ History cleared')}
+function subscribePlan(p){subMsg.textContent='✅ '+p+' selected';toast('✅ '+p+' selected')}
 function shareApp(){navigator.share?navigator.share({title:'DKC GLOBAL',url:location.href}):alert(location.href)}
-function reportItem(){alert('Reported for review')}
-async function addComment(){let t=comment.value.trim();
-if(!t||/porn|nude|scam|send otp/i.test(t))return alert('Blocked');
+function reportItem(){toast('✅ Reported for review')}
+async function addComment(){let t=comment.value.trim();if(!t||/porn|nude|scam|send otp/i.test(t))return toast('❌ Blocked');
 let name=localStorage.getItem('dkcUser')||'User';
-comments.innerHTML+='<p><b>'+esc(name)+'</b> '+esc(t)+'</p>';comment.value='';
+comments.innerHTML+='<p><b>'+esc(name)+'</b> '+esc(t)+'</p>';comment.value='';toast('✅ Comment posted');
 if(V[current][5])await db.from('comments').insert({video_id:V[current][5],name,text:t})}
 ucat.innerHTML=CATS.slice(3).map(c=>`<option>${c}</option>`).join('');
 async function upload(){if(!ut.value||(!ul.value&&!filePick.files.length))return alert('File + title');
@@ -330,25 +412,24 @@ let path=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
 let {error}=await db.storage.from(bucket).upload(path,f);if(error)throw error;
 url=db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 if(bucket=='images'){await db.from('posts').insert({name:localStorage.getItem('dkcUser')||'Dan',text:ut.value,image:url});
-uploadMsg.textContent='✅ Posted worldwide!';loadOnline();show('Reels');return}}
+uploadMsg.textContent='✅ Posted worldwide!';toast('✅ Posted worldwide');loadOnline();show('Reels');return}}
 let {error}=await db.from('videos').insert({title:ut.value,url,type:utype.value,category:ucat.value,
-owner:localStorage.getItem('dkcUser')||'@kingadaniel9837',
-thumb:'https://picsum.photos/seed/'+Date.now()+'/1280/720'});
-if(error)throw error;uploadMsg.textContent='✅ POSTED WORLDWIDE!';
-await loadOnline();show('Home',true)}catch(e){uploadMsg.textContent='❌ '+e.message}}
+owner:localStorage.getItem('dkcUser')||'@kingadaniel9837',thumb:'https://picsum.photos/seed/'+Date.now()+'/1280/720'});
+if(error)throw error;uploadMsg.textContent='✅ POSTED WORLDWIDE!';toast('✅ Posted worldwide');
+await loadOnline();show('Home',true)}catch(e){uploadMsg.textContent='❌ '+e.message;toast('❌ Upload failed')}}
 async function createAccount(){if(apass.value.length<8||apass.value!==apass2.value)return alert('Password error');
 let code='DKC-'+Math.random().toString(36).slice(2,8).toUpperCase();
 localStorage.setItem('dkcUser',aname.value);localStorage.setItem('dkcEmail',aemail.value);
 localStorage.setItem('dkcPass',apass.value);localStorage.setItem('dkcCode',code);localStorage.setItem('dkcSecret',asecret.value);
 profileName.textContent=aname.value;recoveryCode.textContent='Recovery: '+code;
 await db.from('profiles').insert({name:aname.value,email:aemail.value,country:acountry.value});
-accMsg.textContent='✅ Registered worldwide! Save recovery code'}
-function login(){alert(lemail.value==localStorage.getItem('dkcEmail')&&lpass.value==localStorage.getItem('dkcPass')?'✅ Welcome':'Wrong')}
+accMsg.textContent='✅ Registered worldwide!';toast('✅ Registered')}
+function login(){toast(lemail.value==localStorage.getItem('dkcEmail')&&lpass.value==localStorage.getItem('dkcPass')?'✅ Welcome':'❌ Wrong login')}
 function recoverPass(){if(rcode.value==localStorage.getItem('dkcCode')||rcode.value==localStorage.getItem('dkcSecret')){
-localStorage.setItem('dkcPass',rnew.value);recMsg.textContent='✅ Same account reset'}else recMsg.textContent='Wrong code'}
+localStorage.setItem('dkcPass',rnew.value);recMsg.textContent='✅ Same account reset'}else recMsg.textContent='❌ Wrong code'}
 let SONGS=[['WAKE UP! Kinga Daniel',1],['DKC Hit 2',2],['DKC Hit 3',3],['DKC Hit 4',4],['Inspiration',5]];
 songs.innerHTML=SONGS.map((s,i)=>`<div class="song" onclick="song(${s[1]},'${s[0]}')"><img src="https://picsum.photos/seed/dkcm${i}/200/200"><div><b>${s[0]}</b><p>Music</p></div><span style="margin-left:auto">▶</span></div>`).join('');
-function song(n,t){audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-'+n+'.mp3';audio.play();nowSong.textContent='▶ '+t;learn(t+' music',4)}
+function song(n,t){audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-'+n+'.mp3';audio.play();nowSong.textContent='▶ '+t;toast('▶ '+t)}
 jobs.innerHTML=[['Jobs Worldwide','Remote'],['Creators','Earn 70%']].map((a,i)=>`<div class="row"><img src="https://picsum.photos/seed/dkcj${i}/200/200"><div><b>${a[0]}</b><p>${a[1]}</p></div></div>`).join('');
 liveList.innerHTML=`<div class="row" onclick="play(0)"><img src="https://picsum.photos/seed/dkcl/200/200"><div><b>DKC Live</b><p>Music / Podcast</p></div></div>`;
 function loadNews(){fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.bbci.co.uk/news/world/rss.xml'))
