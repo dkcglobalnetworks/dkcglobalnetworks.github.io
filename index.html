@@ -960,5 +960,45 @@ nb.onclick=()=>window.open('https://wa.me/254724447791?text='+encodeURIComponent
 clearInterval(mega5);
 },600);
 setTimeout(()=>clearInterval(mega5),20000);
-  </script></body>
+  </script><script>
+let mega6=setInterval(()=>{
+let m=document.getElementById('mega5');if(!m)return;
+if(document.getElementById('mega6')){clearInterval(mega6);return}
+let d=document.createElement('div');d.id='mega6';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">⚖️ BMI Health Calculator</h3>
+<input id="bmiW" type="number" placeholder="Weight kg e.g. 70" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="bmiH" type="number" placeholder="Height cm e.g. 170" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="bmiBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate BMI</button>
+<p id="bmiRes" style="color:#000!important;font-weight:bold;text-align:center"></p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">🎂 Age Calculator</h3>
+<input id="ageDate" type="date" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="ageBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Age</button>
+<p id="ageRes" style="color:#000!important;font-weight:bold;text-align:center"></p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">🏦 Loan Calculator</h3>
+<input id="loanAmt" type="number" placeholder="Loan amount e.g. 10000" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="loanRate" type="number" placeholder="Interest % e.g. 10" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="loanMon" type="number" placeholder="Months e.g. 12" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="loanBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Monthly Pay</button>
+<p id="loanRes" style="color:#000!important;font-weight:bold;text-align:center"></p>
+</div>
+<div style="background:#b00020;color:#fff;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#fff">🚨 Emergency Numbers</h3>
+<p style="color:#fff!important">🇶🇦 Qatar Police/Ambulance: <b>999</b><br>🇶🇦 Qatar Traffic: <b>4890666</b><br>🇰🇪 Kenya Police/Ambulance: <b>999 / 112</b><br>🇰🇪 Kenya Red Cross: <b>1199</b></p>
+<a href="tel:999" style="display:block;text-align:center;background:#fff;color:#b00020;padding:13px;border-radius:30px;font-weight:bold;text-decoration:none">📞 Call 999 Now</a>
+</div>`;
+m.after(d);
+['bmiBtn','ageBtn','loanBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+document.getElementById('bmiBtn').onclick=()=>{let w=+document.getElementById('bmiW').value,h=+document.getElementById('bmiH').value/100;if(!w||!h)return alert('Enter weight and height');let bmi=(w/(h*h)).toFixed(1);let s=bmi<18.5?'Underweight':bmi<25?'Normal ✅':bmi<30?'Overweight':'Obese';document.getElementById('bmiRes').textContent='BMI: '+bmi+' - '+s};
+document.getElementById('ageBtn').onclick=()=>{let v=document.getElementById('ageDate').value;if(!v)return alert('Pick birth date');let b=new Date(v),n=new Date(),a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;document.getElementById('ageRes').textContent='Age: '+a+' years old 🎂'};
+document.getElementById('loanBtn').onclick=()=>{let p=+document.getElementById('loanAmt').value,r=+document.getElementById('loanRate').value/100/12,n=+document.getElementById('loanMon').value;if(!p||!n)return alert('Enter loan and months');let pay=r?p*r/(1-Math.pow(1+r,-n)):p/n;document.getElementById('loanRes').textContent='Pay: '+pay.toFixed(2)+' per month'};
+clearInterval(mega6);
+},600);
+setTimeout(()=>clearInterval(mega6),20000);
+                                                                                                                                                                                                                                                                                         </script></body>
 </html>
