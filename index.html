@@ -705,6 +705,24 @@ all.forEach(d=>{let ok=q&&d.textContent.toLowerCase().includes(q)&&shown<80;d.st
 })}
 let note=document.createElement('p');note.id='speedNote';note.textContent='⚡ Fast Mode: Type above to search 2246 areas';g.prepend(note);
 },2500);
+  </script><script>
+setTimeout(()=>{
+for(let i=1;i<10000;i++){clearInterval(i)}
+let g=document.getElementById('guideCentre');if(!g)return;
+let all=[...g.querySelectorAll('details')];
+let data=all.map(d=>d.querySelector('summary')?d.querySelector('summary').textContent.trim():'');
+all.forEach(d=>d.remove());
+g.querySelectorAll('h3').forEach(h=>h.style.display='none');
+let old=document.querySelector('input[placeholder*="Search DKC"]');if(!old)return;
+let inp=old.cloneNode(true);old.replaceWith(inp);
+let res=document.createElement('div');res.id='fastResults';res.innerHTML='<p>⚡ Type Braids, Yoga, Safari, Jobs...</p>';inp.after(res);
+inp.addEventListener('input',()=>{
+let q=inp.value.toLowerCase().trim();
+if(!q){res.innerHTML='<p>⚡ Type to search 2246 areas</p>';return}
+let m=data.filter(x=>x.toLowerCase().includes(q)).slice(0,80);
+res.innerHTML=m.length?m.map(x=>'<details><summary><b>'+x+'</b></summary><p>'+x+' in DKC GLOBAL. Guides, verified people, prices and community. Verify before paying.</p></details>').join(''):'<p>No result for '+inp.value+'</p>';
+});
+},3500);
   </script>
 </body>
 </html>
