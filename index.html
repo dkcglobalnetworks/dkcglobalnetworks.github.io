@@ -1069,3 +1069,24 @@ clearInterval(fix67);
 setTimeout(()=>clearInterval(fix67),120000);
 </script></script></body>
 </html>
+<script>
+let mega8=setInterval(()=>{
+let m=document.getElementById('fix67');if(!m)return;
+if(document.getElementById('mega8')){clearInterval(mega8);return}
+let d=document.createElement('div');d.id='mega8';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">📝 My Notes / To-Do</h3><textarea id="noteTxt" placeholder="Write note..." style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"></textarea><button id="noteBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Save Note</button><p id="noteRes" style="color:#000!important;font-weight:bold"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">🏷️ Discount Calculator</h3><input id="discPrice" type="number" placeholder="Price e.g. 500" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="discPct" type="number" placeholder="Discount % e.g. 20" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="discBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Discount</button><p id="discRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">⛽ Fuel Cost</h3><input id="fuelKm" type="number" placeholder="Distance km" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="fuelUse" type="number" placeholder="Litres per 100km e.g. 8" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="fuelPrice" type="number" placeholder="Price per litre" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="fuelBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Fuel</button><p id="fuelRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🌍 World Time</h3><p id="timeRes" style="color:#fff!important;font-weight:bold;line-height:1.8"></p></div>`;
+m.after(d);
+['noteBtn','discBtn','fuelBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+noteTxt.value=localStorage.getItem('dkcNote')||'';
+noteBtn.onclick=()=>{localStorage.setItem('dkcNote',noteTxt.value);noteRes.textContent='Saved ✅'};
+discBtn.onclick=()=>{let p=+discPrice.value,x=+discPct.value;if(!p)return alert('Enter price');discRes.textContent='You pay: '+(p*(1-x/100)).toFixed(2)+' | Save: '+(p*x/100).toFixed(2)};
+fuelBtn.onclick=()=>{let km=+fuelKm.value,u=+fuelUse.value,pr=+fuelPrice.value;if(!km||!u||!pr)return alert('Fill all');fuelRes.textContent='Fuel: '+(km*u/100).toFixed(1)+'L | Cost: '+(km*u/100*pr).toFixed(2)};
+function wt(){let f=z=>new Date().toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'});timeRes.innerHTML='🇶🇦 Doha: '+f('Asia/Qatar')+'<br>🇰🇪 Nairobi: '+f('Africa/Nairobi')+'<br>🇬🇧 London: '+f('Europe/London')+'<br>🇺🇸 New York: '+f('America/New_York')}wt();setInterval(wt,1000);
+clearInterval(mega8);
+},800);
+setTimeout(()=>clearInterval(mega8),120000);
+</script>
