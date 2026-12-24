@@ -1210,3 +1210,42 @@ clearInterval(mega12);
 },800);
 setTimeout(()=>clearInterval(mega12),180000);
 </script>
+<script>
+let megaF=setInterval(()=>{
+let m=document.getElementById('mega12');if(!m)return;
+if(document.getElementById('megaF')){clearInterval(megaF);return}
+let d=document.createElement('div');d.id='megaF';
+d.innerHTML=`
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🕌 Prayer Times Doha</h3><p id="prayerRes" style="color:#fff!important;font-weight:bold;line-height:1.8">Loading...</p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">💧 Water + 🔥 Calories</h3><input id="wKg" type="number" placeholder="Weight kg" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="wCm" type="number" placeholder="Height cm" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="wAge" type="number" placeholder="Age" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="wBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Health</button><p id="wRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#000">🎨 Color Picker</h3><input id="colorPick" type="color" value="#25D366" style="width:100px;height:60px;border:0"><p id="colorRes" style="color:#000!important;font-weight:bold;font-size:20px">#25D366</p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">🎓 GPA Calculator</h3><input id="gpaMarks" placeholder="Marks e.g. 80,70,90,60" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="gpaBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Average</button><p id="gpaRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">👟 Shoe Size Converter</h3><input id="shoeEU" type="number" placeholder="EU size e.g. 42" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="shoeBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Convert Shoe</button><p id="shoeRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🔋 Battery + 📱 Device</h3><p id="devRes" style="color:#fff!important;font-weight:bold;line-height:1.8">Loading...</p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">💸 Expense Tracker</h3><input id="expAmt" type="number" placeholder="Expense amount" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="expBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Add Expense</button><button id="expClear" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin-top:6px">Clear Expenses</button><p id="expRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">✅ Daily Habits</h3><label style="color:#000!important"><input type="checkbox" class="habit"> Pray / Meditate</label><br><label style="color:#000!important"><input type="checkbox" class="habit"> Exercise</label><br><label style="color:#000!important"><input type="checkbox" class="habit"> Drink Water</label><br><label style="color:#000!important"><input type="checkbox" class="habit"> Save Money</label><br><label style="color:#000!important"><input type="checkbox" class="habit"> Learn Something</label><p id="habitRes" style="color:#000!important;font-weight:bold"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">💪 Affirmation</h3><p id="affRes" style="color:#fff!important;font-weight:bold"></p><button id="affBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">New Affirmation</button></div>
+<div style="background:#25D366;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">📤 Share DKC GLOBAL</h3><button id="shareBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Share DKC Link</button><button id="copyBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin-top:6px">Copy DKC Link</button></div>`;
+m.after(d);
+['wBtn','gpaBtn','shoeBtn','expBtn','expClear'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+['affBtn','shareBtn','copyBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#fff','important');b.style.setProperty('color','#000','important')});
+fetch('https://api.aladhan.com/v1/timingsByCity?city=Doha&country=Qatar&method=10').then(r=>r.json()).then(x=>{let t=x.data.timings;prayerRes.innerHTML='Fajr: '+t.Fajr+'<br>Dhuhr: '+t.Dhuhr+'<br>Asr: '+t.Asr+'<br>Maghrib: '+t.Maghrib+'<br>Isha: '+t.Isha}).catch(()=>prayerRes.textContent='Unavailable');
+wBtn.onclick=()=>{let kg=+wKg.value,cm=+wCm.value,a=+wAge.value;if(!kg)return alert('Enter weight');wRes.innerHTML='💧 Water: '+(kg*0.035).toFixed(1)+'L/day'+(cm&&a?'<br>🔥 Calories: '+Math.round((10*kg+6.25*cm-5*a+5)*1.4)+'/day':'')};
+colorPick.oninput=()=>colorRes.textContent=colorPick.value.toUpperCase();
+gpaBtn.onclick=()=>{let a=gpaMarks.value.split(',').map(Number).filter(x=>x>=0&&x<=100);if(!a.length)return alert('Enter marks');let avg=a.reduce((s,x)=>s+x,0)/a.length;gpaRes.textContent='Average: '+avg.toFixed(1)+'% '+(avg>=80?'A 🏆':avg>=70?'B':avg>=60?'C':avg>=50?'D':'Try again 💪')};
+shoeBtn.onclick=()=>{let eu=+shoeEU.value;if(!eu)return alert('Enter EU size');shoeRes.innerHTML='EU '+eu+' = UK '+(eu-33.5)+' | US '+(eu-33)};
+devRes.innerHTML='📱 '+navigator.platform+'<br>🌐 '+(navigator.onLine?'Online ✅':'Offline')+'<br>🖥️ '+screen.width+'x'+screen.height;
+if(navigator.getBattery)navigator.getBattery().then(b=>devRes.innerHTML+='<br>🔋 Battery: '+Math.round(b.level*100)+'%'+(b.charging?' Charging ⚡':''));
+let expTotal=+localStorage.getItem('dkcExp')||0;expRes.textContent='Total expenses: '+expTotal.toFixed(2);
+expBtn.onclick=()=>{expTotal+=+expAmt.value||0;localStorage.setItem('dkcExp',expTotal);expRes.textContent='Total expenses: '+expTotal.toFixed(2);expAmt.value=''};
+expClear.onclick=()=>{expTotal=0;localStorage.setItem('dkcExp',0);expRes.textContent='Total expenses: 0.00'};
+document.querySelectorAll('.habit').forEach((h,i)=>{h.checked=localStorage.getItem('habit'+i)=='1';h.onchange=()=>{localStorage.setItem('habit'+i,h.checked?'1':'0');habitRes.textContent=document.querySelectorAll('.habit:checked').length+'/5 done ✅'}});
+habitRes.textContent=document.querySelectorAll('.habit:checked').length+'/5 done ✅';
+let affs=['I am strong, focused and blessed 💪','Money flows to me through hard work 💰','Today I win, no excuses 🏆','I am building DKC GLOBAL to the world 🌍','God is with me, I will succeed 🙏'];
+affBtn.onclick=()=>affRes.textContent=affs[Math.floor(Math.random()*affs.length)];affRes.textContent=affs[3];
+shareBtn.onclick=()=>{if(navigator.share)navigator.share({title:'DKC GLOBAL',text:'DKC GLOBAL - Jobs, Tools, Business',url:'https://dkcglobalnetworks.github.io/'});else window.open('https://wa.me/?text='+encodeURIComponent('DKC GLOBAL https://dkcglobalnetworks.github.io/'),'_blank')};
+copyBtn.onclick=()=>{navigator.clipboard.writeText('https://dkcglobalnetworks.github.io/');alert('DKC link copied ✅')};
+clearInterval(megaF);
+},800);
+setTimeout(()=>clearInterval(megaF),180000);
+          </script>
