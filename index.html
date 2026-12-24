@@ -1090,3 +1090,26 @@ clearInterval(mega8);
 },800);
 setTimeout(()=>clearInterval(mega8),120000);
 </script>
+<script>
+let mega9=setInterval(()=>{
+let m=document.getElementById('mega8');if(!m)return;
+if(document.getElementById('mega9')){clearInterval(mega9);return}
+let d=document.createElement('div');d.id='mega9';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">🕌 Zakat Calculator</h3><input id="zakatAmt" type="number" placeholder="Your savings e.g. 10000" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="zakatBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Zakat 2.5%</button><p id="zakatRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">💼 Salary Calculator</h3><input id="salMonth" type="number" placeholder="Monthly salary" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="salBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate Salary</button><p id="salRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">🧾 VAT Calculator</h3><input id="vatAmt" type="number" placeholder="Amount" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="vatPct" type="number" placeholder="VAT % e.g. 16 Kenya" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="vatBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Add VAT</button><p id="vatRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🎲 Dice + 🪙 Coin</h3><p id="gameRes" style="color:#fff!important;font-weight:bold;font-size:28px">🎲 🪙</p><button id="diceBtn" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">Roll Dice</button> <button id="coinBtn" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">Flip Coin</button></div>`;
+m.after(d);
+['zakatBtn','salBtn','vatBtn','diceBtn','coinBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+diceBtn.style.setProperty('background','#fff','important');diceBtn.style.setProperty('color','#000','important');
+coinBtn.style.setProperty('background','#fff','important');coinBtn.style.setProperty('color','#000','important');
+zakatBtn.onclick=()=>{let a=+zakatAmt.value;if(!a)return alert('Enter savings');zakatRes.textContent='Zakat: '+(a*0.025).toFixed(2)};
+salBtn.onclick=()=>{let a=+salMonth.value;if(!a)return alert('Enter salary');salRes.innerHTML='Daily: '+(a/30).toFixed(2)+'<br>Weekly: '+(a/4.33).toFixed(2)+'<br>Yearly: '+(a*12).toFixed(2)};
+vatBtn.onclick=()=>{let a=+vatAmt.value,v=+vatPct.value;if(!a)return alert('Enter amount');vatRes.textContent='Total with VAT: '+(a*(1+v/100)).toFixed(2)};
+diceBtn.onclick=()=>gameRes.textContent='🎲 '+(1+Math.floor(Math.random()*6));
+coinBtn.onclick=()=>gameRes.textContent=Math.random()<0.5?'🪙 Heads':'🪙 Tails';
+clearInterval(mega9);
+},800);
+setTimeout(()=>clearInterval(mega9),120000);
+</script>
