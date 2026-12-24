@@ -438,4 +438,4 @@ function loadNews(){fetch('https://api.rss2json.com/v1/api.json?rss_url='+encode
 dataMode.value=localStorage.getItem('dkcDataMode')||'auto';
 draw();drawHistory();drawAlerts();loadNews();netInfo();loadOnline();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script>setInterval(()=>{document.querySelectorAll('.micons').forEach(m=>{if(m.dataset.done)return;m.dataset.done=1;let L=['Like','Save','Subscribe'];[...m.children].forEach((s,i)=>{let x=document.createElement('small');x.textContent=s.textContent.includes('✓')?'Subscribed':L[i];s.appendChild(x)});let d=document.createElement('div');d.className='howto';d.innerHTML='Tap ＋ <b>Subscribe</b> to follow this channel. New videos appear in <b>Subs</b> and 🔔 Notifications. Tap again to unsubscribe.';m.closest('.meta').appendChild(d)})},500);
