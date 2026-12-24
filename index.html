@@ -891,5 +891,40 @@ document.querySelectorAll('#mega3 p').forEach(p=>p.style.setProperty('color',p.c
 clearInterval(mega3);
 },600);
 setTimeout(()=>clearInterval(mega3),20000);
+</script><script>
+let mega4=setInterval(()=>{
+let m=document.getElementById('mega3');if(!m)return;
+if(document.getElementById('mega4')){clearInterval(mega4);return}
+document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('Top')){b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important');b.style.setProperty('border','1px solid #fff','important')}});
+let quotes=['🚀 Start small, grow global. DKC GLOBAL','💪 Your business deserves customers.','🌍 Kenya to Qatar to the World.','🔥 Today is your day, keep pushing.','⭐ Featured listings get seen first.'];
+let q=quotes[new Date().getDate()%quotes.length];
+let d=document.createElement('div');d.id='mega4';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;text-align:center">
+<h3 style="display:block!important;color:#000">💡 Daily Motivation</h3>
+<p style="color:#222!important;font-size:18px"><b>${q}</b></p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">💱 Money Converter</h3>
+<p style="color:#222!important">Approx: 1 QAR = 35 KES | 1 USD = 129 KES | 1 USD = 3.64 QAR</p>
+<input id="moneyAmt" type="number" placeholder="Enter amount e.g. 100" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="moneyBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Convert</button>
+<p id="moneyOut" style="color:#222!important;font-weight:bold"></p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;border:2px solid #111">
+<h3 style="display:block!important;color:#000">🔔 Get Job Alerts FREE</h3>
+<input id="jobName" placeholder="Your Name" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="jobType" placeholder="Job you want e.g. Driver, Salon, Security" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<input id="jobLoc" placeholder="Location e.g. Doha, Nairobi" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc">
+<button id="jobBtn" style="width:100%;padding:14px;border:0;border-radius:30px;font-weight:bold">📲 Send Job Alert Request</button>
+</div>`;
+m.after(d);
+let mb=document.getElementById('moneyBtn');mb.style.setProperty('background','#111','important');mb.style.setProperty('color','#fff','important');
+let jb=document.getElementById('jobBtn');jb.style.setProperty('background','#25D366','important');jb.style.setProperty('color','#fff','important');
+mb.onclick=()=>{let a=parseFloat(document.getElementById('moneyAmt').value)||0;document.getElementById('moneyOut').innerHTML=a+' QAR = '+(a*35).toLocaleString()+' KES<br>'+a+' USD = '+(a*129).toLocaleString()+' KES = '+(a*3.64).toFixed(2)+' QAR<br>'+a+' KES = '+(a/35).toFixed(2)+' QAR = '+(a/129).toFixed(2)+' USD'};
+jb.onclick=()=>{let t='DKC Job Alert\nName: '+document.getElementById('jobName').value+'\nJob: '+document.getElementById('jobType').value+'\nLocation: '+document.getElementById('jobLoc').value;window.open('https://wa.me/254724447791?text='+encodeURIComponent(t),'_blank')};
+clearInterval(mega4);
+},600);
+setTimeout(()=>clearInterval(mega4),20000);
 </script></body>
 </html>
