@@ -822,5 +822,46 @@ let c=document.getElementById('copyAnn');if(c){c.style.setProperty('background',
 clearInterval(fixBtns);
 },600);
 setTimeout(()=>clearInterval(fixBtns),20000);
+</script><script>
+let mega2=setInterval(()=>{
+let m=document.getElementById('megaNext');if(!m)return;
+if(document.getElementById('mega2')){clearInterval(mega2);return}
+let share=m.querySelector('a[href*="wa.me/?text"]');
+let copy=document.getElementById('copyAnn');
+if(share){share.style.cssText='display:block;width:90%;margin:10px auto;padding:14px;border-radius:30px;background:#25D366;color:#fff;text-decoration:none;font-weight:bold;text-align:center'}
+if(copy){copy.style.cssText='display:block;width:90%;margin:10px auto;padding:14px;border:0;border-radius:30px;background:#fff;color:#000;font-weight:bold'}
+let d=document.createElement('div');d.id='mega2';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;text-align:center">
+<h3 style="display:block!important;color:#000">🇰🇪🇶🇦 Choose Country</h3>
+<div id="countryBtns" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">💰 Listing Prices</h3>
+<p>🆓 <b>FREE:</b> Normal listing</p>
+<p>⭐ <b>FEATURED:</b> KES 500 / QAR 20 per month, top of search</p>
+<p>👑 <b>PREMIUM:</b> KES 1,500 / QAR 50 per month, poster + WhatsApp button</p>
+<a href="https://wa.me/254724447791?text=I%20want%20FEATURED%20listing%20on%20DKC%20GLOBAL" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;padding:13px;border-radius:30px;text-decoration:none;font-weight:bold">📲 Buy Featured on WhatsApp</a>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">⭐ Reviews</h3>
+<p>⭐⭐⭐⭐⭐ "Found jobs and business help fast" - Nairobi</p>
+<p>⭐⭐⭐⭐⭐ "Best guide for Kenyans in Qatar" - Doha</p>
+<p>⭐⭐⭐⭐⭐ "2246 areas in one place" - Mombasa</p>
+</div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">❓ FAQ</h3>
+<p><b>Is listing free?</b><br>Yes, fill Add Your Business form above.</p>
+<p><b>How do customers contact me?</b><br>By your WhatsApp number.</p>
+<p><b>Which countries?</b><br>Kenya, Qatar and worldwide.</p>
+</div>`;
+m.after(d);
+let inp=document.querySelector('input[placeholder*="Search DKC"]');
+let countries=['Kenya','Qatar Doha','Nairobi','Mombasa','Kisumu','Dubai','UK','USA'];
+let cb=document.getElementById('countryBtns');
+countries.forEach(t=>{let b=document.createElement('button');b.textContent='📍 '+t;b.style.cssText='padding:10px 14px;border-radius:25px;border:1px solid #ddd;font-weight:bold';b.style.setProperty('color','#000','important');b.style.setProperty('background','#f1f1f1','important');b.onclick=()=>{inp.value=t;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.scrollIntoView({behavior:'smooth'})};cb.appendChild(b)});
+clearInterval(mega2);
+},600);
+setTimeout(()=>clearInterval(mega2),20000);
 </script></body>
 </html>
