@@ -814,5 +814,13 @@ btns.forEach(b=>{b.style.setProperty('color','#000','important');b.style.setProp
 clearInterval(fixTrend);
 },600);
 setTimeout(()=>clearInterval(fixTrend),20000);
+</script><script>
+let fixBtns=setInterval(()=>{
+let s=document.getElementById('bizSend');if(!s)return;
+s.style.setProperty('background','#25D366','important');s.style.setProperty('color','#fff','important');s.style.setProperty('display','block','important');
+let c=document.getElementById('copyAnn');if(c){c.style.setProperty('background','#fff','important');c.style.setProperty('color','#000','important')}
+clearInterval(fixBtns);
+},600);
+setTimeout(()=>clearInterval(fixBtns),20000);
 </script></body>
 </html>
