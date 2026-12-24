@@ -614,6 +614,27 @@ i.oninput=upd;upd()},500);
 setInterval(()=>{let g=document.getElementById('guideCentre');if(!g||document.getElementById('area7'))return;
 let c=['🇰🇪 Kenya','🇹🇿 Tanzania','🇺🇬 Uganda','🇷🇼 Rwanda','🇧🇮 Burundi','🇪🇹 Ethiopia','🇸🇴 Somalia','🇸🇸 South Sudan','🇸🇩 Sudan','🇪🇬 Egypt','🇳🇬 Nigeria','🇬🇭 Ghana','🇿🇦 South Africa','🇿🇲 Zambia','🇿🇼 Zimbabwe','🇲🇼 Malawi','🇲🇿 Mozambique','🇦🇴 Angola','🇨🇩 DR Congo','🇨🇲 Cameroon','🇨🇮 Ivory Coast','🇸🇳 Senegal','🇲🇦 Morocco','🇩🇿 Algeria','🇹🇳 Tunisia','🇱🇾 Libya','🇧🇼 Botswana','🇳🇦 Namibia','🇲🇬 Madagascar','🇲🇺 Mauritius','🇪🇷 Eritrea','🇩🇯 Djibouti','🇲🇱 Mali','🇧🇫 Burkina Faso','🇳🇪 Niger','🇹🇩 Chad','🇬🇳 Guinea','🇸🇱 Sierra Leone','🇱🇷 Liberia','🇹🇬 Togo','🇶🇦 Qatar','🇦🇪 UAE','🇸🇦 Saudi Arabia','🇰🇼 Kuwait','🇴🇲 Oman','🇧🇭 Bahrain','🇾🇪 Yemen','🇯🇴 Jordan','🇱🇧 Lebanon','🇮🇶 Iraq','🇮🇷 Iran','🇮🇳 India','🇵🇰 Pakistan','🇧🇩 Bangladesh','🇱🇰 Sri Lanka','🇳🇵 Nepal','🇵🇭 Philippines','🇮🇩 Indonesia','🇲🇾 Malaysia','🇸🇬 Singapore','🇹🇭 Thailand','🇻🇳 Vietnam','🇨🇳 China','🇯🇵 Japan','🇰🇷 South Korea','🇹🇷 Turkey','🇲🇲 Myanmar','🇰🇭 Cambodia','🇦🇫 Afghanistan','🇲🇻 Maldives','🇬🇧 United Kingdom','🇮🇪 Ireland','🇩🇪 Germany','🇫🇷 France','🇮🇹 Italy','🇪🇸 Spain','🇳🇱 Netherlands','🇧🇪 Belgium','🇸🇪 Sweden','🇳🇴 Norway','🇩🇰 Denmark','🇫🇮 Finland','🇨🇭 Switzerland','🇦🇹 Austria','🇵🇹 Portugal','🇬🇷 Greece','🇵🇱 Poland','🇨🇿 Czech Republic','🇭🇺 Hungary','🇷🇴 Romania','🇺🇸 USA','🇨🇦 Canada','🇲🇽 Mexico','🇧🇷 Brazil','🇦🇷 Argentina','🇨🇱 Chile','🇨🇴 Colombia','🇯🇲 Jamaica','🇦🇺 Australia','🇳🇿 New Zealand'];
 g.innerHTML+=`<div id="area7"><h3>🌍 100 Country Centres</h3></div>`+c.map(x=>`<details><summary><b>${x} Centre</b></summary><p>${x} music, news from verified sources, sports, culture, language, creators, jobs education, travel, community in DKC GLOBAL. Respect local laws and culture.</p></details>`).join('')},500);
+</script><script>
+setInterval(function() {
+  var i = document.getElementById('guideSearch');
+  var c = document.getElementById('guideCount');
+  if (!i || i.dataset.fix) return;
+  i.dataset.fix = '1';
+
+  function upd() {
+    var q = i.value.toLowerCase();
+    var n = 0;
+    document.querySelectorAll('#guideCentre details').forEach(function(d) {
+      var ok = d.innerText.toLowerCase().includes(q);
+      d.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    if (c) c.textContent = n + ' areas';
+  }
+
+  i.oninput = upd;
+  upd();
+}, 500);
 </script>
 </body>
 </html>
