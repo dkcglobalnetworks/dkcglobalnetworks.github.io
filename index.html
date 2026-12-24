@@ -806,5 +806,13 @@ clearInterval(megaNext);
 },600);
 setTimeout(()=>clearInterval(megaNext),20000);
 </script>
-</body>
+ <script>
+let fixTrend=setInterval(()=>{
+let btns=document.querySelectorAll('#trendBtns button');
+if(!btns.length)return;
+btns.forEach(b=>{b.style.setProperty('color','#000','important');b.style.setProperty('background','#f1f1f1','important')});
+clearInterval(fixTrend);
+},600);
+setTimeout(()=>clearInterval(fixTrend),20000);
+</script></body>
 </html>
