@@ -863,5 +863,33 @@ countries.forEach(t=>{let b=document.createElement('button');b.textContent='📍
 clearInterval(mega2);
 },600);
 setTimeout(()=>clearInterval(mega2),20000);
+</script>  <script>
+let mega3=setInterval(()=>{
+let m=document.getElementById('mega2');if(!m)return;
+if(document.getElementById('mega3')){clearInterval(mega3);return}
+document.querySelectorAll('#megaNext p,#mega2 p,#allInOne2 p').forEach(p=>p.style.setProperty('color','#222','important'));
+let d=document.createElement('div');d.id='mega3';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0">
+<h3 style="display:block!important;color:#000">🏆 Real Listings</h3>
+<p style="color:#222!important">Be the FIRST business listed here FREE. Fill Add Your Business form above, we publish you here.</p>
+<a href="https://wa.me/254724447791?text=Publish%20my%20business%20on%20DKC%20GLOBAL" target="_blank" style="display:block;text-align:center;background:#111;color:#fff;padding:13px;border-radius:30px;text-decoration:none;font-weight:bold">🚀 Be First - WhatsApp Us</a>
+</div>
+<div style="background:#ffecec;color:#000;padding:18px;border-radius:16px;margin:12px 0;border:2px solid red">
+<h3 style="display:block!important;color:#000">🚨 Emergency</h3>
+<p style="color:#222!important">🇰🇪 Kenya Police / Ambulance: <b>999 / 112</b></p>
+<p style="color:#222!important">🇶🇦 Qatar Police / Ambulance: <b>999</b></p>
+<p style="color:#222!important">🌍 DKC Support WhatsApp: <b>+254724447791</b></p>
+</div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center">
+<h3 style="display:block!important;color:#fff">📲 Install DKC App</h3>
+<p style="color:#fff!important">Tap browser menu ⋮ > Add to Home Screen > Add</p>
+<p style="color:#fff!important">© 2026 DKC GLOBAL / Daniel Kinga Chege</p>
+</div>`;
+m.after(d);
+document.querySelectorAll('#mega3 p').forEach(p=>p.style.setProperty('color',p.closest('div').style.background.includes('17')?'#fff':'#222','important'));
+clearInterval(mega3);
+},600);
+setTimeout(()=>clearInterval(mega3),20000);
 </script></body>
 </html>
