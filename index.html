@@ -1274,3 +1274,28 @@ clearInterval(polish);
 },800);
 setTimeout(()=>clearInterval(polish),180000);
 </script>
+<script>
+let appStage=setInterval(()=>{
+let m=document.getElementById('polish');if(!m)return;
+if(document.getElementById('appStage')){clearInterval(appStage);return}
+let d=document.createElement('div');d.id='appStage';
+d.innerHTML=`
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🗂️ DKC Categories</h3>
+<button class="catBtn" data-q="loan" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin:4px 0">💰 Money</button>
+<button class="catBtn" data-q="bmi" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin:4px 0">❤️ Health</button>
+<button class="catBtn" data-q="weather" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin:4px 0">🌤️ Doha</button>
+<button class="catBtn" data-q="qr" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin:4px 0">🛠️ Tools</button>
+<button class="catBtn" data-q="joke" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin:4px 0">😂 Fun</button>
+<button class="catBtn" data-q="habit" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold;margin:4px 0">✅ Daily</button></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">⭐ My Favorite Tools</h3><input id="favTxt" placeholder="Tool name e.g. Loan" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="favBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Save Favorite ⭐</button><p id="favRes" style="color:#000!important;font-weight:bold"></p></div>`;
+m.after(d);
+document.querySelectorAll('.catBtn').forEach(b=>{b.style.setProperty('background','#fff','important');b.style.setProperty('color','#000','important');b.onclick=()=>{let h=[...document.querySelectorAll('h3')].find(x=>x.textContent.toLowerCase().includes(b.dataset.q));if(h)h.scrollIntoView({behavior:'smooth',block:'center'})}});
+favBtn.style.setProperty('background','#111','important');favBtn.style.setProperty('color','#fff','important');
+let favs=JSON.parse(localStorage.getItem('dkcFavs')||'[]');
+let showFavs=()=>favRes.innerHTML=favs.length?favs.map(f=>'⭐ '+f).join('<br>'):'No favorites yet';
+showFavs();
+favBtn.onclick=()=>{if(!favTxt.value.trim())return alert('Type tool name');favs.push(favTxt.value.trim());localStorage.setItem('dkcFavs',JSON.stringify(favs));favTxt.value='';showFavs()};
+clearInterval(appStage);
+},800);
+setTimeout(()=>clearInterval(appStage),180000);
+</script>
