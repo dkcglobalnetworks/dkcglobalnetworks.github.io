@@ -723,6 +723,14 @@ let m=data.filter(x=>x.toLowerCase().includes(q)).slice(0,80);
 res.innerHTML=m.length?m.map(x=>'<details><summary><b>'+x+'</b></summary><p>'+x+' in DKC GLOBAL. Guides, verified people, prices and community. Verify before paying.</p></details>').join(''):'<p>No result for '+inp.value+'</p>';
 });
 },3500);
+  </script><script>
+let fix=setInterval(()=>{
+let inp=document.querySelector('input[placeholder*="Search DKC"]');
+if(inp){inp.removeAttribute('oninput');inp.removeAttribute('onkeyup');inp.oninput=null;inp.onkeyup=null}
+let s=document.getElementById('hideHeads');
+if(!s){s=document.createElement('style');s.id='hideHeads';s.textContent='#guideCentre h3{display:none!important}';document.head.appendChild(s)}
+},300);
+setTimeout(()=>clearInterval(fix),15000);
   </script>
 </body>
 </html>
