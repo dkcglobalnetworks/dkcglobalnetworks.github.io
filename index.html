@@ -635,6 +635,13 @@ setInterval(function() {
   i.oninput = upd;
   upd();
 }, 500);
+</script><script>
+setInterval(()=>{let g=document.getElementById('guideCentre');if(!g||document.getElementById('area8'))return;
+let c=['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Thika','Meru','Nyeri','Kakamega','Kisii','Machakos','Kitale','Garissa','Malindi','Lamu','Naivasha','Kericho','Bungoma','Busia','Migori','Dar es Salaam','Arusha','Mwanza','Dodoma','Kampala','Entebbe','Jinja','Kigali','Bujumbura','Addis Ababa','Mogadishu','Juba','Khartoum','Cairo','Lagos','Abuja','Accra','Johannesburg','Cape Town','Durban','Pretoria','Lusaka','Harare','Lilongwe','Maputo','Luanda','Kinshasa','Abidjan','Dakar','Casablanca','Doha','Dubai','Abu Dhabi','Riyadh','Jeddah','Kuwait City','Muscat','Manama','Mumbai','Delhi','Bangalore','Chennai','Hyderabad','Karachi','Dhaka','Manila','Jakarta','Kuala Lumpur','Singapore','Bangkok','Ho Chi Minh','Beijing','Shanghai','Hong Kong','Tokyo','Seoul','Istanbul','London','Manchester','Birmingham','Dublin','Berlin','Munich','Paris','Rome','Milan','Madrid','Barcelona','Amsterdam','Brussels','Stockholm','Oslo','Copenhagen','Zurich','Vienna','Lisbon','Athens','Warsaw','Toronto','Vancouver'];
+g.innerHTML+='<div id="area8"><h3>🏙️ 100 City Centres</h3></div>'+c.map(x=>'<details><summary><b>🏙️ '+x+' Centre</b></summary><p>'+x+' music, creators, verified news, sports, events, jobs education, travel, community in DKC GLOBAL.</p></details>').join('')},500);
+setInterval(()=>{let i=document.getElementById('guideSearch'),c=document.getElementById('guideCount');if(!i||window._gs===i)return;window._gs=i;
+function upd(){let q=i.value.toLowerCase(),n=0;document.querySelectorAll('#guideCentre details').forEach(d=>{let ok=d.innerText.toLowerCase().includes(q);d.style.display=ok?'':'none';if(ok)n++});if(c)c.textContent=n+' areas'}
+i.oninput=upd;upd()},500);
 </script>
 </body>
 </html>
