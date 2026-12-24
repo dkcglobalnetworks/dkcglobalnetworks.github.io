@@ -1157,3 +1157,35 @@ clearInterval(mega11);
 },800);
 setTimeout(()=>clearInterval(mega11),120000);
 </script>                                                                             </script>
+<script>
+let fix1011=setInterval(()=>{
+let m=document.getElementById('mega9');if(!m)return;
+if(document.getElementById('fix1011')){clearInterval(fix1011);return}
+['mega10','mega11'].forEach(id=>{let e=document.getElementById(id);if(e)e.remove()});
+let d=document.createElement('div');d.id='fix1011';
+d.innerHTML=`
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">✍️ Word Counter</h3><textarea id="wordTxt" placeholder="Type text..." style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"></textarea><button id="wordBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Count Words</button><p id="wordRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#000">📷 QR Generator</h3><input id="qrTxt" placeholder="Link or text" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="qrBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Make QR</button><div id="qrRes"></div></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#000">⏱️ Stopwatch</h3><p id="swRes" style="color:#000!important;font-weight:bold;font-size:32px">00:00</p><button id="swStart" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">Start/Stop</button> <button id="swReset" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">Reset</button></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#fff">🎡 Random Picker</h3><textarea id="pickTxt" placeholder="Names, one per line" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"></textarea><button id="pickBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Pick Winner 🏆</button><p id="pickRes" style="color:#fff!important;font-weight:bold;text-align:center;font-size:22px"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">📊 Percentage</h3><input id="pctA" type="number" placeholder="Number e.g. 50" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="pctB" type="number" placeholder="Of total e.g. 200" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="pctBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Calculate %</button><p id="pctRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">📅 Days Between Dates</h3><input id="date1" type="date" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><input id="date2" type="date" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"><button id="dateBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Count Days</button><p id="dateRes" style="color:#000!important;font-weight:bold;text-align:center"></p></div>
+<div style="background:#fff;color:#000;padding:18px;border-radius:16px;margin:12px 0"><h3 style="display:block!important;color:#000">🔤 Case Converter</h3><textarea id="caseTxt" placeholder="Type text..." style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc"></textarea><button id="upperBtn" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">UPPER</button> <button id="lowerBtn" style="width:48%;padding:13px;border:0;border-radius:30px;font-weight:bold">lower</button><p id="caseRes" style="color:#000!important;font-weight:bold"></p></div>
+<div style="background:#111;color:#fff;padding:18px;border-radius:16px;margin:12px 0;text-align:center"><h3 style="display:block!important;color:#fff">🍀 Lucky Number</h3><p id="luckyRes" style="color:#fff!important;font-weight:bold;font-size:36px"></p><button id="luckyBtn" style="width:100%;padding:13px;border:0;border-radius:30px;font-weight:bold">Get Lucky Number</button></div>`;
+m.after(d);
+['wordBtn','qrBtn','swStart','swReset','pctBtn','dateBtn','upperBtn','lowerBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#111','important');b.style.setProperty('color','#fff','important')});
+['pickBtn','luckyBtn'].forEach(id=>{let b=document.getElementById(id);b.style.setProperty('background','#fff','important');b.style.setProperty('color','#000','important')});
+wordBtn.onclick=()=>{let t=wordTxt.value.trim();wordRes.textContent='Words: '+(t?t.split(/\s+/).length:0)+' | Characters: '+wordTxt.value.length};
+qrBtn.onclick=()=>{if(!qrTxt.value)return alert('Enter text');qrRes.innerHTML='<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(qrTxt.value)+'" style="width:220px;height:220px">'};
+let sw=0,swInt=null;swStart.onclick=()=>{if(swInt){clearInterval(swInt);swInt=null}else swInt=setInterval(()=>{sw++;swRes.textContent=String(Math.floor(sw/60)).padStart(2,'0')+':'+String(sw%60).padStart(2,'0')},1000)};
+swReset.onclick=()=>{sw=0;clearInterval(swInt);swInt=null;swRes.textContent='00:00'};
+pickBtn.onclick=()=>{let a=pickTxt.value.split('\n').filter(Boolean);if(!a.length)return alert('Enter names');pickRes.textContent='🏆 '+a[Math.floor(Math.random()*a.length)]};
+pctBtn.onclick=()=>{if(!+pctB.value)return alert('Enter total');pctRes.textContent=pctA.value+' is '+(pctA.value/pctB.value*100).toFixed(1)+'% of '+pctB.value};
+dateBtn.onclick=()=>{if(!date1.value||!date2.value)return alert('Pick dates');dateRes.textContent=Math.abs(Math.round((new Date(date2.value)-new Date(date1.value))/864e5))+' days'};
+upperBtn.onclick=()=>caseRes.textContent=caseTxt.value.toUpperCase();
+lowerBtn.onclick=()=>caseRes.textContent=caseTxt.value.toLowerCase();
+luckyBtn.onclick=()=>{let n=new Date();luckyRes.textContent='🍀 '+((n.getFullYear()*372+(n.getMonth()+1)*31+n.getDate())%99+1)};
+clearInterval(fix1011);
+},800);
+setTimeout(()=>clearInterval(fix1011),180000);
+</script>
