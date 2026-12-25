@@ -1483,4 +1483,6 @@ fGradB.onclick=()=>{let a='#'+Math.floor(Math.random()*16777215).toString(16),b=
 clearInterval(sF)},1000);</script>
 <script>
 setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){let t=n.nodeValue.trim();if(t.startsWith('Now Serving'))n.nodeValue='Proudly Serving Kenya and Clients Worldwide';if(t.includes('Kenya and Worldwide')&&!t.startsWith('Proudly'))n.nodeValue='Kenya and Worldwide';if(t.includes('Kenya - Worldwide'))n.nodeValue='Kenya and Worldwide'}},100);
+</script><script>
+setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.nodeValue.includes('Worldwide & Worldwide'))n.nodeValue=n.nodeValue.replace('Kenya, Worldwide & Worldwide','Kenya and Worldwide')}if(!document.getElementById('dkcServe')){let b=[...document.querySelectorAll('button,a')].find(e=>e.textContent.includes('Share on WhatsApp'));if(b){let d=document.createElement('div');d.id='dkcServe';d.textContent='Proudly Serving Kenya and Clients Worldwide';d.style.cssText='color:#fff;font-weight:bold;margin:12px 0;text-align:center';b.parentNode.insertBefore(d,b)}}},300);
 </script>
