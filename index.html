@@ -1,52 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DKC GLOBAL NETWORKS</title>
+<title>DKC GLOBAL - Videos, Live, Music, News, Jobs, Earn Money</title>
+<meta name="description" content="DKC GLOBAL NETWORKS by Dan Kinga Daniel. Videos, Shorts, Live, Music, News, Jobs, Business worldwide.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#000;color:#fff;padding-bottom:80px}
-header{text-align:center;padding:20px 16px}header img{width:150px;height:150px;object-fit:contain;border-radius:50%}
-h1{margin:10px 0 4px;font-size:28px}.tag{color:#e50914;font-weight:bold}
-section{padding:24px 16px;max-width:800px;margin:auto}h2{text-align:center}
-.card{background:#111;border:1px solid #333;border-radius:16px;padding:20px;text-align:center}
-textarea{width:100%;min-height:120px;border-radius:12px;padding:12px;font-size:16px}
-button{background:#e50914;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:bold;margin-top:12px}
-.contact{background:#fff;color:#000;border-radius:20px;padding:24px 16px;text-align:center}
-.contact img{width:100%;max-width:420px;height:auto;display:block;margin:16px auto}
-.world{font-size:20px;font-weight:bold}
-nav{position:fixed;left:0;right:0;bottom:0;background:#111;display:flex;justify-content:space-around;padding:14px 0;border-top:1px solid #333}
-nav a{color:#fff;text-decoration:none;font-weight:bold}
-</style>
-</head>
-<body>
-<header id="home">
-<img src="file_00000000c7a8921198d43fe52dff3905.png" alt="DKC GLOBAL">
-<h1>DKC GLOBAL NETWORKS</h1>
-<div class="tag">Connect. Create. Grow.</div>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff;padding-bottom:76px}
+header{position:sticky;top:0;background:#0f0f0f;padding:10px;z-index:9}
+.top{display:flex;align-items:center;gap:8px}.toplogo,.ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff}
+.logo{font-weight:900}.sp{flex:1}button{background:none;color:#fff;border:0;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:18px;overflow:auto;padding:12px 2px;white-space:nowrap}
+.page{display:none}.page.on{display:block}h2{margin:18px 14px 10px}
+.box{margin:10px 14px;padding:14px;border:1px solid #272727;border-radius:14px}.box p{color:#bbb;line-height:1.6}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #333;border-radius:10px;background:#121212;color:#fff}
+.red{background:#e50914;width:100%;padding:13px;border-radius:10px}.blue{width:100%;padding:13px;text-align:left}
+video.main{width:100%;aspect-ratio:16/9;background:#000}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.meta{padding:12px 14px;background:#181818;margin-bottom:10px}.shortsrow{display:flex;gap:10px;overflow:auto;padding:0 14px}
+.short{flex:none;width:150px}.short img{width:150px;height:260px;object-fit:cover;border-radius:12px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #222}.row img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.contact{background:#fff;color:#000;border-radius:20px;padding:24px 16px;text-align:center;margin:14px}
+.contact img{width:100%;max-width:420px;display:block;margin:16px auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222}
+nav button{font-size:11px}nav span{display:block;font-size:22px}
+footer{text-align:center;color:#aaa;padding:28px 16px 90px;line-height:1.7}footer img{width:70px;height:70px;border-radius:50%;background:#fff;object-fit:cover}
+</style></head><body>
+<header><div class="top">
+<img class="toplogo" src="file_00000000c7a8921198d43fe52dff3905.png">
+<div class="logo">DKC GLOBAL</div><div class="sp"></div>
+<button onclick="owner()">CNTR</button><button onclick="show('Alerts')">🔔9+</button><button onclick="show('Home')">⌕</button></div>
+<div class="tabs"><span onclick="show('Home')">Home</span><span onclick="show('Music')">Music</span><span onclick="show('News')">News</span><span onclick="show('Live')">Podcasts</span><span onclick="show('Reels')">Posts</span><span onclick="show('History')">History</span><span onclick="show('More')">More</span></div>
 </header>
-<section id="shorts"><h2>Shorts</h2><div class="card">DKC Shorts coming here.</div></section>
-<section id="live"><h2>Live</h2><div class="card">DKC Live coming here.</div></section>
-<section>
-<h2>📝 My Notes</h2>
-<textarea id="notes" placeholder="Write your notes here..."></textarea>
-<button onclick="localStorage.setItem('dkcNotes',document.getElementById('notes').value);alert('Saved')">Save Notes</button>
+
+<section class="page on" id="pHome">
+<div class="box"><b>Welcome to DKC GLOBAL 🌍</b><p>Connect. Create. Grow. HD videos, easy upload, registration, earn safely.</p>
+<button class="blue" onclick="show('Create')">📤 Easy Upload</button>
+<button class="blue" onclick="show('Account')">👤 Registration</button></div>
+<video id="player" class="main" controls playsinline poster="https://picsum.photos/seed/dkc1/1280/720"></video>
+<div class="box"><b id="now">WAKE UP! Kinga Daniel</b><p>@kingadaniel9837 • DKC GLOBAL NETWORKS</p>
+<button onclick="alert('Liked ♡')">♡ Like</button> <button onclick="alert('Saved')">Save</button> <button onclick="navigator.share?navigator.share({title:'DKC GLOBAL',url:location.href}):alert(location.href)">Share</button> <button onclick="show('Earn')">Earn</button></div>
+<div id="feed"></div><h2>Shorts</h2><div class="shortsrow" id="shortsRow"></div>
+<div class="box"><h2>📝 My Notes</h2><textarea id="notes" placeholder="Write your notes..."></textarea>
+<button class="red" onclick="localStorage.setItem('dkcNotes',notes.value);alert('Saved')">Save Notes</button></div>
 </section>
-<section id="contact">
-<div class="contact">
-<h2>CONTACT DKC</h2>
-<img src="file_00000000c7a8921198d43fe52dff3905.png" alt="DKC GLOBAL">
-<div class="world">🌍 Worldwide Service</div>
-</div>
-</section>
+
+<section class="page" id="pShorts"><h2>⚡ Shorts</h2><div id="shorts"></div></section>
+<section class="page" id="pLive"><h2>📡 Live / Podcasts</h2><div class="box"><b>🔴 DKC LIVE</b><p>Live, podcasts, business, music.</p><button class="red" onclick="play(0)">Watch Live</button><button class="blue" onclick="cam()">Go Live Camera+Mic</button><video id="camv" autoplay muted playsinline style="width:100%"></video></div></section>
+<section class="page" id="pReels"><h2>🎬 Reels / Posts</h2><div id="reels"></div></section>
+<section class="page" id="pMusic"><h2>🎵 Music</h2><div class="box"><audio id="audio" controls style="width:100%"></audio><p id="songName">Choose song</p></div><div id="songs"></div></section>
+<section class="page" id="pNews"><h2>📰 News</h2><div id="news"><div class="box">Loading news...</div></div></section>
+<section class="page" id="pJobs"><h2>💼 Jobs & Business</h2><div id="jobs"></div></section>
+<section class="page" id="pHistory"><h2>🕘 History</h2><div class="box" id="hist">Private history</div></section>
+<section class="page" id="pAlerts"><h2>🔔 Notifications</h2><div class="box">New video, Live soon, Music, News, Jobs, © All Rights Reserved</div></section>
+
+<section class="page" id="pCreate"><h2>📤 Easy Upload & Earn</h2><div class="box">
+<input type="file" accept="video/*,audio/*,image/*"><input id="ut" placeholder="Title"><input placeholder="OR paste link">
+<select><option>Video</option><option>Short</option><option>Reel</option><option>Music</option><option>Podcast</option><option>Live</option></select>
+<label><input type="checkbox" style="width:auto"> I own this, respect All Rights Reserved</label>
+<button class="red" onclick="alert('✅ Upload received for checking')">Post Upload</button></div></section>
+
+<section class="page" id="pMore"><h2>More</h2><div class="box">
+<button class="blue" onclick="show('Create')">📤 Easy Upload</button><button class="blue" onclick="show('Account')">👤 Registration</button>
+<button class="blue" onclick="show('Music')">🎵 Music</button><button class="blue" onclick="show('News')">📰 News</button>
+<button class="blue" onclick="show('Jobs')">💼 Jobs</button><button class="blue" onclick="show('Member')">⭐ Membership</button>
+<button class="blue" onclick="show('Earn')">💰 Earn</button><button class="blue" onclick="show('Policy')">📜 Rights & Privacy</button>
+<button class="blue" onclick="show('Contact')">📞 Contact</button></div>
+<h2>Advertise</h2><div class="box"><input placeholder="Business"><input placeholder="Phone"><textarea placeholder="Advert"></textarea><button class="red" onclick="alert('Sent to Dan')">Promote</button></div></section>
+
+<section class="page" id="pMember"><h2>⭐ Membership</h2><div class="box"><b>FREE $0</b><p>Earn 70%</p></div><div class="box"><b>PREMIUM $4.99/month</b><p>No ads, premium, download</p><button class="red" onclick="alert('Premium noted')">Subscribe</button></div><div class="box"><b>MEMBER $9.99/month</b><p>Earn 80%, VIP</p></div></section>
+<section class="page" id="pEarn"><h2>💰 Earn Money</h2><div class="box"><b>Creator 70% • DKC 30%</b><p>Original content, real views, ads, withdraw from $10.</p><button class="red" onclick="show('Create')">Upload & Earn</button></div></section>
+
+<section class="page" id="pAccount"><h2>👤 Registration / Login</h2><div class="box">
+<input id="aname" placeholder="Full name"><input id="aemail" placeholder="Email or phone">
+<input id="apass" type="password" placeholder="Password 8+ with number"><input placeholder="Country">
+<button class="red" onclick="register()">Register</button><p id="accMsg"></p></div>
+<div class="box"><b>Login</b><input placeholder="Email/phone"><input type="password" placeholder="Password"><button class="red" onclick="alert('Welcome')">Login</button>
+<button class="blue" onclick="alert('Use recovery code / contact Dan')">Forgot Password?</button></div></section>
+
+<section class="page" id="pPolicy"><h2>📜 Regulation, Rights & Privacy</h2><div class="box"><b>© 2026 DKC GLOBAL NETWORKS. All Rights Reserved.</b><p>Owner: Dan Kinga Daniel. No copying, re-upload, impersonation or commercial use without written permission. Privacy, safety, copyright/DMCA, child safety.</p></div></section>
+
+<section class="page" id="pContact"><div class="contact"><h2>CONTACT DKC</h2>
+<img src="file_00000000c7a8921198d43fe52dff3905.png"><b>🌍 Worldwide Service</b></div></section>
+
+<section class="page" id="pYou"><h2>You</h2><div class="box"><img class="ava" src="file_00000000c7a8921198d43fe52dff3905.png"><p><b>Dan KC Global Networks</b><br>@kingadaniel9837 • Founder</p>
+<button class="blue" onclick="show('Create')">📤 Easy Upload</button><button class="blue" onclick="show('History')">🕘 History</button>
+<button class="blue" onclick="show('Account')">Registration/Login</button><button class="blue" onclick="show('Contact')">Contact</button></div></section>
+
+<footer><img src="file_00000000c7a8921198d43fe52dff3905.png"><br><b>DKC GLOBAL NETWORKS</b><br>
+© 2026 DKC GLOBAL NETWORKS. All Rights Reserved.<br>Owner & Founder: Dan Kinga Daniel</footer>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#shorts">Shorts</a>
-<a href="#live">Live</a>
-<a href="#contact">Contact</a>
+<button onclick="show('Home')"><span>⌂</span>Home</button>
+<button onclick="show('Shorts')"><span>⚡</span>Shorts</button>
+<button onclick="show('Live')"><span>📡</span>Live</button>
+<button onclick="show('Create')"><span>+</span></button>
+<button onclick="show('Reels')"><span>🎬</span>Reels</button>
+<button onclick="show('You')"><span>👤</span>You</button>
 </nav>
 <script>
-document.getElementById('notes').value=localStorage.getItem('dkcNotes')||'';
-</script>
-</body>
-</html>
+let V=[["WAKE UP! Kinga Daniel","ForBiggerFun"],["Big Buck Bunny HD","BigBuckBunny"],["Sintel Movie","Sintel"],["Tears of Steel","TearsOfSteel"],["DKC Jobs Worldwide","ForBiggerBlazes"],["DKC Live Podcast","ForBiggerEscapes"],["DKC Music Video","ForBiggerJoyrides"],["DKC Short","ForBiggerMeltdowns"]];
+let B="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/";
+function show(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById("p"+p).classList.add("on");scrollTo(0,0)}
+function play(i){show("Home");now.textContent=V[i][0];player.src=B+V[i][1]+".mp4";player.play();hist.textContent=V[i][0]}
+function card(v,i){return `<div onclick="play(${i})"><img class="thumb" src="https://picsum.photos/seed/dkc${i}/1280/720"><div class="meta"><b>${v[0]}</b><p>@kingadaniel9837 • HD • © DKC</p></div></div>`}
+feed.innerHTML=V.map(card).join("");shorts.innerHTML=V.slice(4).map((v,i)=>card(v,i+4)).join("");reels.innerHTML=V.slice(0,4).map(card).join("");
+shortsRow.innerHTML=V.map((v,i)=>`<div class="short" onclick="play(${i})"><img src="https://picsum.photos/seed/dkcs${i}/450/780"><p>${v[0]}</p></div>`).join("");
+songs.innerHTML=["WAKE UP! Kinga Daniel","DKC Hit 2","DKC Hit 3","Inspiration"].map((s,i)=>`<div class="row" onclick="song(${i+1},'${s}')"><img src="https://picsum.photos/seed/dkcm${i}/200/200"><b>${s}</b></div>`).join("");
+function song(n,t){audio.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+n+".mp3";audio.play();songName.textContent=t}
+jobs.innerHTML=["Jobs Worldwide","Business","Creators Earn 70%","Artists"].map((j,i)=>`<div class="row"><img src="https://picsum.photos/seed/dkcj${i}/200/200"><b>${j}</b></div>`).join("");
+function register(){if(!aname.value||apass.value.length<8)return alert("Name + password 8+");accMsg.textContent="✅ Registered "+aname.value}
+function owner(){prompt("CNTR PIN")=="2026"?alert("Welcome Dan, owner control"):alert("Dan only")}
+async function cam(){try{camv.srcObject=await navigator.mediaDevices.getUserMedia({video:true,audio:true})}catch(e){alert("Camera/Mic denied")}}
+notes.value=localStorage.getItem("dkcNotes")||"";
+fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://feeds.bbci.co.uk/news/world/rss.xml")).then(r=>r.json()).then(d=>news.innerHTML=d.items.slice(0,10).map(x=>`<div class="box"><b>${x.title}</b></div>`).join("")).catch(()=>news.innerHTML="<div class=box>News needs internet</div>");
+</script></body></html>
