@@ -1534,3 +1534,16 @@ i.style.padding='0';i.style.objectFit='contain';i.style.borderRadius='50%';
 });
 },300);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('img').forEach(i=>{
+let r=i.getBoundingClientRect(),p=i,contact=false;
+for(let n=0;n<7&&p;n++){p=p.parentElement;if(p&&p.textContent.includes('Worldwide Service'))contact=true}
+if((contact&&r.width>120)||(r.top<90&&r.left<90&&r.width>20&&r.width<90)){
+if(!i.src.includes('c7a89211'))i.src='file_000000000c7a8921198d43fe52dff3905.png';
+i.style.padding='0';i.style.objectFit='contain';i.style.borderRadius='50%';
+if(contact){i.style.display='block';i.style.width='260px';i.style.height='260px';i.style.margin='10px auto'}
+}
+});
+},300);
+</script>
