@@ -1480,5 +1480,7 @@ fSlugB.onclick=()=>fSlugO.textContent=fSlug.value.toLowerCase().trim().replace(/
 fB64B.onclick=()=>fB64O.textContent=btoa(fB64.value);
 fColorB.onclick=()=>fColorO.textContent=fColor.value;
 fGradB.onclick=()=>{let a='#'+Math.floor(Math.random()*16777215).toString(16),b='#'+Math.floor(Math.random()*16777215).toString(16);fGradO.style.background='linear-gradient(135deg,'+a+','+b+')'};fGradB.onclick();
-clearInterval(sF)},1000);
-                        </script>
+clearInterval(sF)},1000);</script>
+<script>
+setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){let t=n.nodeValue.trim();if(t.startsWith('Now Serving'))n.nodeValue='Proudly Serving Kenya and Clients Worldwide';if(t.includes('Kenya and Worldwide')&&!t.startsWith('Proudly'))n.nodeValue='Kenya and Worldwide';if(t.includes('Kenya - Worldwide'))n.nodeValue='Kenya and Worldwide'}},100);
+</script>
