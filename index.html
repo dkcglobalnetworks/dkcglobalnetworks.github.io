@@ -1504,3 +1504,15 @@ setInterval(()=>{if(!document.getElementById('dkcLogo')){let bs=[...document.que
 <script>
 setInterval(()=>{if(!document.getElementById('dkcLogo2')){let h=[...document.querySelectorAll('h1,h2,h3,div,p')].filter(e=>e.textContent.includes('Contact Dan')).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(h){let i=document.createElement('img');i.id='dkcLogo2';i.src='Screenshot_20261223_190357_com_whatsapp_SingleMediaViewActivity_edit_383225063183687.jpg';i.style.cssText='display:block;width:230px;height:230px;object-fit:cover;margin:15px auto;border-radius:50%';h.parentNode.insertBefore(i,h.nextSibling)}}},300);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('img').forEach(i=>{
+let r=i.getBoundingClientRect(),p=i,contact=false;
+for(let n=0;n<6&&p;n++){p=p.parentElement;if(p&&p.textContent.includes('Worldwide Service'))contact=true}
+if(contact&&r.width>150){
+if(!i.src.includes('c7a89211'))i.src='file_000000000c7a8921198d43fe52dff3905.png';
+i.style.display='block';i.style.width='260px';i.style.height='260px';i.style.margin='10px auto';i.style.padding='0';i.style.objectFit='contain';i.style.borderRadius='50%';
+}
+});
+},300);
+</script>
