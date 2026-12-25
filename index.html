@@ -1492,3 +1492,6 @@ setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_T
 <script>
 setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){let t=n.nodeValue;if(t.includes('+974')||t.includes('+254'))n.nodeValue='';else n.nodeValue=t.replace(/WhatsApp (Qatar|Kenya)/g,'WhatsApp')}},300);
 </script>
+<script>
+setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/🇶🇦|🇰🇪/g,'')}},300);
+</script>
