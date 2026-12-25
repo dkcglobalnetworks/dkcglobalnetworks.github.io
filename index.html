@@ -1498,3 +1498,6 @@ setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_T
 <script>
 setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/Worldwide, Kenya and Worldwide/g,'Kenya and Worldwide').replace(/Now Serving Qatar, Kenya & Worldwide/g,'Now Serving Kenya and Worldwide')}},50);
 </script>
+<script>
+setInterval(()=>{if(!document.getElementById('dkcLogo')){let bs=[...document.querySelectorAll('button,a')].filter(e=>e.textContent.trim()=='WhatsApp');let b=bs[bs.length-2];if(b){let i=document.createElement('img');i.id='dkcLogo';i.src='Screenshot_20261223_190357_com_whatsapp_SingleMediaViewActivity_edit_383225063183687.jpg';i.style.cssText='display:block;width:230px;height:230px;object-fit:cover;margin:15px auto;border-radius:50%';b.parentNode.insertBefore(i,b)}}},300);
+</script>
