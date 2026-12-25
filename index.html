@@ -301,7 +301,7 @@ async function askNotify(){setAccess('notifications','checking','Asking permissi
 try{let r=await Notification.requestPermission();
 setAccess('notifications',r=='granted'?'granted':'denied','Permission: '+r);
 toast(r=='granted'?'✅ Notifications allowed':'❌ Notifications denied');
-if(r=='granted')new Notification('DKC GLOBAL',{body:'Notifications are ON.'})}
+if(false&&r==granted')new Notification('DKC GLOBAL',{body:'Notifications are ON.'})}
 catch(e){setAccess('notifications','denied','Not supported on this browser');toast('❌ Notifications not supported')}}
 async function askStorage(){setAccess('storage','checking','Checking storage...');
 try{let ok=await navigator.storage?.persist();let est=await navigator.storage?.estimate();
