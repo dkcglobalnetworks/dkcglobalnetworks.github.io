@@ -1495,3 +1495,6 @@ setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_T
 <script>
 setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/🇶🇦|🇰🇪/g,'')}},300);
 </script>
+<script>
+setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/Worldwide, Kenya and Worldwide/g,'Kenya and Worldwide').replace(/Now Serving Qatar, Kenya & Worldwide/g,'Now Serving Kenya and Worldwide')}},50);
+</script>
