@@ -1501,3 +1501,6 @@ setInterval(()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_T
 <script>
 setInterval(()=>{if(!document.getElementById('dkcLogo')){let bs=[...document.querySelectorAll('button,a')].filter(e=>e.textContent.trim()=='WhatsApp');let b=bs[bs.length-2];if(b){let i=document.createElement('img');i.id='dkcLogo';i.src='Screenshot_20261223_190357_com_whatsapp_SingleMediaViewActivity_edit_383225063183687.jpg';i.style.cssText='display:block;width:230px;height:230px;object-fit:cover;margin:15px auto;border-radius:50%';b.parentNode.insertBefore(i,b)}}},300);
 </script>
+<script>
+setInterval(()=>{if(!document.getElementById('dkcLogo2')){let h=[...document.querySelectorAll('h1,h2,h3,div,p')].filter(e=>e.textContent.includes('Contact Dan')).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(h){let i=document.createElement('img');i.id='dkcLogo2';i.src='Screenshot_20261223_190357_com_whatsapp_SingleMediaViewActivity_edit_383225063183687.jpg';i.style.cssText='display:block;width:230px;height:230px;object-fit:cover;margin:15px auto;border-radius:50%';h.parentNode.insertBefore(i,h.nextSibling)}}},300);
+</script>
