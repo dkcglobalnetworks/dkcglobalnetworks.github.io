@@ -1515,3 +1515,6 @@ setInterval(()=>{let i=document.getElementById('dkcLogo2');if(i){i.style.padding
 <script>
 setInterval(()=>{let i=document.getElementById('dkcLogo2');if(i){if(!i.src.includes('c7a89211'))i.src='file_00000000c7a8921198d43fe52dff3905.png';i.style.padding='0';i.style.objectFit='contain';i.style.background='#fff';i.style.borderRadius='50%'}},300);
 </script>
+<script>
+setInterval(()=>{document.querySelectorAll('img').forEach(i=>{let p=i;for(let n=0;n<7&&p;n++){p=p.parentElement;if(p&&p.textContent.includes('Worldwide Service')&&i.getBoundingClientRect().width>150){if(!i.src.includes('c7a89211'))i.src='file_00000000c7a8921198d43fe52dff3905.png';i.style.padding='0';i.style.objectFit='contain';i.style.borderRadius='50%';break}}})},300);
+</script>
