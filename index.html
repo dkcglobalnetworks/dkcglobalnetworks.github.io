@@ -1567,3 +1567,27 @@ aiIn.onkeydown=e=>{if(e.key=='Enter')aiSend.onclick()};
 aiSpeak.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(aiMsg.textContent))};
 aiMic.onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return aiMsg.textContent='🎙️ Voice not supported on this browser. Type your question.';let r=new R();r.lang='en-US';aiMsg.textContent='🎙️ Listening... speak now';r.onresult=e=>askAI(e.results[0][0].transcript);r.start()};
 </script>
+<script>
+let tr=document.createElement('div');
+tr.innerHTML=`<button id="trBtn" style="position:fixed;left:14px;bottom:140px;z-index:9998;background:#fff;color:#000;border:0;border-radius:24px;padding:11px 14px;font-weight:900;box-shadow:0 6px 20px #0008">🌍 EN</button>
+<div id="trBox" style="display:none;position:fixed;left:10px;right:10px;bottom:76px;z-index:9999;background:#141414;color:#fff;border:1px solid #333;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🌍 AI Translate</b><button id="trX" style="background:#2b2b2b;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-weight:900">✕</button></div>
+<p style="color:#aaa;font-size:12px">Choose app language. International users welcome 🌍</p>
+<div id="trLangs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0"></div>
+<textarea id="trIn" placeholder="Type text to translate..." style="width:100%;height:70px;padding:12px;border-radius:12px;border:1px solid #333;background:#0f0f0f;color:#fff"></textarea>
+<div id="trOut" style="background:#222;border-radius:14px;padding:12px;font-size:13px;line-height:1.55;margin-top:9px">Translation appears here</div>
+<button id="trGo" style="width:100%;margin-top:9px;padding:13px;border:0;border-radius:14px;background:#3ea6ff;color:#000;font-weight:900">Translate ➤</button></div>`;
+document.body.prepend(tr);
+let LANGS=[['en','🇬🇧 English'],['sw','🇰🇪 Kiswahili'],['ar','🇶🇦 العربية'],['fr','🇫🇷 Français'],['es','🇪🇸 Español'],['pt','🇵🇹 Português'],['hi','🇮🇳 हिन्दी'],['zh','🇨🇳 中文']],curLang=localStorage.dkcLang||'en';
+let DICT={sw:{Home:'Nyumbani',Music:'Muziki',News:'Habari',History:'Historia',More:'Zaidi',Live:'Moja kwa Moja',Shorts:'Fupi',Reels:'Reels',You:'Wewe',Trending:'Inayovuma',Movies:'Filamu',Comedy:'Vichekesho'},
+ar:{Home:'الرئيسية',Music:'موسيقى',News:'أخبار',History:'السجل',More:'المزيد',Live:'مباشر',Shorts:'قصير',You:'أنت',Trending:'رائج',Movies:'أفلام',Comedy:'كوميديا'},
+fr:{Home:'Accueil',Music:'Musique',News:'Actualités',History:'Historique',More:'Plus',Live:'Direct',You:'Vous',Trending:'Tendances',Movies:'Films',Comedy:'Comédie'},
+es:{Home:'Inicio',Music:'Música',News:'Noticias',History:'Historial',More:'Más',Live:'En vivo',You:'Tú',Trending:'Tendencias',Movies:'Películas',Comedy:'Comedia'}};
+function setLang(c){curLang=c;localStorage.dkcLang=c;trBtn.textContent='🌍 '+c.toUpperCase();document.documentElement.lang=c;document.documentElement.dir=c=='ar'?'rtl':'ltr';
+let d=DICT[c]||{};document.querySelectorAll('button,a,span,div,h1,h2,h3,p').forEach(e=>{if(e.children.length)return;let t=e.textContent.trim();if(!e.dataset.en)e.dataset.en=t;if(d[e.dataset.en])e.textContent=d[e.dataset.en];else if(c=='en'&&e.dataset.en)e.textContent=e.dataset.en})}
+LANGS.forEach(l=>{let b=document.createElement('button');b.textContent=l[1];b.style.cssText='background:#2b2b2b;color:#fff;border:0;border-radius:14px;padding:12px;font-weight:800;text-align:left';b.onclick=()=>{setLang(l[0]);trOut.textContent='✅ Language: '+l[1]};trLangs.appendChild(b)});
+trBtn.onclick=()=>trBox.style.display='block';trX.onclick=()=>trBox.style.display='none';
+trGo.onclick=async()=>{let t=trIn.value.trim();if(!t)return;trOut.textContent='🌍 Translating...';
+try{let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair=en|'+curLang);let d=await r.json();trOut.textContent=d.responseData.translatedText||t}catch(e){trOut.textContent='No internet for translation'}};
+setTimeout(()=>setLang(curLang),600);
+</script>
