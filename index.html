@@ -1510,3 +1510,9 @@ let f=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&e.textCo
 let hide=e=>{if(!e||e.tagName=='SCRIPT')return;let t=e.textContent||'';if(t.includes('Shorts')&&t.includes('Reels')&&t.length<120)return;e.style.display=more?'':'none'};
 let n=f;while(n&&n!==document.body){let s=n.nextElementSibling;while(s){hide(s);s=s.nextElementSibling}if((n.textContent||'').length<120)hide(n);n=n.parentElement}},400);
              </script>
+<script>
+setInterval(()=>{let more=[...document.querySelectorAll('*')].some(e=>e.textContent.trim()=='ALLOW ALL ACCESS'&&e.offsetParent&&e.getBoundingClientRect().height>0);
+let a=[...document.querySelectorAll('*')].filter(e=>(e.textContent||'').includes('All Rights Reserved')&&(e.textContent||'').length<150);let f=a[a.length-1];if(!f)return;
+let hide=e=>{if(!e||e.tagName=='SCRIPT')return;let t=e.textContent||'';if(t.includes('Shorts')&&t.includes('Reels')&&t.length<120)return;e.style.display=more?'':'none'};
+let n=f;while(n&&n!==document.body){let s=n.nextElementSibling;while(s){hide(s);s=s.nextElementSibling}if((n.textContent||'').length<200)hide(n);n=n.parentElement}},300);
+</script>
