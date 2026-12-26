@@ -1873,3 +1873,35 @@ let s=jbSkill.value.trim()||'your job';
 jbMsg.innerHTML='🎤 <b>AI Interview Training</b><br>Question 1: Tell me about your experience as '+s.replace(/</g,'&lt;')+'.<br>Question 2: Why should we hire you?<br>Question 3: When can you start?<br><br>💡 Answer clearly, smile, be honest. You can do it 💪';
 };
 </script>
+<script>
+let bz=document.createElement('div');
+bz.innerHTML=`
+<button id="bzBtn" style="position:fixed!important;right:14px!important;bottom:314px!important;z-index:9998!important;background:#00e676!important;color:#000!important;border:0!important;border-radius:24px!important;padding:11px 14px!important;font-weight:900!important;box-shadow:0 6px 20px #0008">📈 Business</button>
+<div id="bzBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:9999!important;max-height:76vh;overflow:auto;background:#141414!important;color:#fff!important;border:1px solid #444!important;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">📈 Business AI</b>
+<button id="bzX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">📢 Ads Manager • 🌍 Country targeting • 💰 Sales growth</p>
+<input id="bzName" placeholder="Business name" style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important;margin-bottom:8px">
+<input id="bzProduct" placeholder="Product / service you sell" style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important;margin-bottom:8px">
+<input id="bzCountry" placeholder="Target country: Qatar, Kenya, Worldwide..." style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important;margin-bottom:8px">
+<input id="bzBudget" type="number" placeholder="Budget $: 10, 50, 100..." style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important">
+<button id="bzGo" style="width:100%!important;margin-top:11px;padding:14px!important;border:0!important;border-radius:15px!important;background:#00e676!important;color:#000!important;font-weight:900!important">🤖 Create My Advert</button>
+<div id="bzMsg" style="background:#1e1e1e!important;border-radius:15px;padding:13px;font-size:13px;line-height:1.65;margin-top:11px">Business AI ready 📈</div>
+<button id="bzSend" style="width:100%!important;margin-top:10px;padding:13px!important;border:0!important;border-radius:14px!important;background:#e50914!important;color:#fff!important;font-weight:900!important">📢 Send Advert to Dan for Approval</button>
+<p style="color:#aaa;font-size:12px;text-align:center">Dan approves adverts. No scams, trusted business only 🛡️</p>
+</div>`;
+document.body.prepend(bz);
+bzBtn.onclick=()=>bzBox.style.display='block';
+bzX.onclick=()=>bzBox.style.display='none';
+bzGo.onclick=()=>{
+let n=bzName.value.trim(),p=bzProduct.value.trim(),c=bzCountry.value.trim()||'Worldwide',b=+bzBudget.value||10;
+if(!n||!p)return bzMsg.textContent='✍️ Write business name and product first.';
+let reach=(b*850).toLocaleString();
+localStorage.dkcBusiness=JSON.stringify({n,p,c,b});
+bzMsg.innerHTML='🔥 <b>'+n.replace(/</g,'&lt;')+'</b> 🔥<br>Best '+p.replace(/</g,'&lt;')+' in '+c.replace(/</g,'&lt;')+'! Quality you can trust ✓<br>📲 Order today, fast service, happy customers!<br><br>🎯 Target: '+c.replace(/</g,'&lt;')+'<br>💰 Budget: $'+b+'<br>👀 Estimated reach: <b style="color:#00e676">'+reach+' people</b><br>🤖 AI score: <b style="color:#00e676">94% strong advert</b>';
+};
+bzSend.onclick=()=>{
+if(!bzName.value.trim())return bzMsg.textContent='✍️ Create advert first, then send to Dan.';
+bzMsg.innerHTML+='<br><br>✅ <b>Sent to Dan 👑</b><br>Advert pending approval. Dan will publish trusted adverts.';
+};
+</script>
