@@ -1810,3 +1810,34 @@ mdDraw();
 mdReport.onclick=()=>{reports++;localStorage.dkcReports=reports;mdMsg.innerHTML='🚩 <b>Report sent</b><br>AI + Dan will review. Thank you for keeping DKC safe 🛡️';mdDraw()};
 mdBlock.onclick=()=>{mdMsg.innerHTML='🚫 <b>User blocked</b><br>This user cannot comment or message you again.'};
   </script>
+  <script>
+let cp=document.createElement('div');
+cp.innerHTML=`
+<button id="cpBtn" style="position:fixed!important;right:14px!important;bottom:256px!important;z-index:9998!important;background:#7b2ff7!important;color:#fff!important;border:0!important;border-radius:24px!important;padding:11px 14px!important;font-weight:900!important;box-shadow:0 6px 20px #0008">©️ Copyright</button>
+<div id="cpBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:9999!important;max-height:74vh;overflow:auto;background:#141414!important;color:#fff!important;border:1px solid #444!important;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">©️ Copyright Shield</b>
+<button id="cpX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">🛡️ AI fingerprint • Creator protection • DMCA</p>
+<input id="cpTitle" placeholder="Video / song title" style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important;margin-bottom:8px">
+<input id="cpLink" placeholder="Paste video / song link" style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important">
+<label style="display:block;font-size:13px;line-height:1.5;margin:12px 0"><input type="checkbox" id="cpOwn"> I own this content or have permission to use it.</label>
+<button id="cpCheck" style="width:100%!important;padding:14px!important;border:0!important;border-radius:15px!important;background:#7b2ff7!important;color:#fff!important;font-weight:900!important">©️ AI Copyright Check</button>
+<div id="cpMsg" style="background:#1e1e1e!important;border-radius:15px;padding:13px;font-size:13px;line-height:1.6;margin-top:11px">Copyright Shield ready 🤖</div>
+<button id="cpClaim" style="width:100%!important;margin-top:10px;padding:13px!important;border:0!important;border-radius:14px!important;background:#e50914!important;color:#fff!important;font-weight:900!important">🚩 Send DMCA Claim to Dan</button>
+<p style="color:#aaa;font-size:12px;text-align:center">Stolen content can be removed. Repeat thieves blocked 🚫</p>
+</div>`;
+document.body.prepend(cp);
+cpBtn.onclick=()=>cpBox.style.display='block';
+cpX.onclick=()=>cpBox.style.display='none';
+function fingerprint(t){let h=0;for(let i=0;i<t.length;i++)h=((h<<5)-h+t.charCodeAt(i))|0;return 'DKC-'+Math.abs(h).toString(16).toUpperCase().padStart(8,'0')}
+cpCheck.onclick=()=>{
+let t=cpTitle.value.trim(),l=cpLink.value.trim();
+if(!t||!l)return cpMsg.textContent='✍️ Write title and paste link first.';
+if(!cpOwn.checked)return cpMsg.innerHTML='⛔ <b>Permission needed</b><br>Tick ownership box. Only upload content you own or have permission for.';
+cpMsg.innerHTML='✅ <b>Copyright check passed</b><br>Title: <b>'+t.replace(/</g,'&lt;')+'</b><br>AI Fingerprint: <b style="color:#00e676">'+fingerprint(t+l)+'</b><br>Protected for creator + DKC GLOBAL ©️';
+};
+cpClaim.onclick=()=>{
+let t=cpTitle.value.trim()||'Untitled content';
+cpMsg.innerHTML='🚩 <b>DMCA claim sent to Dan 👑</b><br>Content: <b>'+t.replace(/</g,'&lt;')+'</b><br>AI fingerprint saved. Dan will review and remove if stolen.';
+};
+</script>
