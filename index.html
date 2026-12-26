@@ -1504,3 +1504,9 @@ setInterval(()=>{if(!document.getElementById('dkcLogo')){let bs=[...document.que
 <script>
 setInterval(()=>{if(!document.getElementById('dkcLogo2')){let h=[...document.querySelectorAll('h1,h2,h3,div,p')].filter(e=>e.textContent.includes('Contact Dan')).sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(h){let i=document.createElement('img');i.id='dkcLogo2';i.src='Screenshot_20261223_190357_com_whatsapp_SingleMediaViewActivity_edit_383225063183687.jpg';i.style.cssText='display:block;width:230px;height:230px;object-fit:cover;margin:15px auto;border-radius:50%';h.parentNode.insertBefore(i,h.nextSibling)}}},300);
 </script>
+<script>
+setInterval(()=>{let more=[...document.querySelectorAll('*')].some(e=>e.children.length==0&&e.textContent.trim()=='ALLOW ALL ACCESS'&&e.offsetParent);
+let f=[...document.querySelectorAll('*')].find(e=>e.children.length==0&&e.textContent.includes('2026 All Rights Reserved'));if(!f)return;
+let hide=e=>{if(!e||e.tagName=='SCRIPT')return;let t=e.textContent||'';if(t.includes('Shorts')&&t.includes('Reels')&&t.length<120)return;e.style.display=more?'':'none'};
+let n=f;while(n&&n!==document.body){let s=n.nextElementSibling;while(s){hide(s);s=s.nextElementSibling}if((n.textContent||'').length<120)hide(n);n=n.parentElement}},400);
+             </script>
