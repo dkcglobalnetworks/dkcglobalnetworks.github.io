@@ -1654,3 +1654,77 @@ let oldSearch=search2;
 search2=function(q){oldSearch(q);setTimeout(()=>{if(ssBox2.style.display=='none')document.body.style.visibility='visible'},800)};
 ssGo2.onclick=()=>search2();
 </script>
+<script>
+document.body.style.visibility='visible';
+document.getElementById('ssBtn2')?.remove();
+document.getElementById('ssBox2')?.remove();
+let sp=document.createElement('div');
+sp.innerHTML=`
+<button id="spBtn" style="position:fixed!important;right:14px!important;bottom:140px!important;z-index:9998!important;background:#fff!important;color:#000!important;border:0!important;border-radius:50%!important;width:48px!important;height:48px!important;font-size:20px!important">🔎</button>
+<div id="spPage" style="display:none;background:#0f0f0f!important;color:#fff!important;min-height:100vh;padding:18px 14px 110px;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<b style="font-size:22px">🔎 AI Smart Search</b>
+<button id="spX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:40px!important;height:40px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:13px">Search videos, music, jobs, business, news 🌍</p>
+<input id="spIn" placeholder="Search DKC GLOBAL..." style="width:100%!important;box-sizing:border-box;padding:15px!important;border-radius:16px!important;border:1px solid #444!important;background:#1a1a1a!important;color:#fff!important;font-size:16px!important">
+<button id="spGo" style="width:100%!important;margin-top:10px;padding:15px!important;border:0!important;border-radius:16px!important;background:#e50914!important;color:#fff!important;font-weight:900!important;font-size:16px!important">Search ➤</button>
+<p style="font-weight:900;margin:20px 0 10px">🔥 Trending Searches</p>
+<div id="spTags" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+<p style="font-weight:900;margin:20px 0 10px">🕘 Recent Searches</p>
+<div id="spRecent" style="color:#aaa;font-size:14px">No recent searches</div>
+<div id="spMsg" style="background:#1c1c1c!important;border-radius:16px;padding:14px;font-size:14px;line-height:1.6;margin-top:18px">🤖 AI ready to search DKC GLOBAL</div>
+</div>`;
+document.body.prepend(sp);
+let hidden=[];
+function openSearch(){
+hidden=[];
+[...document.body.children].forEach(e=>{
+if(e!==sp && e.tagName!=='SCRIPT'){
+hidden.push([e,e.style.display]);
+e.style.display='none';
+}});
+spPage.style.display='block';
+spBtn.style.display='none';
+let r=JSON.parse(localStorage.dkcRecent||'[]');
+spRecent.textContent=r.length?r.join(' • '):'No recent searches';
+scrollTo(0,0);
+}
+function closeSearch(){
+spPage.style.display='none';
+spBtn.style.display='block';
+hidden.forEach(x=>x[0].style.display=x[1]);
+hidden=[];
+}
+spBtn.onclick=openSearch;
+spX.onclick=closeSearch;
+['Jobs','Music','Live','Movies','Business','News','Comedy','Premium'].forEach(t=>{
+let b=document.createElement('button');
+b.textContent='🔥 '+t;
+b.style.cssText='background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:18px!important;padding:11px 14px!important;font-weight:800!important';
+b.onclick=()=>doSpSearch(t);
+spTags.appendChild(b);
+});
+function doSpSearch(q){
+q=(q||spIn.value).trim();
+if(!q)return;
+spIn.value=q;
+let r=JSON.parse(localStorage.dkcRecent||'[]');
+r=[q,...r.filter(x=>x!=q)].slice(0,6);
+localStorage.dkcRecent=JSON.stringify(r);
+spRecent.textContent=r.join(' • ');
+closeSearch();
+let els=[...document.querySelectorAll('h1,h2,h3,p,div,button,span')]
+.filter(e=>!sp.contains(e)&&e.children.length<3&&
+(e.textContent||'').toLowerCase().includes(q.toLowerCase())&&
+(e.textContent||'').length<180&&e.offsetParent);
+if(els.length){
+els[0].scrollIntoView({behavior:'smooth',block:'center'});
+els[0].style.outline='3px solid #ffd400';
+setTimeout(()=>els[0].style.outline='',3000);
+}else{
+openSearch();
+spMsg.textContent='🤖 No exact result for "'+q+'" yet. Try Jobs, Music, Live, Movies or Business.';
+}}
+spGo.onclick=()=>doSpSearch();
+spIn.onkeydown=e=>{if(e.key=='Enter')doSpSearch()};
+</script>
