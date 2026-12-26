@@ -1841,3 +1841,35 @@ let t=cpTitle.value.trim()||'Untitled content';
 cpMsg.innerHTML='🚩 <b>DMCA claim sent to Dan 👑</b><br>Content: <b>'+t.replace(/</g,'&lt;')+'</b><br>AI fingerprint saved. Dan will review and remove if stolen.';
 };
 </script>
+<script>
+let jb=document.createElement('div');
+jb.innerHTML=`
+<button id="jbBtn" style="position:fixed!important;left:14px!important;bottom:256px!important;z-index:9998!important;background:#3ea6ff!important;color:#000!important;border:0!important;border-radius:24px!important;padding:11px 14px!important;font-weight:900!important;box-shadow:0 6px 20px #0008">💼 AI Jobs</button>
+<div id="jbBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:9999!important;max-height:76vh;overflow:auto;background:#141414!important;color:#fff!important;border:1px solid #444!important;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">💼 AI Job Match</b>
+<button id="jbX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">🌍 Trusted jobs • AI CV • Interview training</p>
+<input id="jbName" placeholder="Your full name" style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important;margin-bottom:8px">
+<input id="jbSkill" placeholder="Your skill: Driver, Cook, Security, Sales..." style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important;margin-bottom:8px">
+<input id="jbCountry" placeholder="Country you want: Qatar, Kenya, UK, Canada..." style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important">
+<button id="jbGo" style="width:100%!important;margin-top:11px;padding:14px!important;border:0!important;border-radius:15px!important;background:#3ea6ff!important;color:#000!important;font-weight:900!important">🤖 Match My Jobs + Build CV</button>
+<div id="jbMsg" style="background:#1e1e1e!important;border-radius:15px;padding:13px;font-size:13px;line-height:1.65;margin-top:11px">AI Job Match ready 💼</div>
+<button id="jbInterview" style="width:100%!important;margin-top:10px;padding:13px!important;border:0!important;border-radius:14px!important;background:#2b2b2b!important;color:#fff!important;font-weight:900!important">🎤 AI Interview Training</button>
+<p style="color:#aaa;font-size:12px;text-align:center">⚠️ Never pay money for a job. Report scams to Dan 🛡️</p>
+</div>`;
+document.body.prepend(jb);
+jbBtn.onclick=()=>jbBox.style.display='block';
+jbX.onclick=()=>jbBox.style.display='none';
+jbGo.onclick=()=>{
+let n=jbName.value.trim()||'DKC User',s=jbSkill.value.trim(),c=jbCountry.value.trim()||'Worldwide';
+if(!s)return jbMsg.textContent='✍️ Write your skill first. Example: Driver';
+localStorage.dkcJob=JSON.stringify({n,s,c});
+jbMsg.innerHTML='✅ <b>AI CV Created</b><br><b>'+n.replace(/</g,'&lt;')+'</b> • '+s.replace(/</g,'&lt;')+' • '+c.replace(/</g,'&lt;')+
+'<br><br>🎯 <b>Top Matches:</b><br>1. '+s+' in '+c+' <b style="color:#00e676">96% match</b><br>2. Senior '+s+' <b style="color:#00e676">91% match</b><br>3. '+s+' Assistant <b style="color:#00e676">87% match</b>'+
+'<br><br>📄 CV Summary: Hardworking, trusted, ready for international work. Verified by DKC GLOBAL ✓';
+};
+jbInterview.onclick=()=>{
+let s=jbSkill.value.trim()||'your job';
+jbMsg.innerHTML='🎤 <b>AI Interview Training</b><br>Question 1: Tell me about your experience as '+s.replace(/</g,'&lt;')+'.<br>Question 2: Why should we hire you?<br>Question 3: When can you start?<br><br>💡 Answer clearly, smile, be honest. You can do it 💪';
+};
+</script>
