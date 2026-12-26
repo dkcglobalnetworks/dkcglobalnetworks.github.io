@@ -1622,3 +1622,28 @@ ssImg.onchange=()=>{let f=ssImg.files[0];if(f)doSearch(f.name.replace(/\.[^.]+$/
 ['ssBox','aiBox','trBox','ccBox'].forEach(id=>{let e=document.getElementById(id);if(e){e.style.zIndex='2147483647';e.style.isolation='isolate'}});
 ['ssBtn','aiBtn','trBtn','ccBtn'].forEach(id=>{let e=document.getElementById(id);if(e)e.style.zIndex='2147483646'});
 </script>
+<script>
+document.getElementById('ssBtn')?.remove();document.getElementById('ssBox')?.remove();
+let top=document.createElement('div');
+top.style.cssText='position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:none';
+top.innerHTML=`<button id="ssBtn2" style="pointer-events:auto;position:absolute;right:14px;bottom:140px;background:#fff;color:#000;border:0;border-radius:50%;width:48px;height:48px;font-size:20px;box-shadow:0 6px 20px #000">🔎</button>
+<div id="ssBox2" style="pointer-events:auto;display:none;position:absolute;left:10px;right:10px;top:64px;max-height:82vh;overflow:auto;background:#141414;color:#fff;border:1px solid #444;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🔎 AI Smart Search</b><button id="ssX2" style="background:#2b2b2b;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-weight:900">✕</button></div>
+<p style="color:#aaa;font-size:12px">Search videos, music, jobs, business, news 🌍</p>
+<input id="ssIn2" placeholder="Search DKC GLOBAL..." style="width:100%;box-sizing:border-box;padding:13px;border-radius:14px;border:1px solid #333;background:#0f0f0f;color:#fff">
+<button id="ssGo2" style="width:100%;margin-top:9px;padding:13px;border:0;border-radius:14px;background:#e50914;color:#fff;font-weight:900">Search ➤</button>
+<p style="font-weight:900;margin:14px 0 8px">🔥 Trending</p>
+<div id="ssTags2" style="display:flex;gap:7px;flex-wrap:wrap"></div>
+<div id="ssMsg2" style="background:#222;border-radius:14px;padding:12px;font-size:13px;line-height:1.55;margin-top:12px">AI ready to search 🤖</div></div>`;
+document.documentElement.appendChild(top);
+ssBtn2.onclick=()=>ssBox2.style.display='block';
+ssX2.onclick=()=>ssBox2.style.display='none';
+['Jobs','Music','Live','Movies','Business','News','Comedy','Premium'].forEach(t=>{let b=document.createElement('button');b.textContent=t;b.style.cssText='background:#2b2b2b;color:#fff;border:0;border-radius:16px;padding:9px 12px;font-weight:800';b.onclick=()=>search2(t);ssTags2.appendChild(b)});
+function search2(q){q=(q||ssIn2.value).trim();if(!q)return;ssIn2.value=q;
+let els=[...document.querySelectorAll('h1,h2,h3,p,div,button,span')].filter(e=>!top.contains(e)&&e.children.length<3&&(e.textContent||'').toLowerCase().includes(q.toLowerCase())&&(e.textContent||'').length<180&&e.offsetParent);
+if(els.length){ssMsg2.textContent='✅ Found '+els.length+' result(s) for "'+q+'"';
+setTimeout(()=>{ssBox2.style.display='none';els[0].scrollIntoView({behavior:'smooth',block:'center'});els[0].style.outline='3px solid #ffd400';setTimeout(()=>els[0].style.outline='',2500)},700)}
+else ssMsg2.textContent='🤖 No exact result for "'+q+'" yet. Try Jobs, Music, Live or Business.'}
+ssGo2.onclick=()=>search2();
+ssIn2.onkeydown=e=>{if(e.key=='Enter')search2()};
+</script>
