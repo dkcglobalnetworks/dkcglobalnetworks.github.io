@@ -1516,3 +1516,23 @@ let a=[...document.querySelectorAll('*')].filter(e=>(e.textContent||'').includes
 let hide=e=>{if(!e||e.tagName=='SCRIPT')return;let t=e.textContent||'';if(t.includes('Shorts')&&t.includes('Reels')&&t.length<120)return;e.style.display=more?'':'none'};
 let n=f;while(n&&n!==document.body){let s=n.nextElementSibling;while(s){hide(s);s=s.nextElementSibling}if((n.textContent||'').length<200)hide(n);n=n.parentElement}},300);
 </script>
+<script>
+let cc=document.createElement('div');
+cc.innerHTML=`<button id="ccBtn" style="display:none;position:fixed;left:14px;bottom:82px;z-index:9998;background:#ffd400;color:#000;border:0;border-radius:24px;padding:12px 15px;font-weight:900;box-shadow:0 6px 20px #0008">👑 AI Command</button>
+<div id="ccBox" style="display:none;position:fixed;inset:58px 10px 76px;z-index:9999;overflow:auto;background:#101010;color:#fff;border:1px solid #333;border-radius:22px;padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">👑 DKC AI Command Center</b><button id="ccX" style="background:#2b2b2b;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-weight:900">✕</button></div>
+<p style="color:#aaa;font-size:12px">🟢 Systems Online • 🛡️ Protected • 🌍 International • Owner: Dan</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:12px 0">
+<div style="background:#1c1c1c;padding:12px;border-radius:14px"><b style="color:#00e676;font-size:18px">12</b><br><small>AI Systems</small></div>
+<div style="background:#1c1c1c;padding:12px;border-radius:14px"><b style="color:#ffd400;font-size:18px">24/7</b><br><small>Monitoring</small></div>
+<div style="background:#1c1c1c;padding:12px;border-radius:14px"><b style="color:#3ea6ff;font-size:18px">🌍</b><br><small>Worldwide</small></div></div>
+<div id="ccMsg" style="background:#1c1c1c;border-radius:14px;padding:12px;font-size:13px;line-height:1.5">Select a system below 👇</div>
+<div id="ccGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px"></div></div>`;
+document.body.prepend(cc);
+let systems=[['🤖 AI Assistant','Answers users, Jobs, Business, Support'],['🎯 AI For You','Learns user taste, recommends videos'],['🔎 Smart Search','Voice, image and meaning search'],['🌍 AI Translate','Captions, dubbing, many languages'],['🛡️ AI Moderator','Blocks hate, scams, spam, nudity'],['©️ Copyright Shield','Detects stolen video and music'],['💼 AI Job Match','CV, interviews, trusted jobs'],['📈 Business AI','Adverts, customers, sales growth'],['📡 Live Studio','Live, chat, gifts, moderation'],['🎬 Creator Studio','Analytics, earnings, audience'],['💰 Wallet & Ads','Premium, shop, payments, adverts'],['🔐 Security Center','Verified, 2-step, reports, appeals']];
+ccGrid.innerHTML=systems.map((s,i)=>`<button data-i="${i}" style="background:#1e1e1e;color:#fff;border:1px solid #303030;border-radius:16px;padding:15px 10px;font-weight:900;text-align:left">${s[0]}<br><small style="color:#00e676">● ONLINE</small></button>`).join('');
+ccGrid.querySelectorAll('button').forEach(b=>b.onclick=()=>{let s=systems[b.dataset.i];ccMsg.innerHTML='<b>'+s[0]+'</b><br>'+s[1]+'<br><span style="color:#00e676">Status: Online ✓</span>'});
+ccBtn.onclick=()=>ccBox.style.display='block';
+ccX.onclick=()=>ccBox.style.display='none';
+setInterval(()=>{let more=[...document.querySelectorAll('*')].some(e=>e.textContent.trim()=='ALLOW ALL ACCESS'&&e.offsetParent);ccBtn.style.display=more?'block':'none';if(!more)ccBox.style.display='none'},400);
+</script>
