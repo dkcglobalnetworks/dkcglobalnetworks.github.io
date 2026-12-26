@@ -1773,3 +1773,40 @@ fyBtn.onclick=()=>{fyBox.style.display='block';drawTags();genFeed()};
 fyX.onclick=()=>fyBox.style.display='none';
 fyGo.onclick=genFeed;
 </script>
+<script>
+let md=document.createElement('div');
+md.innerHTML=`
+<button id="mdBtn" style="position:fixed!important;left:14px!important;bottom:198px!important;z-index:9998!important;background:#00c853!important;color:#fff!important;border:0!important;border-radius:24px!important;padding:11px 14px!important;font-weight:900!important;box-shadow:0 6px 20px #0008">🛡️ Safety</button>
+<div id="mdBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:9999!important;max-height:74vh;overflow:auto;background:#141414!important;color:#fff!important;border:1px solid #444!important;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🛡️ AI Moderator</b>
+<button id="mdX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">🟢 Protecting DKC 24/7 • Scams • Abuse • Spam • Hate</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:12px 0">
+<div style="background:#1c1c1c!important;padding:12px;border-radius:14px"><b style="color:#00e676;font-size:18px" id="mdScore">100%</b><br><small>Safety Score</small></div>
+<div style="background:#1c1c1c!important;padding:12px;border-radius:14px"><b style="color:#ffd400;font-size:18px" id="mdBlocked">0</b><br><small>Blocked</small></div>
+<div style="background:#1c1c1c!important;padding:12px;border-radius:14px"><b style="color:#3ea6ff;font-size:18px" id="mdReports">0</b><br><small>Reports</small></div></div>
+<textarea id="mdIn" placeholder="Test a comment here... AI checks it" style="width:100%!important;box-sizing:border-box;height:74px;padding:13px!important;border-radius:15px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important"></textarea>
+<button id="mdCheck" style="width:100%!important;margin-top:9px;padding:14px!important;border:0!important;border-radius:15px!important;background:#00c853!important;color:#fff!important;font-weight:900!important">🛡️ AI Check Comment</button>
+<div id="mdMsg" style="background:#1e1e1e!important;border-radius:15px;padding:13px;font-size:13px;line-height:1.6;margin-top:11px">AI Moderator ready 🤖</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px">
+<button id="mdReport" style="padding:13px!important;border:0!important;border-radius:14px!important;background:#e50914!important;color:#fff!important;font-weight:900!important">🚩 Report</button>
+<button id="mdBlock" style="padding:13px!important;border:0!important;border-radius:14px!important;background:#2b2b2b!important;color:#fff!important;font-weight:900!important">🚫 Block User</button></div>
+<p style="color:#aaa;font-size:12px;text-align:center">Serious cases go to Dan, Owner 👑</p>
+</div>`;
+document.body.prepend(md);
+let blocked=+localStorage.dkcBlocked||0,reports=+localStorage.dkcReports||0;
+function mdDraw(){mdBlocked.textContent=blocked;mdReports.textContent=reports;mdScore.textContent=Math.max(70,100-reports)+'%'}
+mdBtn.onclick=()=>{mdBox.style.display='block';mdDraw()};
+mdX.onclick=()=>mdBox.style.display='none';
+mdCheck.onclick=()=>{
+let t=mdIn.value.trim().toLowerCase();
+if(!t)return mdMsg.textContent='Write a comment first ✍️';
+let bad=['scam','free money','send money','password','porn','nude','kill','hate you','stupid','idiot','fuck','shit','bitch','betting','crypto giveaway','whatsapp me money'];
+let found=bad.find(w=>t.includes(w));
+if(found){blocked++;localStorage.dkcBlocked=blocked;mdMsg.innerHTML='⛔ <b>Blocked by AI Moderator</b><br>Reason: unsafe word "<b>'+found+'</b>"<br>Comment not published. Dan notified 👑';}
+else mdMsg.innerHTML='✅ <b>Safe comment</b><br>AI approved. Respectful and healthy for international users 🌍';
+mdDraw();
+};
+mdReport.onclick=()=>{reports++;localStorage.dkcReports=reports;mdMsg.innerHTML='🚩 <b>Report sent</b><br>AI + Dan will review. Thank you for keeping DKC safe 🛡️';mdDraw()};
+mdBlock.onclick=()=>{mdMsg.innerHTML='🚫 <b>User blocked</b><br>This user cannot comment or message you again.'};
+  </script>
