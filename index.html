@@ -1618,3 +1618,7 @@ ssGo.onclick=()=>doSearch();ssIn.onkeydown=e=>{if(e.key=='Enter')doSearch()};
 ssMic.onclick=()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return ssMsg.textContent='🎙️ Voice not supported here. Type search.';let r=new R();r.lang='en-US';ssMsg.textContent='🎙️ Listening...';r.onresult=e=>doSearch(e.results[0][0].transcript);r.start()};
 ssImg.onchange=()=>{let f=ssImg.files[0];if(f)doSearch(f.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' '))};
 </script>
+<script>
+['ssBox','aiBox','trBox','ccBox'].forEach(id=>{let e=document.getElementById(id);if(e){e.style.zIndex='2147483647';e.style.isolation='isolate'}});
+['ssBtn','aiBtn','trBtn','ccBtn'].forEach(id=>{let e=document.getElementById(id);if(e)e.style.zIndex='2147483646'});
+</script>
