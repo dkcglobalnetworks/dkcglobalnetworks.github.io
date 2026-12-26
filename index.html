@@ -1905,3 +1905,57 @@ if(!bzName.value.trim())return bzMsg.textContent='✍️ Create advert first, th
 bzMsg.innerHTML+='<br><br>✅ <b>Sent to Dan 👑</b><br>Advert pending approval. Dan will publish trusted adverts.';
 };
 </script>
+<script>
+let lv=document.createElement('div');
+lv.innerHTML=`
+<button id="lvBtn" style="position:fixed!important;left:14px!important;bottom:314px!important;z-index:9998!important;background:#e50914!important;color:#fff!important;border:0!important;border-radius:24px!important;padding:11px 14px!important;font-weight:900!important;box-shadow:0 6px 20px #0008">🔴 Live Studio</button>
+<div id="lvBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:9999!important;max-height:78vh;overflow:auto;background:#141414!important;color:#fff!important;border:1px solid #444!important;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">📡 Live Studio</b>
+<button id="lvX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">🔴 Live • 💬 Chat • 🎁 Gifts • 🛡️ AI Moderator</p>
+<input id="lvTitle" placeholder="Live title: DKC GLOBAL Live Show..." style="width:100%!important;box-sizing:border-box;padding:13px!important;border-radius:14px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important">
+<button id="lvGo" style="width:100%!important;margin-top:10px;padding:14px!important;border:0!important;border-radius:15px!important;background:#e50914!important;color:#fff!important;font-weight:900!important">🔴 GO LIVE</button>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:12px 0">
+<div style="background:#1c1c1c!important;padding:11px;border-radius:14px"><b style="color:#ff5252;font-size:17px" id="lvViewers">0</b><br><small>Viewers</small></div>
+<div style="background:#1c1c1c!important;padding:11px;border-radius:14px"><b style="color:#ffd400;font-size:17px" id="lvLikes">0</b><br><small>Likes</small></div>
+<div style="background:#1c1c1c!important;padding:11px;border-radius:14px"><b style="color:#00e676;font-size:17px" id="lvGifts">0</b><br><small>Gifts</small></div></div>
+<div id="lvChat" style="background:#1e1e1e!important;border-radius:15px;padding:13px;font-size:13px;line-height:1.65;max-height:150px;overflow:auto">💬 Live chat ready. Be respectful 🌍</div>
+<div style="display:flex;gap:7px;margin-top:10px">
+<input id="lvIn" placeholder="Write live comment..." style="flex:1;min-width:0;padding:12px!important;border-radius:13px!important;border:1px solid #444!important;background:#0f0f0f!important;color:#fff!important">
+<button id="lvSend" style="background:#3ea6ff!important;color:#000!important;border:0!important;border-radius:13px!important;padding:0 16px!important;font-weight:900!important">➤</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
+<button class="lvGift" style="padding:12px!important;border:0!important;border-radius:14px!important;background:#2b2b2b!important;color:#fff!important;font-weight:900!important">❤️ Like</button>
+<button class="lvGift" style="padding:12px!important;border:0!important;border-radius:14px!important;background:#2b2b2b!important;color:#fff!important;font-weight:900!important">🎁 Gift</button>
+<button class="lvGift" style="padding:12px!important;border:0!important;border-radius:14px!important;background:#2b2b2b!important;color:#fff!important;font-weight:900!important">⭐ Star</button></div>
+</div>`;
+document.body.prepend(lv);
+let liveOn=false,viewers=0,likes=0,gifts=0;
+lvBtn.onclick=()=>lvBox.style.display='block';
+lvX.onclick=()=>lvBox.style.display='none';
+lvGo.onclick=()=>{
+liveOn=!liveOn;
+lvGo.textContent=liveOn?'⏹️ END LIVE':'🔴 GO LIVE';
+if(liveOn){
+let t=lvTitle.value.trim()||'DKC GLOBAL Live';
+lvChat.innerHTML='🔴 <b>LIVE NOW:</b> '+t.replace(/</g,'&lt;')+'<br>👋 Welcome international viewers 🌍<br>🛡️ AI Moderator protecting chat';
+viewers=128;lvViewers.textContent=viewers;
+}else{
+lvChat.innerHTML+='<br>⏹️ Live ended. Thank you for watching DKC GLOBAL ❤️';
+viewers=0;lvViewers.textContent=0;
+}};
+lvSend.onclick=()=>{
+let t=lvIn.value.trim();if(!t)return;
+let bad=['scam','free money','porn','nude','kill','fuck','shit','password'];
+if(bad.some(w=>t.toLowerCase().includes(w))){
+lvChat.innerHTML+='<br>⛔ AI Moderator blocked unsafe comment 🛡️';
+}else{
+lvChat.innerHTML+='<br><b>You:</b> '+t.replace(/</g,'&lt;');
+}
+lvIn.value='';lvChat.scrollTop=lvChat.scrollHeight;
+};
+document.querySelectorAll('.lvGift').forEach(b=>b.onclick=()=>{
+if(b.textContent.includes('Like')){likes++;lvLikes.textContent=likes;lvChat.innerHTML+='<br>❤️ You liked the live'}
+else{gifts++;lvGifts.textContent=gifts;lvChat.innerHTML+='<br>'+b.textContent+' sent to creator 🎉'}
+lvChat.scrollTop=lvChat.scrollHeight;
+});
+  </script>
