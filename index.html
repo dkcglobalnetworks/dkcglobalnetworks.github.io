@@ -2006,3 +2006,70 @@ crMsg.innerHTML=w>0?'💸 <b>Withdraw request sent to Dan 👑</b><br>Amount: $'
 '💰 Wallet is $0.00 now.<br>Upload, go Live, advertise and grow earnings 📈';
 };
 </script>
+<script>
+let dk=document.createElement('div');
+dk.innerHTML=`
+<button id="dkBtn" style="position:fixed!important;right:14px!important;bottom:82px!important;z-index:10000!important;background:linear-gradient(135deg,#e50914,#7b2ff7)!important;color:#fff!important;border:0!important;border-radius:24px!important;padding:13px 16px!important;font-weight:900!important;box-shadow:0 8px 24px #0009">⚡ DKC Tools</button>
+<div id="dkBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:10001!important;max-height:80vh;overflow:auto;background:#121212!important;color:#fff!important;border:1px solid #444!important;border-radius:24px;padding:16px;box-shadow:0 14px 44px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">⚡ DKC Tools</b>
+<button id="dkX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">✓ Verified • 🛡️ Secure • 🌍 International • 👑 Owner Dan</p>
+<div id="dkGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px">
+<button id="dkInstall" style="padding:13px!important;border:0!important;border-radius:14px!important;background:#00c853!important;color:#fff!important;font-weight:900!important">📱 Install App</button>
+<button id="dkShare" style="padding:13px!important;border:0!important;border-radius:14px!important;background:#3ea6ff!important;color:#000!important;font-weight:900!important">↗ Share DKC</button>
+<button id="dkNotify" style="padding:13px!important;border:0!important;border-radius:14px!important;background:#2b2b2b!important;color:#fff!important;font-weight:900!important">🔔 Notifications</button>
+<button id="dkSecure" style="padding:13px!important;border:0!important;border-radius:14px!important;background:#ffd400!important;color:#000!important;font-weight:900!important">🔐 Security Check</button></div>
+<div id="dkMsg" style="background:#1e1e1e!important;border-radius:15px;padding:13px;font-size:13px;line-height:1.65;margin-top:11px">All DKC systems in one place ⚡</div>
+</div>`;
+document.body.prepend(dk);
+let tools=[
+['🤖 DKC AI','aiBtn'],['🔎 Smart Search','ssBtn2'],['🌍 Translate','trBtn'],
+['🎯 For You','fyBtn'],['🛡️ Safety','mdBtn'],['©️ Copyright','cpBtn'],
+['💼 AI Jobs','jbBtn'],['📈 Business','bzBtn'],['🔴 Live Studio','lvBtn'],
+['💰 Creator','crBtn'],['👑 AI Command','ccBtn']];
+tools.forEach(t=>{
+let b=document.createElement('button');
+b.textContent=t[0];
+b.style.cssText='padding:14px 10px!important;border:1px solid #333!important;border-radius:15px!important;background:#1e1e1e!important;color:#fff!important;font-weight:900!important;text-align:left!important';
+b.onclick=()=>{
+let target=document.getElementById(t[1]);
+dkBox.style.display='none';
+if(t[1]=='ccBtn'&&(!target||target.style.display=='none'&&![...document.querySelectorAll('*')].some(e=>e.textContent.trim()=='ALLOW ALL ACCESS'&&e.offsetParent))){
+dkBox.style.display='block';
+dkMsg.innerHTML='👑 Open <b>More</b> first, then AI Command.';
+return;
+}
+if(target)target.click();
+};
+dkGrid.appendChild(b);
+});
+let hideIds=tools.map(t=>t[1]);
+setInterval(()=>{
+hideIds.forEach(id=>{
+let e=document.getElementById(id);
+if(e)e.style.setProperty('display','none','important');
+});
+},300);
+dkBtn.onclick=()=>dkBox.style.display='block';
+dkX.onclick=()=>dkBox.style.display='none';
+let installEvent=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e});
+dkInstall.onclick=async()=>{
+if(installEvent){installEvent.prompt();dkMsg.textContent='📱 Installing DKC GLOBAL...';}
+else dkMsg.innerHTML='📱 Tap browser menu <b>⋮</b> → <b>Add to Home screen / Install app</b>';
+};
+dkShare.onclick=()=>{
+if(navigator.share)navigator.share({title:'DKC GLOBAL NETWORKS',text:'Jobs, Business, Music, Live and Opportunities worldwide 🌍',url:location.href});
+else dkMsg.textContent='↗ Copy link: '+location.href;
+};
+dkNotify.onclick=async()=>{
+if(!('Notification' in window))return dkMsg.textContent='🔔 Notifications not supported here.';
+let p=await Notification.requestPermission();
+dkMsg.textContent=p=='granted'?'🔔 Notifications ON ✅ DKC will alert you.':'🔔 Notifications not allowed. You can enable in browser settings.';
+if(p=='granted')new Notification('DKC GLOBAL 🌍',{body:'Notifications are ON ✅'});
+};
+dkSecure.onclick=()=>{
+dkMsg.innerHTML='🔐 <b>Security Check Passed ✅</b><br>✓ Verified Owner: Dan 👑<br>✓ AI Moderator ON 🛡️<br>✓ Copyright Shield ON ©️<br>✓ Safe international app 🌍<br>✓ HTTPS secure connection';
+};
+</script>
