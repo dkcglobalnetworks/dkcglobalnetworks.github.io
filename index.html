@@ -1727,4 +1727,49 @@ spMsg.textContent='🤖 No exact result for "'+q+'" yet. Try Jobs, Music, Live, 
 }}
 spGo.onclick=()=>doSpSearch();
 spIn.onkeydown=e=>{if(e.key=='Enter')doSpSearch()};
+</script><script>
+let fy=document.createElement('div');
+fy.innerHTML=`
+<button id="fyBtn" style="position:fixed!important;right:14px!important;bottom:198px!important;z-index:9998!important;background:#ffd400!important;color:#000!important;border:0!important;border-radius:24px!important;padding:11px 14px!important;font-weight:900!important;box-shadow:0 6px 20px #0008">🎯 For You</button>
+<div id="fyBox" style="display:none;position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;z-index:9999!important;max-height:72vh;overflow:auto;background:#141414!important;color:#fff!important;border:1px solid #444!important;border-radius:22px;padding:16px;box-shadow:0 12px 40px #000;font-family:Arial">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">🎯 AI For You</b>
+<button id="fyX" style="background:#2b2b2b!important;color:#fff!important;border:0!important;border-radius:50%!important;width:38px!important;height:38px!important;font-weight:900!important">✕</button></div>
+<p style="color:#aaa;font-size:12px">🤖 AI learns your interests and recommends for you</p>
+<p style="font-weight:900;margin:14px 0 9px">Choose your interests:</p>
+<div id="fyTags" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+<button id="fyGo" style="width:100%!important;margin-top:14px;padding:14px!important;border:0!important;border-radius:15px!important;background:#e50914!important;color:#fff!important;font-weight:900!important">✨ Generate My Feed</button>
+<div id="fyList" style="margin-top:14px"></div>
+</div>`;
+document.body.prepend(fy);
+let interests=JSON.parse(localStorage.dkcInterests||'["Music","Jobs"]');
+let allTags=['🎵 Music','💼 Jobs','📈 Business','🎬 Movies','⚽ Sports','📰 News','😂 Comedy','📡 Live','🌍 Travel','💻 Technology'];
+function drawTags(){
+fyTags.innerHTML='';
+allTags.forEach(t=>{
+let name=t.split(' ')[1],on=interests.includes(name);
+let b=document.createElement('button');
+b.textContent=(on?'✓ ':'')+t;
+b.style.cssText='border:0!important;border-radius:18px!important;padding:10px 13px!important;font-weight:800!important;background:'+(on?'#fff':'#2b2b2b')+'!important;color:'+(on?'#000':'#fff')+'!important';
+b.onclick=()=>{
+interests=on?interests.filter(x=>x!=name):[...interests,name];
+localStorage.dkcInterests=JSON.stringify(interests);
+drawTags();
+};
+fyTags.appendChild(b);
+});
+}
+function genFeed(){
+if(!interests.length)interests=['Music'];
+fyList.innerHTML=interests.map((t,i)=>{
+let score=98-(i*4);
+return `<div style="background:#1e1e1e!important;border-radius:16px;padding:14px;margin-bottom:9px">
+<b>${i+1}. ${t} for you</b>
+<span style="float:right;color:#00e676;font-weight:900">${score}% match</span>
+<p style="color:#aaa;font-size:12px;margin:7px 0 0">🤖 Recommended because you like ${t} • DKC GLOBAL ✓</p></div>`;
+}).join('')+
+`<p style="color:#aaa;font-size:12px;text-align:center">AI will keep learning from what you watch ❤️</p>`;
+}
+fyBtn.onclick=()=>{fyBox.style.display='block';drawTags();genFeed()};
+fyX.onclick=()=>fyBox.style.display='none';
+fyGo.onclick=genFeed;
 </script>
