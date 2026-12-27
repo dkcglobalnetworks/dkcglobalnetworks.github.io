@@ -480,3 +480,19 @@ if(panel){panel.style.display='block';panel.scrollIntoView({behavior:'smooth'});
 });
 });
 </script>
+<script>
+// CNTR: Admin First, Others Below
+document.addEventListener('DOMContentLoaded',()=>{
+const panel=document.getElementById('adminPanel');
+document.querySelectorAll('button,a,div,span').forEach(e=>{
+if(e.textContent.trim().includes('CNTR')){
+e.addEventListener('click',()=>{
+setTimeout(()=>{
+const main=document.querySelector('main')||document.body;
+if(panel){main.prepend(panel);panel.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+},100);
+});
+}
+});
+});
+</script>
