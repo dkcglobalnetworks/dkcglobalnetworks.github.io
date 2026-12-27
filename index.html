@@ -652,3 +652,61 @@ d.innerHTML='<b>ℹ️ '+sec+' Information</b><br>'+INFO[sec];
 box.prepend(d);
 },500);
 </script>
+<script>
+// MASTER COMMAND ALL 24 DEEP
+const SECS=['User Management','Content Management','Ads Management','Monetization','Analytics','Security','Notifications','App Settings','Support Tickets','Reports','Country Management','Language Management','Currency Management','Payment Gateways','KYC / Verification','Creator Payouts','Shop Products','Orders','Delivery Zones','Promotions','API Keys','Backup','Audit Logs','System Configuration'];
+const INFO2={
+'User Management':'👥 INFO: Total, active, new, banned, verified users and roles. HOW IT WORKS: Admin approves, suspends or promotes users here. Suspended user cannot login. Role controls what user can do in app.',
+'Content Management':'📝 INFO: Posts, videos, reels, stories, reported content. HOW IT WORKS: Admin approves or removes content. Removed content disappears from Home, Explore and profiles immediately.',
+'Ads Management':'📢 INFO: Campaigns, impressions, clicks, CTR, revenue. HOW IT WORKS: Admin creates/approves ads, sets country targeting and budget. Approved ads appear in feed and videos.',
+'Monetization':'💰 INFO: Total revenue, creator earnings, commissions. HOW IT WORKS: Admin sets earning rates. Creators earn from views, ads and shop sales, balance shows in their wallet.',
+'Analytics':'📊 INFO: Active users, retention, top countries/content. HOW IT WORKS: System collects app activity automatically. Admin uses it to see growth and decide improvements.',
+'Security':'🔐 INFO: Failed logins, blocked IPs, suspicious activity. HOW IT WORKS: System detects attacks and locks accounts. Admin can unblock, force logout or enable 2FA.',
+'Notifications':'🔔 INFO: Push, email, SMS, broadcast messages. HOW IT WORKS: Admin writes message and sends to all or one country. Users receive it on phone and in app inbox.',
+'App Settings':'⚙️ INFO: App name, colours, maintenance, version. HOW IT WORKS: Admin changes settings here and whole app updates. Maintenance mode blocks users with a message.',
+'Support Tickets':'🎫 INFO: Open, pending, resolved tickets by priority. HOW IT WORKS: User sends help request in app, it appears here. Admin replies, user gets notification.',
+'Reports':'🚩 INFO: Scam, harassment, fake account reports. HOW IT WORKS: User reports content/profile, admin reviews here and warns, removes or bans offender.',
+'Country Management':'🌍 INFO: Country, code, flag, timezone, tax. HOW IT WORKS: Admin enables a country, then users there can register, see local currency, language and shop delivery.',
+'Language Management':'🌐 INFO: Languages and translation progress. HOW IT WORKS: Admin enables language, users select it in settings and app menus change to that language.',
+'Currency Management':'💱 INFO: Currency, symbol, exchange rate. HOW IT WORKS: Admin sets rate, shop prices and wallet balances convert automatically for each country.',
+'Payment Gateways':'💳 INFO: M-Pesa, card, PayPal, fees, success rate. HOW IT WORKS: Admin enables gateway, users pay in shop/wallet through it, money confirms automatically.',
+'KYC / Verification':'🪪 INFO: ID, selfie, documents, pending approvals. HOW IT WORKS: User uploads ID in app, admin approves here, user gets verified badge and can sell/withdraw.',
+'Creator Payouts':'💸 INFO: Pending and paid creator money. HOW IT WORKS: Creator requests withdrawal, admin approves here, money is sent and balance reduces.',
+'Shop Products':'🛍️ INFO: Products, price, stock, seller, approval. HOW IT WORKS: Seller adds product, admin approves, product appears in DKC Shop for buyers.',
+'Orders':'📦 INFO: New, shipped, delivered, cancelled orders. HOW IT WORKS: Buyer orders in shop, order appears here. Admin/seller updates status, buyer tracks it.',
+'Delivery Zones':'🚚 INFO: Zone, fee, delivery days, rider. HOW IT WORKS: Admin sets fee per area. At checkout user sees correct delivery fee for their location.',
+'Promotions':'🎁 INFO: Promo codes, discount, dates, usage. HOW IT WORKS: Admin creates code, user enters it at checkout and price reduces automatically.',
+'API Keys':'🔑 INFO: Keys, permissions, usage, rate limit. HOW IT WORKS: External systems connect to app using key. Admin can revoke key to block access instantly.',
+'Backup':'💾 INFO: Database/media backup, size, schedule. HOW IT WORKS: System saves copy of all data. If app crashes, admin restores backup and data returns.',
+'Audit Logs':'🧾 INFO: Who did what, when, IP, changes. HOW IT WORKS: Every admin action is recorded automatically here for accountability and investigation.',
+'System Configuration':'🖥️ INFO: Server, storage, database, errors, uptime. HOW IT WORKS: Admin monitors health here, clears cache and fixes errors to keep app fast.'};
+function masterBox(){
+let cp=document.getElementById('cntrPage')||document.body;
+let box=document.getElementById('masterWork');
+if(!box){box=document.createElement('div');box.id='masterWork';box.style.cssText='background:#fff;color:#111;padding:16px;border-radius:14px;margin:16px 0;line-height:1.6';cp.appendChild(box);}
+return box;
+}
+window.addEventListener('click',function(e){
+let el=e.target,sec=null;
+for(let i=0;i<4&&el;i++){sec=SECS.find(s=>el.textContent&&el.textContent.includes(s));if(sec)break;el=el.parentElement;}
+if(!sec)return;
+e.preventDefault();e.stopImmediatePropagation();
+let box=masterBox();
+let db=JSON.parse(localStorage.getItem('dkcAdminDB')||'{}');db[sec]=db[sec]||[];
+function render(){
+box.innerHTML='<div style="background:#eff6ff;border:2px solid #2563eb;padding:14px;border-radius:12px"><b>ℹ️ '+sec+'</b><br>'+INFO2[sec]+'</div>'
++'<h3>'+sec+'</h3><p>Total saved: <b>'+db[sec].length+'</b></p>'
++'<input id="mName" placeholder="Name / Title" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
++'<textarea id="mDetails" placeholder="Full deep details / information" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></textarea>'
++'<select id="mStatus" style="width:100%;padding:12px;margin:6px 0"><option>Active</option><option>Pending</option><option>Disabled</option></select>'
++'<button id="mSave" style="width:100%;padding:14px;background:#f59e0b;border:0;border-radius:10px;font-size:17px">Save</button>'
++db[sec].map((x,i)=>'<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px"><b>'+x.name+'</b> ('+x.status+')<br>'+x.details+'<br><small>'+x.date+'</small><br><button data-d="'+i+'" style="background:red;color:#fff;border:0;padding:8px 14px;border-radius:8px">Delete</button></div>').join('');
+document.getElementById('mSave').onclick=function(){
+let n=document.getElementById('mName').value;if(!n)return alert('Enter name');
+db[sec].push({name:n,details:document.getElementById('mDetails').value,status:document.getElementById('mStatus').value,date:new Date().toLocaleString()});
+localStorage.setItem('dkcAdminDB',JSON.stringify(db));render();};
+box.querySelectorAll('[data-d]').forEach(b=>b.onclick=function(){db[sec].splice(b.dataset.d,1);localStorage.setItem('dkcAdminDB',JSON.stringify(db));render();});
+}
+render();box.scrollIntoView({behavior:'smooth'});
+},true);
+</script>
