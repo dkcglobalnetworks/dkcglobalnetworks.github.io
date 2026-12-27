@@ -559,3 +559,20 @@ e.preventDefault();e.stopImmediatePropagation();
 moveAdmin();cntrPage.style.display='block';cntrPage.scrollTop=0;
 },true);
 </script>
+<script>
+// FIX5 CNTR Only, No Home Below
+let cp=document.getElementById('cntrPage');
+function fixAdmin(){
+let h=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.includes('Master Administrator'));
+if(!h||!cp)return;
+let p=h;
+while(p.parentElement&&!p.textContent.includes('Select section above'))p=p.parentElement;
+if(p.parentElement!==cp)cp.appendChild(p);
+p.style.display='block';
+}
+setInterval(fixAdmin,300);
+document.addEventListener('click',function(e){
+if(!e.target.textContent.includes('CNTR')||e.target.textContent.length>10)return;
+setTimeout(()=>{fixAdmin();cp.style.display='block';cp.scrollTop=0;},100);
+},true);
+</script>
