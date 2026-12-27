@@ -496,3 +496,19 @@ if(panel){main.prepend(panel);panel.style.display='block';window.scrollTo({top:0
 });
 });
 </script>
+<script>
+// FIX CNTR Admin First
+document.addEventListener('click',function(e){
+if(e.target.textContent.trim()!=='CNTR')return;
+const panel=document.getElementById('adminPanel');
+if(!panel)return;
+panel.style.display='block';
+let shop=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.includes('DKC Shop'));
+if(shop){
+let card=shop;
+while(card.parentElement&&card.offsetHeight<150)card=card.parentElement;
+card.parentElement.insertBefore(panel,card);
+}
+panel.scrollIntoView({behavior:'smooth'});
+},true);
+</script>
