@@ -576,3 +576,14 @@ if(!e.target.textContent.includes('CNTR')||e.target.textContent.length>10)return
 setTimeout(()=>{fixAdmin();cp.style.display='block';cp.scrollTop=0;},100);
 },true);
 </script>
+<script>
+// FIX6 Force CNTR Open
+window.addEventListener('click',function(e){
+let t=e.target;
+if(!t.textContent||t.textContent.trim()!=='CNTR')return;
+let cp=document.getElementById('cntrPage');
+if(!cp)return;
+cp.style.setProperty('display','block','important');
+cp.style.zIndex='99999';cp.scrollTop=0;
+},true);
+</script>
