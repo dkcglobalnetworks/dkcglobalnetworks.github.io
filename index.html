@@ -1103,3 +1103,41 @@ window.addEventListener('touchstart',handle,true);
 window.addEventListener('click',handle,true);
 })();
 </script>
+<script>
+// STRONG BACK HOME FIXER
+(function(){
+function closeAll(){
+document.querySelectorAll('div').forEach(function(d){
+let s=getComputedStyle(d);
+if(s.position==='fixed'&&parseInt(s.zIndex)>=9998)d.style.display='none';
+});
+window.scrollTo(0,0);
+if(navigator.vibrate)navigator.vibrate(30);
+}
+function handle(e){
+let y=e.clientY,x=e.clientX;
+if(e.changedTouches&&e.changedTouches[0]){y=e.changedTouches[0].clientY;x=e.changedTouches[0].clientX;}
+if(y===undefined||y>190)return;
+let el=e.target;
+for(let i=0;i<4&&el;i++){
+let t=(el.textContent||'').trim();
+if(t.length<25&&(t.includes('Back')||t.includes('Home'))){
+e.preventDefault();e.stopImmediatePropagation();closeAll();return;
+}
+el=el.parentElement;
+}
+}
+window.addEventListener('touchstart',handle,true);
+window.addEventListener('touchend',handle,true);
+window.addEventListener('pointerdown',handle,true);
+window.addEventListener('click',handle,true);
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+let t=b.textContent.trim();
+if(t.length<25&&(t.includes('Back')||t.includes('Home'))){
+b.onclick=closeAll;b.ontouchstart=function(e){e.preventDefault();closeAll();};
+}
+});
+},400);
+})();
+  </script>
