@@ -512,3 +512,18 @@ card.parentElement.insertBefore(panel,card);
 panel.scrollIntoView({behavior:'smooth'});
 },true);
 </script>
+<script>
+// FIX2 Pull Admin Out
+document.addEventListener('click',function(e){
+if(!e.target.textContent.includes('CNTR')||e.target.textContent.length>10)return;
+let h=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.includes('Master Administrator'));
+if(!h)return;
+let panel=h.parentElement.parentElement;
+let shop=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.includes('DKC Shop'));
+let card=shop;
+while(card.parentElement&&card.offsetHeight<150)card=card.parentElement;
+card.parentElement.insertBefore(panel,card);
+panel.style.display='block';panel.style.visibility='visible';
+panel.scrollIntoView({behavior:'smooth'});
+},true);
+</script>
