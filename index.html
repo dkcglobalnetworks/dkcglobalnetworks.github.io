@@ -541,3 +541,21 @@ hs.forEach(h=>{let p=h.parentElement.parentElement;card.parentElement.insertBefo
 show();setTimeout(show,300);setTimeout(show,1000);
 },true);
 </script>
+<script>
+// FIX4 Admin Inside CNTR Only
+let cntrPage=document.createElement('div');
+cntrPage.id='cntrPage';
+cntrPage.style.cssText='display:none;position:fixed;inset:0;overflow:auto;background:#0b1220;z-index:9999;padding:15px';
+cntrPage.innerHTML='<button onclick="document.getElementById(\'cntrPage\').style.display=\'none\'" style="background:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:18px;margin-bottom:15px">← Back</button>';
+document.body.appendChild(cntrPage);
+function moveAdmin(){
+let hs=[...document.querySelectorAll('*')].filter(x=>x.children.length===0&&x.textContent.includes('Master Administrator'));
+hs.forEach(h=>{let p=h.parentElement.parentElement;cntrPage.appendChild(p);p.style.display='block';});
+}
+setTimeout(moveAdmin,500);
+document.addEventListener('click',function(e){
+if(!e.target.textContent.includes('CNTR')||e.target.textContent.length>10)return;
+e.preventDefault();e.stopImmediatePropagation();
+moveAdmin();cntrPage.style.display='block';cntrPage.scrollTop=0;
+},true);
+</script>
