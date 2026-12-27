@@ -1,55 +1,68 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DKC GLOBAL</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#000;color:#fff;padding-bottom:92px}
-header{display:flex;align-items:center;gap:11px;padding:14px 12px 10px;position:sticky;top:0;background:#000;z-index:5}
-.logo{font-size:21px;font-weight:900}.play{color:red}.cntr{color:#ffc400;font-weight:900;font-size:12px;border:1px solid #ffc400;padding:3px 6px;border-radius:6px}
-.icons{margin-left:auto;display:flex;gap:18px;font-size:20px}.icons span,.burger{cursor:pointer}
-.menu{display:flex;gap:23px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #222;scrollbar-width:none}
-.menu div{text-align:center;font-size:12px;color:#ddd;white-space:nowrap;cursor:pointer}.menu b{display:block;font-size:21px;color:#fff;margin-bottom:3px}
-.chips{display:flex;gap:9px;overflow-x:auto;padding:13px 12px;scrollbar-width:none}
-.chip{border:1px solid #ffc400;padding:8px 16px;border-radius:22px;white-space:nowrap;font-weight:700;cursor:pointer}.chip.on{background:#ffc400;color:#000}
-.card{margin:2px 10px 24px}.thumb{height:225px;border-radius:14px;background:radial-gradient(circle at 70% 30%,#7a5a00,#111 55%,#000);border:1px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}
-.big{font-size:34px;font-weight:900}.big span{color:#ffc400}.btn{background:#ffc400;color:#000;font-weight:900;padding:9px 18px;border-radius:22px;border:0;width:100%;cursor:pointer}
-.info{display:flex;gap:12px;padding:13px 4px}.avatar{width:42px;height:42px;border-radius:50%;background:#ffc400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
-.title{font-weight:800;line-height:1.35}.meta{color:#aaa;font-size:13px;margin-top:4px}.dots{margin-left:auto;font-size:22px;cursor:pointer}
-.page{display:none;padding:14px}.page.on{display:block}.box{background:#111;border:1px solid #333;padding:18px;border-radius:16px;margin:12px 0}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#fff;color:#000}
-a.btn{display:block;text-align:center;text-decoration:none;margin:8px 0;padding:13px}.green{background:#25D366;color:#fff}.white{background:#fff;color:#000}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #222;display:flex;justify-content:space-around;padding:9px 2px 12px;z-index:99}
-nav div{text-align:center;font-size:12px;font-weight:700;min-width:46px;cursor:pointer}nav b{display:flex;align-items:center;justify-content:center;height:32px;font-size:27px;margin-bottom:3px;font-weight:400}
-.shorts{background:#ff9800;width:32px;height:32px;border-radius:7px;font-size:18px!important;margin:0 auto 3px}
-.live{width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80,#e50914 65%);margin:0 auto 3px}
-.plus{font-size:36px!important}.tools{color:#ffc400}
-.short{height:70vh;border-radius:16px;background:linear-gradient(#7a5a00,#000);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:10px;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;padding-bottom:76px;font-size:13px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f0f0f;position:sticky;top:0;z-index:5}
+.logoImg{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:9px}
+.logo{font-size:15px;font-weight:800}.cntr{margin-left:auto;font-size:14px;font-weight:800}
+.icons{display:flex;gap:16px;font-size:18px;align-items:center}.icons span{cursor:pointer;position:relative}
+.badge{position:absolute;top:-6px;right:-8px;color:red;font-size:11px;font-weight:900}
+.menu{display:flex;gap:18px;overflow-x:auto;padding:8px 12px 10px;scrollbar-width:none}
+.menu div{font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;padding-bottom:5px}
+.menu div.on{border-bottom:2px solid #fff}
+.status{padding:14px 16px;line-height:2;color:#eee;font-size:13px;border-bottom:1px solid #222}
+.status span{color:#bbb}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.chip{background:#1a1a1a;border:1px solid #444;padding:7px 16px;border-radius:20px;white-space:nowrap;font-weight:600;font-size:13px;cursor:pointer}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.card{margin-bottom:18px}.thumb{position:relative;cursor:pointer}
+.thumb img{width:100%;height:210px;object-fit:cover;display:block}
+.time{position:absolute;right:8px;bottom:8px;background:#000c;padding:2px 6px;border-radius:4px;font-size:12px}
+.info{padding:10px 14px}.title{font-size:15px;font-weight:800;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:9px}
+.meta{color:#ddd;font-size:13px;line-height:1.4}.actions{margin-left:auto;display:flex;gap:18px;text-align:center;font-size:11px}
+.actions b{display:block;font-size:17px;font-weight:400;cursor:pointer}
+.desc{color:#aaa;font-size:12px;line-height:1.5;margin-top:10px}.desc b{color:#ddd}
+.page{display:none}.page.on{display:block}.box{background:#1a1a1a;padding:16px;border-radius:14px;margin:12px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:9px;border:0}
+.btn{background:#fff;color:#000;font-weight:800;padding:11px 16px;border-radius:22px;border:0;width:100%;cursor:pointer;text-align:center;display:block;text-decoration:none;margin:7px 0}
+.green{background:#25D366;color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;border-top:1px solid #222;display:flex;justify-content:space-around;padding:7px 2px 9px;z-index:99}
+nav div{text-align:center;font-size:11px;font-weight:700;min-width:44px;cursor:pointer}
+nav b{display:flex;align-items:center;justify-content:center;height:27px;font-size:23px;margin-bottom:2px;font-weight:400}
+.shorts{background:#ff9800;width:27px;height:27px;border-radius:6px;font-size:15px!important;margin:0 auto 2px}
+.live{width:26px;height:26px;border-radius:50%;background:#e50914;margin:0 auto 2px}
+.plus{font-size:30px!important}.tools{color:#ffc400}
+.short{height:68vh;margin:10px;border-radius:14px;background:linear-gradient(#333,#000);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;text-align:center}
 </style></head><body>
-<header><div class="burger" onclick="show('tools')">☰</div><div class="logo"><span class="play">▶</span> DKC GLOBAL</div><div class="cntr">CNTR</div>
-<div class="icons"><span onclick="alert('⚙️ Settings\nTheme: Black + Yellow\nDKC GLOBAL')">⚙️</span><span onclick="alert('🔔 DKC GLOBAL\nNew videos, Live and Tools are ready!')">🔔</span><span onclick="search()">🔍</span></div></header>
+
+<header><div class="logoImg">DKC</div><div class="logo">DKC GLOBAL</div><div class="cntr">CNTR</div>
+<div class="icons"><span onclick="alert('⚙️ Settings')">⚙️</span><span onclick="alert('🔔 2 Notifications\nNew video + Live')">🔔<i class="badge">2</i></span><span onclick="search()">🔍</span></div></header>
 
 <div class="menu" id="menu"></div>
+
+<div class="status">🌍 <b>International server connected • 0 online uploads</b><br>📶 <span>Fast: play on scroll, previous pauses</span></div>
+
 <div class="chips" id="chips"></div>
 
 <main id="home" class="page on"><div id="feed"></div></main>
+<section id="shorts" class="page"><div class="short">🟧 SHORTS<br>DKC GLOBAL</div></section>
+<section id="live" class="page"><div class="short">🔴 LIVE<br>DKC GLOBAL</div><a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20Live">Join Live WhatsApp</a></section>
+<section id="reels" class="page"><div class="short">🎬 REELS<br>DKC GLOBAL</div></section>
 
-<section id="shorts" class="page"><div class="short">🟧 SHORTS<br>DKC GLOBAL</div><button class="btn" onclick="alert('Next Short ▶')">Next Short ▶</button></section>
-<section id="live" class="page"><div class="short">🔴 LIVE<br>DKC GLOBAL</div><a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20I%20want%20to%20join%20Live">Join Live on WhatsApp</a></section>
-<section id="reels" class="page"><div class="short">🎬 REELS<br>DKC GLOBAL</div><button class="btn" onclick="alert('Next Reel ▶')">Next Reel ▶</button></section>
-
-<section id="you" class="page"><div class="box"><h2>👤 You</h2><p id="hist">History: No videos watched yet</p><br>
+<section id="you" class="page"><div class="box"><h3>👤 You</h3><p id="hist">History: No videos watched yet</p>
 <a class="btn green" href="https://wa.me/254724447791?text=Hello%20DKC%20Global">🇰🇪 WhatsApp Kenya +254724447791</a>
 <a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20Global">🇶🇦 WhatsApp Qatar +97450149317</a>
-<a class="btn white" href="mailto:chegedaniel44@gmail.com?subject=Hello%20DKC%20Global">📧 chegedaniel44@gmail.com</a></div></section>
+<a class="btn" href="mailto:chegedaniel44@gmail.com">📧 chegedaniel44@gmail.com</a></div></section>
 
 <section id="tools" class="page">
-<div class="box"><h3>🛒 DKC Shop - Order</h3><select id="shopP"><option>Website Design</option><option>Logo Design</option><option>Phone Repair</option><option>Social Media Page</option><option>Other Service</option></select><input id="shopN" placeholder="Your name"><button class="btn green" onclick="wa('Hello DKC, I am '+shopN.value+'. I want: '+shopP.value)">💬 Order on WhatsApp</button></div>
-<div class="box"><h3>📅 Book Appointment</h3><input id="bookN" placeholder="Your name"><input id="bookD" type="date"><input id="bookT" type="time"><button class="btn white" onclick="wa('Hello DKC, I am '+bookN.value+'. Book me '+bookD.value+' at '+bookT.value)">Book on WhatsApp</button></div>
-<div class="box"><h3>⭐ Customer Reviews</h3><input id="revN" placeholder="Your name"><textarea id="revT" placeholder="Write review..."></textarea><button class="btn" onclick="addRev()">⭐⭐⭐⭐⭐ Post Review</button><div id="revList" style="margin-top:12px;line-height:1.8"></div></div>
-<div class="box"><h3>📸 DKC Gallery</h3><img id="galImg" src="https://picsum.photos/600/400?1" style="width:100%;border-radius:12px"><button class="btn white" onclick="galImg.src='https://picsum.photos/600/400?'+(++gi)">Next Photo ➡️</button></div>
-<div class="box"><h3>🎵 Music Player</h3><audio controls style="width:100%"><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><p>Tap ▶️ to play</p></div>
-<div class="box"><h3>🗺️ Find DKC Global</h3><p>📍 Doha, Qatar</p><a class="btn white" target="_blank" href="https://maps.google.com/?q=Doha+Qatar">Open Directions</a>
-<a class="btn green" href="https://wa.me/254724447791?text=Hello%20DKC%20Global">🇰🇪 WhatsApp Kenya</a>
-<a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20Global">🇶🇦 WhatsApp Qatar</a>
-<a class="btn white" href="mailto:chegedaniel44@gmail.com">📧 chegedaniel44@gmail.com</a>
-<p style="text-align:center;margin-top:14px">🏁 DKC GLOBAL NETWORKS<br>All Tools Complete ✅</p></div>
+<div class="box"><h3>🛒 DKC Shop</h3><select id="shopP"><option>Website Design</option><option>Logo Design</option><option>Phone Repair</option><option>Social Media Page</option></select><input id="shopN" placeholder="Your name"><button class="btn green" onclick="wa('Hello DKC, I am '+shopN.value+'. I want: '+shopP.value)">💬 Order WhatsApp</button></div>
+<div class="box"><h3>📅 Book Appointment</h3><input id="bookN" placeholder="Your name"><input id="bookD" type="date"><input id="bookT" type="time"><button class="btn" onclick="wa('Hello DKC, I am '+bookN.value+'. Book me '+bookD.value+' at '+bookT.value)">Book WhatsApp</button></div>
+<div class="box"><h3>⭐ Reviews</h3><input id="revN" placeholder="Your name"><textarea id="revT" placeholder="Write review..."></textarea><button class="btn" onclick="addRev()">Post Review</button><div id="revList"></div></div>
+<div class="box"><h3>📸 Gallery</h3><img id="galImg" src="https://picsum.photos/600/400?1" style="width:100%;border-radius:10px"><button class="btn" onclick="galImg.src='https://picsum.photos/600/400?'+(++gi)">Next Photo ➡️</button></div>
+<div class="box"><h3>🎵 Music Player</h3><audio controls style="width:100%"><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
+<div class="box"><h3>🗺️ Find DKC Global</h3><p>📍 Doha, Qatar</p><a class="btn" target="_blank" href="https://maps.google.com/?q=Doha+Qatar">Open Directions</a>
+<a class="btn green" href="https://wa.me/254724447791">🇰🇪 WhatsApp Kenya</a><a class="btn green" href="https://wa.me/97450149317">🇶🇦 WhatsApp Qatar</a><a class="btn" href="mailto:chegedaniel44@gmail.com">📧 Email</a></div>
 </section>
 
 <nav>
@@ -63,28 +76,36 @@ nav div{text-align:center;font-size:12px;font-weight:700;min-width:46px;cursor:p
 </nav>
 
 <script>
-let gi=1,history=[];
+let gi=1,history=[],liked={},saved={},subbed=false;
 const videos=[
-{t:"DKC GLOBAL - Welcome to the new home of entertainment",c:"All",m:"DKC GLOBAL • Official • New"},
-{t:"Trending Music, Movies and Comedy",c:"Trending",m:"DKC GLOBAL • Trending"},
-{t:"Best Movies on DKC GLOBAL",c:"Movies",m:"DKC GLOBAL • Movies"},
-{t:"Comedy Shows",c:"Comedy",m:"DKC GLOBAL • Comedy"},
-{t:"Music Videos and Podcasts",c:"Music",m:"DKC GLOBAL • Music"},
-{t:"News Today",c:"News",m:"DKC GLOBAL • News"},
-{t:"Live Shows",c:"Live",m:"DKC GLOBAL • Live"}];
-function render(list){feed.innerHTML=list.map(v=>`<section class="card"><div class="thumb" onclick="watch('${v.t}')"><div class="big">DKC <span>GLOBAL</span></div><div class="btn" style="width:auto">▶ Watch</div></div><div class="info"><div class="avatar">D</div><div><div class="title">${v.t}</div><div class="meta">${v.m}</div></div><div class="dots" onclick="alert('Save • Share • Report')">⋮</div></div></section>`).join("")||"<p style='padding:20px'>No videos here yet</p>"}
+{t:"WAKE UP! Kinga Daniel",c:"Music",img:"https://picsum.photos/800/450?10",time:"0:15"},
+{t:"DKC GLOBAL - City Life",c:"Trending",img:"https://picsum.photos/800/450?20",time:"1:20"},
+{t:"Best Movies on DKC GLOBAL",c:"Movies",img:"https://picsum.photos/800/450?30",time:"2:05"},
+{t:"Comedy Shows",c:"Comedy",img:"https://picsum.photos/800/450?40",time:"0:45"},
+{t:"News Today",c:"News",img:"https://picsum.photos/800/450?50",time:"3:10"}];
+function render(list){feed.innerHTML=list.map((v,i)=>`<section class="card">
+<div class="thumb" onclick="watch('${v.t}')"><img src="${v.img}"><div class="time">${v.time}</div></div>
+<div class="info"><div class="title">${v.t}</div>
+<div class="row"><div class="avatar">DKC</div><div class="meta">@kingadaniel9837<br>Music Videos • HD</div>
+<div class="actions"><div onclick="like(this,${i})"><b>♡</b>Like</div><div onclick="save(this,${i})"><b>▣</b>Save</div><div onclick="subscribe(this)"><b>+</b>Subscribe</div></div></div>
+<div class="desc">Tap + <b>Subscribe</b> to follow this channel. New videos appear in <b>Subs</b> and 🔔 Notifications. Tap again to unsubscribe.</div>
+</div></section>`).join("")}
 render(videos);
-const menuItems=[["⌂","Home","home"],["▣","Subs","you"],["♫","Music","tools"],["📰","News","home"],["🎙️","Podcasts","tools"],["▤","Posts","home"],["◷","History","you"],["›","More","tools"]];
-menu.innerHTML=menuItems.map(x=>`<div onclick="show('${x[2]}')"><b>${x[0]}</b>${x[1]}</div>`).join("");
+const menuItems=[["Home","home"],["Subs","you"],["Music","tools"],["News","home"],["Podcasts","tools"],["Posts","home"],["History","you"],["More","tools"]];
+menu.innerHTML=menuItems.map((x,i)=>`<div class="${i==0?'on':''}" onclick="menuTap(this,'${x[1]}')">${x[0]}</div>`).join("");
 const cats=["All","For You","Trending","Movies","Comedy","Music","News","Live"];
-chips.innerHTML=cats.map((c,i)=>`<div class="chip ${i==0?'on':''}" onclick="filterCat(this,'${c}')">${c}</div>`).join("");
+chips.innerHTML=cats.map(c=>`<div class="chip ${c=='For You'?'on':''}" onclick="filterCat(this,'${c}')">${c}</div>`).join("");
+function menuTap(el,id){document.querySelectorAll('.menu div').forEach(x=>x.classList.remove('on'));el.classList.add('on');show(id)}
 function filterCat(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');show('home');render(c=="All"||c=="For You"?videos:videos.filter(v=>v.c==c))}
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');scrollTo(0,0)}
 function watch(t){history.unshift(t);hist.innerHTML="History:<br>"+history.join("<br>");alert("▶ Now Playing\n"+t)}
+function like(el,i){liked[i]=!liked[i];el.querySelector('b').textContent=liked[i]?'♥':'♡';el.style.color=liked[i]?'red':'#fff'}
+function save(el,i){saved[i]=!saved[i];alert(saved[i]?'✅ Saved':'Removed from Saved')}
+function subscribe(el){subbed=!subbed;el.innerHTML=subbed?'<b>✓</b>Subscribed':'<b>+</b>Subscribe';alert(subbed?'✅ Subscribed @kingadaniel9837':'Unsubscribed')}
 function search(){let q=prompt("🔍 Search DKC GLOBAL");if(q){show('home');render(videos.filter(v=>v.t.toLowerCase().includes(q.toLowerCase())))}}
-function upload(){let t=prompt("➕ Upload: Video title?");if(t){videos.unshift({t:t,c:"All",m:"DKC GLOBAL • Just now"});render(videos);show('home');alert("✅ Uploaded: "+t)}}
-function wa(msg){location.href='https://wa.me/97450149317?text='+encodeURIComponent(msg)}
+function upload(){let t=prompt("➕ Upload: Video title?");if(t){videos.unshift({t:t,c:"All",img:"https://picsum.photos/800/450?"+Math.random(),time:"0:30"});render(videos);show('home')}}
+function wa(m){location.href='https://wa.me/97450149317?text='+encodeURIComponent(m)}
 let revs=JSON.parse(localStorage.getItem('dkcRev')||'[]');
-function showRev(){revList.innerHTML=revs.map(r=>'⭐⭐⭐⭐⭐ <b>'+r.n+'</b><br>'+r.t+'<hr>').join('')||'No reviews yet. Be first!'}showRev();
+function showRev(){revList.innerHTML=revs.map(r=>'⭐⭐⭐⭐⭐ <b>'+r.n+'</b><br>'+r.t+'<hr>').join('')||'No reviews yet'}showRev();
 function addRev(){if(revN.value&&revT.value){revs.unshift({n:revN.value,t:revT.value});localStorage.setItem('dkcRev',JSON.stringify(revs));revT.value='';showRev()}}
 </script></body></html>
