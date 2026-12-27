@@ -889,3 +889,46 @@ e.preventDefault();e.stopImmediatePropagation();pg.style.display='block';showBal
 }},true);
 })();
 </script>
+<script>
+// FORCE MAIN PAGE ALL BUTTONS
+(function(){
+let pg=document.createElement('div');pg.id='dkcMainPage';
+pg.style.cssText='display:none;position:fixed;inset:0;background:#0f172a;color:#fff;z-index:9998;overflow:auto;padding:20px 16px 100px;font-family:Arial';
+document.body.appendChild(pg);
+let toast=document.createElement('div');
+toast.style.cssText='display:none;position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#f59e0b;color:#000;padding:12px 20px;border-radius:30px;z-index:10001;font-weight:bold';
+document.body.appendChild(toast);
+function showToast(t){toast.textContent=t;toast.style.display='block';setTimeout(()=>toast.style.display='none',1500);if(navigator.vibrate)navigator.vibrate(30);}
+const PAGES={
+'Shorts':'▶️ Short vertical videos. Swipe up for next Short, like, comment and share.',
+'Live':'🔴 Go Live or watch live creators. Tap Start Live, title your stream, followers get notified.',
+'Create':'➕ Upload video, Short, Reel, photo or go Live. Title, description, category, then Publish.',
+'Reels':'🎬 Reels feed. Watch, like, save, share and follow creators.',
+'Tools':'⚡ DKC Tools: AI Assistant, AI Captions, Translator, Video Editor, Thumbnail Maker, Shop, Wallet.'};
+function openPage(name){
+if(name==='Home'){pg.style.display='none';let y=document.getElementById('dkcYouPage');if(y)y.style.display='none';window.scrollTo(0,0);showToast('🏠 Home');return;}
+if(name==='You'){pg.style.display='none';let y=document.getElementById('dkcYouPage');if(y)y.style.display='block';showToast('👤 You');return;}
+pg.innerHTML='<button onclick="document.getElementById(\'dkcMainPage\').style.display=\'none\'" style="background:#1e293b;color:#fff;border:0;padding:10px 16px;border-radius:10px">← Back</button><h1>'+name+'</h1><div style="background:#fff;color:#111;padding:18px;border-radius:14px;line-height:1.7">'+PAGES[name]+'</div>'
++(name==='Create'?'<input id="upTitle" placeholder="Video title" style="width:100%;padding:14px;margin:12px 0;box-sizing:border-box;border-radius:10px;border:0"><button id="upBtn" style="width:100%;padding:16px;background:#f59e0b;border:0;border-radius:12px;font-size:17px">Publish</button>':'')
++(name==='Live'?'<button id="liveBtn" style="width:100%;padding:16px;background:red;color:#fff;border:0;border-radius:12px;font-size:17px;margin-top:14px">🔴 Start Live</button>':'')
++(name==='Tools'?['🤖 AI Assistant','✍️ AI Captions','🌐 Translator','🎬 Video Editor','🖼️ Thumbnail Maker'].map(t=>'<button class="toolBtn" style="display:block;width:100%;padding:16px;margin:8px 0;background:#1e293b;color:#fff;border:0;border-radius:12px;text-align:left">'+t+'</button>').join(''):'');
+pg.style.display='block';showToast(name);
+let ub=document.getElementById('upBtn');if(ub)ub.onclick=function(){let t=document.getElementById('upTitle').value;if(!t)return alert('Enter title');alert('Published ✅ '+t);pg.style.display='none';};
+let lb=document.getElementById('liveBtn');if(lb)lb.onclick=()=>alert('🔴 You are LIVE Dan!');
+pg.querySelectorAll('.toolBtn').forEach(b=>b.onclick=()=>alert(b.textContent+' opening soon in DKC Tools'));
+}
+window.addEventListener('click',function(e){
+let cntr=document.getElementById('cntrPage');
+let cntrOpen=cntr&&cntr.offsetParent!==null&&cntr.getBoundingClientRect().height>200;
+if(cntrOpen)return;
+if(e.clientY>window.innerHeight-85){
+let items=['Home','Shorts','Live','Create','Reels','You','Tools'];
+let i=Math.min(6,Math.floor(e.clientX/window.innerWidth*7));
+e.preventDefault();e.stopImmediatePropagation();openPage(items[i]);
+}
+},true);
+let st=document.createElement('style');
+st.textContent='button:active{transform:scale(.94);opacity:.7}';
+document.head.appendChild(st);
+})();
+</script>
