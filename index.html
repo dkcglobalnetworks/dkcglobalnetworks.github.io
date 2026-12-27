@@ -6,60 +6,105 @@
 <title>DKC GLOBAL</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff;color:#000;padding-bottom:75px}
-header{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid #eee;z-index:9}
-.logo{font-size:22px;font-weight:900;letter-spacing:.5px}
-.logo span{color:#e50914}
-.icons{margin-left:auto;font-size:20px;display:flex;gap:18px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px}
-.chip{background:#f1f1f1;padding:8px 14px;border-radius:10px;white-space:nowrap;font-weight:700;font-size:14px}
-.chip.on{background:#000;color:#fff}
-.card{margin:0 0 22px}
-.thumb{height:210px;background:linear-gradient(135deg,#111,#e50914);color:#fff;display:flex;align-items:center;justify-content:center;font-size:54px}
-.info{display:flex;gap:12px;padding:12px}
-.avatar{width:40px;height:40px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
-.title{font-weight:800;font-size:16px;line-height:1.3}
-.meta{color:#666;font-size:13px;margin-top:4px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 0 12px;z-index:9}
-nav div{text-align:center;font-size:11px}
-nav b{display:block;font-size:21px}
-.plus{background:#e50914;color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px!important;margin:auto}
+body{background:#000;color:#fff;padding-bottom:90px}
+header{display:flex;align-items:center;gap:11px;padding:14px 12px 10px}
+.burger{font-size:26px}
+.logo{font-size:21px;font-weight:900;letter-spacing:.3px}
+.play{color:#f00}
+.cntr{color:#ffc400;font-weight:900;font-size:12px;border:1px solid #ffc400;padding:3px 6px;border-radius:6px}
+.icons{margin-left:auto;display:flex;gap:18px;font-size:20px}
+.menu{display:flex;gap:23px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #222;scrollbar-width:none}
+.menu::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.menu div{text-align:center;font-size:12px;color:#ddd;white-space:nowrap}
+.menu b{display:block;font-size:21px;color:#fff;margin-bottom:3px}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:13px 12px;scrollbar-width:none}
+.chip{border:1px solid #ffc400;color:#fff;padding:8px 16px;border-radius:22px;white-space:nowrap;font-weight:700;font-size:14px}
+.chip.on{background:#ffc400;color:#000}
+.card{margin:2px 10px 24px}
+.thumb{height:225px;border-radius:14px;background:radial-gradient(circle at 70% 30%,#7a5a00,#111 55%,#000);border:1px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.thumb .big{font-size:34px;font-weight:900}
+.thumb .big span{color:#ffc400}
+.thumb .btn{background:#ffc400;color:#000;font-weight:900;padding:9px 18px;border-radius:22px}
+.info{display:flex;gap:12px;padding:13px 4px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#ffc400;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+.title{font-weight:800;font-size:16px;line-height:1.35}
+.meta{color:#aaa;font-size:13px;margin-top:4px}
+.dots{margin-left:auto;font-size:22px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:flex-end;padding:9px 2px 12px;z-index:99}
+nav div{text-align:center;font-size:12px;font-weight:700;color:#fff;min-width:46px}
+nav b{display:flex;align-items:center;justify-content:center;height:32px;font-size:27px;margin-bottom:3px;font-weight:400}
+.shorts{background:#ff9800;color:#fff;width:32px;height:32px;border-radius:7px;font-size:18px!important;margin:0 auto 3px}
+.live{width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80,#e50914 65%);margin:0 auto 3px}
+.plus{font-size:36px!important}
+.you{color:#2196f3}
+.tools{color:#ffc400!important}
 </style>
 </head>
 <body>
+
 <header>
-<div style="font-size:24px">☰</div>
-<div class="logo">DKC <span>GLOBAL</span></div>
-<div class="icons"><span>🔔</span><span>🔍</span></div>
+<div class="burger">☰</div>
+<div class="logo"><span class="play">▶</span> DKC GLOBAL</div>
+<div class="cntr">CNTR</div>
+<div class="icons"><span>⚙️</span><span>🔔</span><span>🔍</span></div>
 </header>
 
+<div class="menu">
+<div><b>⌂</b>Home</div>
+<div><b>▣</b>Subs</div>
+<div><b>♫</b>Music</div>
+<div><b>📰</b>News</div>
+<div><b>🎙️</b>Podcasts</div>
+<div><b>▤</b>Posts</div>
+<div><b>◷</b>History</div>
+<div><b>›</b>More</div>
+</div>
+
 <div class="chips">
-<div class="chip on">All</div><div class="chip">For You</div><div class="chip">Trending</div><div class="chip">Music</div><div class="chip">Movies</div><div class="chip">Comedy</div><div class="chip">News</div><div class="chip">Live</div>
+<div class="chip on">All</div>
+<div class="chip">For You</div>
+<div class="chip">Trending</div>
+<div class="chip">Movies</div>
+<div class="chip">Comedy</div>
+<div class="chip">Music</div>
+<div class="chip">News</div>
+<div class="chip">Live</div>
 </div>
 
 <main id="feed"></main>
 
 <nav>
-<div><b>⌂</b>Home</div>
-<div><b>▶</b>Shorts</div>
-<div><b class="plus">+</b></div>
-<div><b>▣</b>Reels</div>
-<div><b>◉</b>You</div>
+<div><b>🏠</b>Home</div>
+<div><b class="shorts">▶</b>Shorts</div>
+<div><b class="live"></b>Live</div>
+<div><b class="plus">+</b>&nbsp;</div>
+<div><b>🎬</b>Reels</div>
+<div><b class="you">👤</b>You</div>
+<div class="tools"><b>⚡</b>Tools</div>
 </nav>
 
 <script>
 const videos=[
-["Welcome to DKC GLOBAL","DKC GLOBAL • Official"],
-["Trending Music Videos","DKC Music • New"],
-["Movies and Entertainment","DKC Movies • New"],
-["Live Shows and Podcasts","DKC Live • New"]
+["DKC GLOBAL - Welcome to the new home of entertainment","DKC GLOBAL • Official • New"],
+["Trending Music, Movies and Comedy","DKC GLOBAL • Trending"],
+["Live Shows, News and Podcasts","DKC GLOBAL • Live"]
 ];
 document.getElementById("feed").innerHTML=videos.map(v=>`
 <section class="card">
-<div class="thumb">▶</div>
-<div class="info"><div class="avatar">D</div>
-<div><div class="title">${v[0]}</div><div class="meta">${v[1]}</div></div></div>
+<div class="thumb">
+<div class="big">DKC <span>GLOBAL</span></div>
+<div class="btn">▶ Watch</div>
+</div>
+<div class="info">
+<div class="avatar">D</div>
+<div>
+<div class="title">${v[0]}</div>
+<div class="meta">${v[1]}</div>
+</div>
+<div class="dots">⋮</div>
+</div>
 </section>`).join("");
 </script>
+
 </body>
 </html>
