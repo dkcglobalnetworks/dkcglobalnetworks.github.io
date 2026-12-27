@@ -466,3 +466,17 @@ document.getElementById('adminView').innerHTML='<h3>'+s+'</h3><p>Role: '+role+'<
 document.getElementById('adminGrid').appendChild(b);
 });
 </script>
+<script>
+// Move Admin Inside CNTR
+document.addEventListener('DOMContentLoaded',()=>{
+const panel=document.getElementById('adminPanel');
+if(panel)panel.style.display='none';
+document.querySelectorAll('button,a,div,span').forEach(e=>{
+if(e.textContent.trim()==='CNTR'||e.textContent.includes('CNTR')){
+e.addEventListener('click',()=>{
+if(panel){panel.style.display='block';panel.scrollIntoView({behavior:'smooth'});}
+});
+}
+});
+});
+</script>
