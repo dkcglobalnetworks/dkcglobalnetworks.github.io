@@ -282,3 +282,14 @@ c.appendChild(b)});
 let st=document.querySelector('.status');
 if(st)st.after(c);else document.querySelector('.menu').after(c);
 </script>
+<script>
+function small(){
+document.querySelectorAll('header>div').forEach((x,i)=>{if(i>0)x.style.fontSize='10px'});
+document.querySelectorAll('.menu div').forEach(x=>x.style.fontSize='10px');
+document.querySelectorAll('.status').forEach(x=>x.style.fontSize='9px');
+document.querySelectorAll('.title').forEach(x=>x.style.fontSize='10px');
+document.querySelectorAll('.meta,.desc').forEach(x=>x.style.fontSize='9px');
+document.querySelectorAll('nav div').forEach(x=>x.style.fontSize='8px');
+}
+small();setInterval(small,500);
+  </script>
