@@ -414,3 +414,10 @@ if(!localStorage.getItem('dkcProfile'))return alert('Save profile first');
 document.getElementById('dkcDash').style.display='none';};
 })();
 </script>
+<script>
+// Disconnect Dashboard from Main App
+document.getElementById('dkcApp')?.remove();
+document.querySelectorAll('button,a,div').forEach(e=>{
+  if(e.textContent.trim()==='🏠 Dashboard') e.remove();
+});
+</script>
