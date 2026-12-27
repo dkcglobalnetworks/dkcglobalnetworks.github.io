@@ -421,3 +421,13 @@ document.querySelectorAll('button,a,div').forEach(e=>{
   if(e.textContent.trim()==='🏠 Dashboard') e.remove();
 });
 </script>
+<style>#dkcApp,#dkcLogin{display:none!important}</style>
+<script>
+// Remove Login From Main App
+setInterval(()=>{
+document.getElementById('dkcApp')?.remove();
+document.querySelectorAll('button,a,div').forEach(e=>{
+if(e.textContent.trim()==='🏠 Dashboard')e.remove();
+});
+},300);
+</script>
