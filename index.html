@@ -800,3 +800,61 @@ el.parentNode.insertBefore(outer,el);cur.appendChild(el);}
 });
 },300);
 </script>
+<script>
+// A SEED + B COUNTRY REGISTRATION + C EXPORT
+(function(){
+let db=JSON.parse(localStorage.getItem('dkcAdminDB')||'{}');
+if(!localStorage.getItem('dkcSeeded')){
+const SEED={
+'Dashboard Overview':[['DKC Global Launch','Master control centre for whole app']],
+'User Management':[['Dan Kinga','Master Administrator, Kenya'],['Test User','Active member']],
+'Account Verification':[['Pending KYC','ID and selfie waiting approval']],
+'Suspended Accounts':[['Example Suspended','Spam, appeal pending']],
+'Security Monitoring':[['Login Protection','Block after 5 failed attempts']],
+'AI Management':[['DKC AI Assistant','Chat, captions, translation ON']],
+'AI Usage Monitoring':[['AI Daily Limit','Free users 20 requests/day']],
+'Content Moderation':[['Moderation Queue','Review reported posts daily']],
+'User Reports':[['Report Policy','Scam = permanent ban']],
+'Support Management':[['Support Hours','Reply within 24 hours']],
+'Country Management':[['Qatar','Code QA, Currency QAR, Arabic/English'],['Nigeria','Code NG, Currency NGN'],['USA','Code US, Currency USD']],
+'Language Management':[['English','Default language'],['Swahili','Kenya/Tanzania'],['Arabic','Qatar, RTL']],
+'Notification Management':[['Welcome Notification','Welcome to DKC Global']],
+'System Monitoring':[['Server Status','Online, check daily']],
+'API Management':[['Main API Key','Active, rate limit 1000/day']],
+'Database Management':[['Main Database','Users, posts, orders']],
+'Backup Management':[['Weekly Backup','Every Sunday']],
+'Financial Management':[['Commission','Shop commission 10%']],
+'Legal Management':[['Terms of Service','Users must accept']],
+'Audit Logs':[['System Started','Master CNTR activated']],
+'Administrator Management':[['Dan','Master Administrator']],
+'Role and Permission Management':[['Admin','Full access'],['Moderator','Content only'],['Seller','Shop only'],['Creator','Earn money']],
+'Platform Announcements':[['Welcome to DKC Global','Connect, create, earn']],
+'System Configuration':[['App Version','1.0, Maintenance OFF']]};
+Object.keys(SEED).forEach(s=>{db[s]=db[s]||[];SEED[s].forEach(x=>{if(!db[s].some(y=>y.name===x[0]))db[s].push({name:x[0],details:x[1],status:'Active',date:new Date().toLocaleString()});});});
+localStorage.setItem('dkcAdminDB',JSON.stringify(db));
+localStorage.setItem('dkcSeeded','yes');
+}
+setInterval(function(){
+let db2=JSON.parse(localStorage.getItem('dkcAdminDB')||'{}');
+let countries=(db2['Country Management']||[]).map(x=>x.name);
+document.querySelectorAll('select').forEach(sel=>{
+let key=(sel.id+' '+sel.name+' '+sel.textContent).toLowerCase();
+if(key.includes('country')&&!sel.dataset.dkc){
+sel.dataset.dkc='yes';sel.innerHTML='<option value="">Select Country</option>'+countries.map(c=>'<option>'+c+'</option>').join('');
+}});
+let box=document.getElementById('masterWork');
+if(box&&!document.getElementById('exportBar')){
+let bar=document.createElement('div');bar.id='exportBar';
+bar.innerHTML='<span><span><span><span><span><button id="expBtn" style="background:#16a34a;color:#fff;border:0;padding:10px;border-radius:8px;margin:4px">⬇️ Export Backup</button><button id="impBtn" style="background:#7c3aed;color:#fff;border:0;padding:10px;border-radius:8px;margin:4px">⬆️ Import Backup</button></span></span></span></span></span>';
+box.prepend(bar);
+document.getElementById('expBtn').onclick=function(){
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([localStorage.getItem('dkcAdminDB')],{type:'application/json'}));
+a.download='dkc-backup.json';a.click();};
+document.getElementById('impBtn').onclick=function(){
+let t=prompt('Paste backup JSON');if(!t)return;
+try{JSON.parse(t);localStorage.setItem('dkcAdminDB',t);alert('Imported ✅ Tap section again');}catch(e){alert('Invalid backup');}};
+}
+},600);
+})();
+</script>
