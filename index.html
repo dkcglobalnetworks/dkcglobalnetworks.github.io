@@ -270,3 +270,15 @@ header>div:nth-child(2),header>div:nth-child(3){font-size:10px!important}
 `;document.head.appendChild(s10);
 document.querySelectorAll('.menu div').forEach(x=>{x.style.fontSize='10px'});
 </script>
+<script>
+document.querySelectorAll('.chips').forEach(x=>x.remove());
+let c=document.createElement('div');c.className='chips';
+c.style.cssText='display:flex;gap:5px;overflow-x:auto;padding:7px 8px;background:#0f0f0f;scrollbar-width:none';
+['All','Music','News','Sports','Movies','Gaming','Live','Podcasts','Comedy','Travel'].forEach((t,i)=>{
+let b=document.createElement('div');b.textContent=t;
+b.style.cssText='font-size:9px;padding:5px 10px;border-radius:8px;background:'+(i==0?'#fff;color:#000':'#272727;color:#fff')+';white-space:nowrap;font-weight:600;cursor:pointer';
+b.onclick=()=>{c.querySelectorAll('div').forEach(x=>{x.style.background='#272727';x.style.color='#fff'});b.style.background='#fff';b.style.color='#000';if(typeof filter=='function')filter(t)};
+c.appendChild(b)});
+let st=document.querySelector('.status');
+if(st)st.after(c);else document.querySelector('.menu').after(c);
+</script>
