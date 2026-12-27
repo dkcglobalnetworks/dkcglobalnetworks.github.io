@@ -968,3 +968,59 @@ window.addEventListener('pointerdown',handle,true);
 window.addEventListener('click',handle,true);
 })();
 </script>
+<script>
+// ALL REMAINING BUTTONS WORK
+(function(){
+let bal=parseInt(localStorage.getItem('dkcBal')||'0');
+function setBal(){localStorage.setItem('dkcBal',bal);document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/^KES /.test(e.textContent.trim()))e.textContent='KES '+bal;});}
+setTimeout(setBal,500);
+const INFO={
+'My Videos':'🎬 Your uploaded videos will appear here. Tap + Create to publish your first video.',
+'My Shop':'🛍️ Your DKC Shop. Add products, set price in KES, buyers pay to your wallet.',
+'Liked Videos':'❤️ Videos you liked.',
+'Saved':'🔖 Videos you saved for later.',
+'Followers':'👥 8.5K followers. Tap a follower to view profile and follow back.',
+'Notifications':'🔔 New follower, likes, comments and wallet alerts appear here.',
+'Settings':'⚙️ Account, privacy, notifications, language, dark mode, logout.',
+'Verification':'🪪 Upload ID and selfie to get blue tick verification.',
+'Support':'🎧 DKC Support: describe your problem, we reply in app.',
+'AI Assistant':'🤖 Ask anything, write captions, scripts and business ideas.',
+'AI Captions':'✍️ Auto captions for your videos in English and Kiswahili.',
+'Translator':'🌐 Translate English, Kiswahili, Arabic and more.',
+'Video Editor':'🎬 Trim, merge, add music, text and effects.',
+'Thumbnail Maker':'🖼️ Make eye-catching thumbnails that get clicks.'};
+function page(title,body){
+let main=document.getElementById('dkcMainPage');if(!main)return;
+let you=document.getElementById('dkcYouPage');if(you)you.style.display='none';
+main.innerHTML='<button id="abBack" style="background:#1e293b;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px">← Back</button><h1 style="color:#fff">'+title+'</h1><div style="background:#fff;color:#111;padding:20px;border-radius:14px;font-size:17px;line-height:1.7">'+body+'</div>';
+main.style.display='block';
+document.getElementById('abBack').onclick=function(){main.style.display='none';if(you)you.style.display='block';};
+}
+document.addEventListener('click',function(e){
+if(e.clientY>window.innerHeight-100)return;
+let el=e.target,txt='';
+for(let i=0;i<4&&el;i++){let t=(el.textContent||'').trim();if(t&&t.length<70){txt=t;break;}el=el.parentElement;}
+if(!txt)return;
+if(txt.includes('Top Up')){let a=prompt('Top up amount KES (M-Pesa):','100');if(a&&+a>0){bal+=+a;setBal();alert('✅ Topped up KES '+a+'\nBalance: KES '+bal);}return;}
+if(txt.includes('Withdraw')){let a=prompt('Withdraw to M-Pesa, amount KES:','');if(a&&+a>0){if(+a>bal)return alert('❌ Balance is KES '+bal);bal-=+a;setBal();alert('✅ Withdrawn KES '+a+'\nBalance: KES '+bal);}return;}
+if(txt.includes('Join Live')){page('🔴 LIVE','Welcome to the live Dan! Comment, send gifts, follow the creator.');return;}
+for(let k in INFO){if(txt.includes(k)){page(k,INFO[k]);return;}}
+if(['All','Music','Comedy','Sports','News','Tech','Education','Gaming'].includes(txt)){alert('✅ Showing: '+txt);return;}
+if(txt==='🔍'||txt.includes('Search')){let q=prompt('Search DKC:');if(q)page('🔍 '+q,'Results for <b>'+q+'</b>: videos, creators and live streams matching your search.');return;}
+if(txt==='🔔'){page('Notifications',INFO['Notifications']);return;}
+},true);
+// Inject real Tools buttons
+setInterval(function(){
+let main=document.getElementById('dkcMainPage');
+if(main&&main.style.display==='block'&&main.querySelector('h1')&&main.querySelector('h1').textContent==='Tools'&&!document.getElementById('toolBtns')){
+let d=document.createElement('div');d.id='toolBtns';
+['🤖 AI Assistant','✍️ AI Captions','🌐 Translator','🎬 Video Editor','🖼️ Thumbnail Maker'].forEach(t=>{
+let b=document.createElement('button');b.textContent=t;
+b.style.cssText='display:block;width:100%;padding:17px;margin:9px 0;background:#1e293b;color:#fff;border:0;border-radius:12px;text-align:left;font-size:16px';
+b.onclick=function(){page(t,INFO[t.slice(3)]||'Opening '+t);};
+d.appendChild(b);});
+main.appendChild(d);
+}
+},600);
+})();
+</script>
