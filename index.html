@@ -431,3 +431,38 @@ if(e.textContent.trim()==='🏠 Dashboard')e.remove();
 });
 },300);
 </script>
+<style>
+#adminPanel{font-family:Arial;padding:15px;background:#0f172a;color:#fff;min-height:100vh}
+#adminPanel h2{text-align:center}
+.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adminGrid button{padding:14px;border:0;border-radius:12px;background:#1e293b;color:#fff;font-size:14px}
+#adminView{background:#fff;color:#111;padding:15px;border-radius:12px;margin-top:15px}
+select{width:100%;padding:12px;border-radius:10px;margin:10px 0}
+</style>
+<div id="adminPanel">
+<h2>👑 Master Administrator</h2>
+<label>Administrator Role</label>
+<select id="adminRole">
+<option>Super Administrator</option><option>Security Administrator</option>
+<option>User Administrator</option><option>AI Administrator</option>
+<option>Content Moderator</option><option>Support Administrator</option>
+<option>Finance Administrator</option><option>Technical Administrator</option>
+<option>Analytics Administrator</option>
+</select>
+<div class="adminGrid" id="adminGrid"></div>
+<div id="adminView">Select section above</div>
+</div>
+<script>
+const sections=["Dashboard Overview","User Management","Account Verification","Suspended Accounts","Security Monitoring","AI Management","AI Usage Monitoring","Content Moderation","User Reports","Support Management","Country Management","Language Management","Notification Management","System Monitoring","API Management","Database Management","Backup Management","Financial Management","Legal Management","Audit Logs","Administrator Management","Role and Permission Management","Platform Announcements","System Configuration"];
+sections.forEach((s,i)=>{
+let b=document.createElement('button');b.textContent=(i+1)+'. '+s;
+b.onclick=()=>{
+let role=document.getElementById('adminRole').value;
+let log=JSON.parse(localStorage.getItem('auditLogs')||'[]');
+log.push({role,action:s,time:new Date().toLocaleString()});
+localStorage.setItem('auditLogs',JSON.stringify(log));
+document.getElementById('adminView').innerHTML='<h3>'+s+'</h3><p>Role: '+role+'</p><p>Status: Ready</p>'+(s==='Audit Logs'?'<pre>'+JSON.stringify(log,null,2)+'</pre>':'');
+};
+document.getElementById('adminGrid').appendChild(b);
+});
+</script>
