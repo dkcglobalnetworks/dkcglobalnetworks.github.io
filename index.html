@@ -142,3 +142,18 @@ document.querySelector('.cntr').onclick=()=>show('tools');
 if(![...document.querySelectorAll('.menu div')].some(x=>x.textContent=='More')){
 let m=document.createElement('div');m.textContent='More';m.onclick=()=>show('tools');document.querySelector('.menu').appendChild(m);}
 </script>
+<script>
+let s6=document.createElement('style');s6.innerHTML=`
+header{padding:9px 12px 6px!important;gap:8px!important}
+.logoImg{width:34px!important;height:34px!important;font-size:8px!important}
+.logo{font-size:15px!important}
+.cntr{font-size:15px!important;margin-right:18px!important}
+.icons{gap:20px!important}
+.icons svg{transform:scale(.78)}
+.badge{font-size:13px!important;top:-9px!important;right:-11px!important}
+.menu{padding:7px 12px 9px!important}
+.menu div{font-size:13px!important;padding-bottom:5px!important}
+.menu div:last-child{font-size:13px!important}
+.menu div.on{border-bottom:2px solid #fff!important}
+`;document.head.appendChild(s6);
+</script>
