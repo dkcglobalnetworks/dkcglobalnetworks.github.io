@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DKC Dashboard</title>
+</head>
+<body style="margin:0;font-family:Arial;background:#f3f4f6">
+<div id="login" style="min-height:100vh;background:#0b1220;color:#fff;padding:24px;box-sizing:border-box;text-align:center">
+<h1>DKC Dashboard</h1><p>Welcome</p>
+<button onclick="guest()" style="width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:18px">Continue as Guest</button>
+<button onclick="showBox('email')" style="width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:18px">Login with Email</button>
+<button onclick="showBox('mobile')" style="width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:18px">Login with Mobile Number</button>
+<div id="box"></div>
+</div>
+
+<div id="dash" style="display:none;padding:20px">
+<h2>🏠 Dashboard</h2><p id="who"></p>
+<button onclick="profile()" style="padding:14px;border:0;border-radius:10px;background:#111827;color:#fff">👤 My Profile</button>
+<button onclick="post()" style="padding:14px;border:0;border-radius:10px;background:#22c55e;color:#fff">➕ Post</button>
+<div style="background:#fff;padding:16px;border-radius:12px;margin-top:16px">
+<b>Welcome to DKC Dashboard</b>
+<p>View only until you create your profile.</p>
+</div>
+<div id="form"></div>
+</div>
+
+<script>
+let code='',user='Guest';
+function guest(){user='Guest';openDash()}
+function showBox(t){
+box.innerHTML=`<input id="inp" placeholder="${t=='email'?'Enter email':'Enter mobile number'}" style="width:100%;padding:15px;margin:12px 0;border-radius:10px;border:0;box-sizing:border-box">
+<button onclick="sendCode()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#f59e0b;color:#fff">Send 6-Digit Code</button><div id="codeBox"></div>`}
+function sendCode(){
+if(!inp.value.trim())return alert('Enter email or mobile');
+user=inp.value.trim();code=Math.floor(100000+Math.random()*900000)+'';
+alert('TEST CODE: '+code);
+codeBox.innerHTML=`<input id="codeInp" placeholder="Enter 6-digit code" maxlength="6" style="width:100%;padding:15px;margin:12px 0;border-radius:10px;border:0;box-sizing:border-box;text-align:center;font-size:20px">
+<button onclick="verify()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#22c55e;color:#fff">Verify & Enter Dashboard</button>`}
+function verify(){if(codeInp.value.trim()!==code)return alert('Wrong code');openDash()}
+function openDash(){
+login.style.display='none';dash.style.display='block';
+let p=JSON.parse(localStorage.getItem('dkcProfile')||'null');
+who.textContent=p?'Hello @'+p.username:'Logged in as '+user+' - view only';}
+function post(){
+if(!localStorage.getItem('dkcProfile'))return alert('Create your profile first to post');
+alert('You can post now. Posting page next.');}
+function profile(){
+let p=JSON.parse(localStorage.getItem('dkcProfile')||'{}');
+form.innerHTML=`<div style="background:#fff;padding:16px;border-radius:12px;margin-top:16px">
+<h3>Create Profile</h3>
+<input id="pName" placeholder="Full name" value="${p.name||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pUser" placeholder="Username" value="${p.username||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input type="file" accept="image/*" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pPhone" placeholder="Phone number" value="${p.phone||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pLoc" placeholder="Location / Country" value="${p.location||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<textarea id="pBio" placeholder="Bio / About me" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">${p.bio||''}</textarea>
+<button onclick="saveProfile()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#2563eb;color:#fff">Save Profile</button></div>`}
+function saveProfile(){
+let p={name:pName.value,username:pUser.value,phone:pPhone.value,location:pLoc.value,bio:pBio.value};
+if(!p.name||!p.username)return alert('Enter full name and username');
+localStorage.setItem('dkcProfile',JSON.stringify(p));
+alert('Profile saved @'+p.username);openDash();}
+</script>
+</body>
+</html>
