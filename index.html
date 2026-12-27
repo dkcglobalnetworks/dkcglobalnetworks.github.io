@@ -1,56 +1,49 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DKC GLOBAL</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:#fff;padding-bottom:76px;font-size:13px}
-header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f0f0f;position:sticky;top:0;z-index:5}
-.logoImg{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:9px}
-.logo{font-size:15px;font-weight:800}.cntr{margin-left:auto;font-size:14px;font-weight:800}
-.icons{display:flex;gap:16px;font-size:18px;align-items:center}.icons span{cursor:pointer;position:relative}
-.badge{position:absolute;top:-6px;right:-8px;color:red;font-size:11px;font-weight:900}
-.menu{display:flex;gap:18px;overflow-x:auto;padding:8px 12px 10px;scrollbar-width:none}
-.menu div{font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;padding-bottom:5px}
-.menu div.on{border-bottom:2px solid #fff}
-.status{padding:14px 16px;line-height:2;color:#eee;font-size:13px;border-bottom:1px solid #222}
-.status span{color:#bbb}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
-.chip{background:#1a1a1a;border:1px solid #444;padding:7px 16px;border-radius:20px;white-space:nowrap;font-weight:600;font-size:13px;cursor:pointer}
-.chip.on{background:#fff;color:#000;border-color:#fff}
-.card{margin-bottom:18px}.thumb{position:relative;cursor:pointer}
-.thumb img{width:100%;height:210px;object-fit:cover;display:block}
-.time{position:absolute;right:8px;bottom:8px;background:#000c;padding:2px 6px;border-radius:4px;font-size:12px}
-.info{padding:10px 14px}.title{font-size:15px;font-weight:800;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:9px}
-.meta{color:#ddd;font-size:13px;line-height:1.4}.actions{margin-left:auto;display:flex;gap:18px;text-align:center;font-size:11px}
-.actions b{display:block;font-size:17px;font-weight:400;cursor:pointer}
-.desc{color:#aaa;font-size:12px;line-height:1.5;margin-top:10px}.desc b{color:#ddd}
-.page{display:none}.page.on{display:block}.box{background:#1a1a1a;padding:16px;border-radius:14px;margin:12px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#0f0f0f;color:#fff;padding-bottom:76px;font-size:13px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;position:sticky;top:0;background:#0f0f0f;z-index:20}
+.logoImg,.avatar{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:9px;flex-shrink:0}
+.logo{font-size:15px;font-weight:800}.cntr{margin-left:auto;font-weight:800}
+.icons{display:flex;gap:16px;font-size:18px}.icons span{cursor:pointer;position:relative}.badge{position:absolute;top:-6px;right:-8px;color:red;font-size:11px;font-weight:900}
+#searchBar{display:none;padding:8px 12px}#searchBar input{width:100%;padding:11px;border-radius:22px;border:1px solid #444;background:#1a1a1a;color:#fff}
+.menu{display:flex;gap:18px;overflow-x:auto;padding:8px 12px 10px;scrollbar-width:none}.menu div{font-weight:600;white-space:nowrap;cursor:pointer;padding-bottom:5px}.menu div.on{border-bottom:2px solid #fff}
+.status{padding:12px 16px;line-height:1.9;border-bottom:1px solid #222}.status span{color:#bbb}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}.chip{background:#1a1a1a;border:1px solid #444;padding:7px 16px;border-radius:20px;white-space:nowrap;font-weight:600;cursor:pointer}.chip.on{background:#fff;color:#000}
+.card{margin-bottom:18px}.thumb{position:relative;background:#000}.thumb video{width:100%;height:215px;object-fit:cover;display:block}
+.time{position:absolute;right:8px;bottom:8px;background:#000c;padding:2px 6px;border-radius:4px}
+.info{padding:10px 14px}.title{font-size:15px;font-weight:800;margin-bottom:10px}.row{display:flex;align-items:center;gap:10px}
+.meta{color:#ddd;line-height:1.4}.actions{margin-left:auto;display:flex;gap:16px;text-align:center;font-size:11px}.actions b{display:block;font-size:17px;font-weight:400;cursor:pointer}
+.desc{color:#aaa;font-size:12px;line-height:1.5;margin-top:10px}
+.page{display:none}.page.on{display:block}.box{background:#1a1a1a;padding:16px;border-radius:14px;margin:12px;line-height:1.7}
 input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:9px;border:0}
-.btn{background:#fff;color:#000;font-weight:800;padding:11px 16px;border-radius:22px;border:0;width:100%;cursor:pointer;text-align:center;display:block;text-decoration:none;margin:7px 0}
-.green{background:#25D366;color:#fff}
+.btn{background:#fff;color:#000;font-weight:800;padding:11px 16px;border-radius:22px;border:0;width:100%;cursor:pointer;text-align:center;display:block;text-decoration:none;margin:7px 0}.green{background:#25D366;color:#fff}
+.panel{display:none;position:fixed;top:52px;right:10px;width:300px;max-width:92vw;background:#1f1f1f;border:1px solid #444;border-radius:14px;padding:14px;z-index:50;line-height:1.8}
+.shortWrap{height:calc(100vh - 150px);overflow-y:auto;scroll-snap-type:y mandatory}
+.short{height:100%;scroll-snap-align:start;position:relative}.short video{width:100%;height:100%;object-fit:cover}.short h3{position:absolute;left:14px;bottom:20px;text-shadow:0 2px 8px #000}
+#chat{height:180px;overflow:auto;background:#111;padding:10px;border-radius:10px;margin:10px 0}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;border-top:1px solid #222;display:flex;justify-content:space-around;padding:7px 2px 9px;z-index:99}
-nav div{text-align:center;font-size:11px;font-weight:700;min-width:44px;cursor:pointer}
-nav b{display:flex;align-items:center;justify-content:center;height:27px;font-size:23px;margin-bottom:2px;font-weight:400}
-.shorts{background:#ff9800;width:27px;height:27px;border-radius:6px;font-size:15px!important;margin:0 auto 2px}
-.live{width:26px;height:26px;border-radius:50%;background:#e50914;margin:0 auto 2px}
-.plus{font-size:30px!important}.tools{color:#ffc400}
-.short{height:68vh;margin:10px;border-radius:14px;background:linear-gradient(#333,#000);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;text-align:center}
+nav div{text-align:center;font-size:11px;font-weight:700;min-width:44px;cursor:pointer}nav b{display:flex;align-items:center;justify-content:center;height:27px;font-size:23px;margin-bottom:2px;font-weight:400}
+.shortsI{background:#ff9800;width:27px;height:27px;border-radius:6px;font-size:15px!important;margin:0 auto 2px}
+.liveI{width:26px;height:26px;border-radius:50%;background:#e50914;margin:0 auto 2px}.plus{font-size:30px!important}.tools{color:#ffc400}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:22px;font-weight:800;display:none;z-index:100}
 </style></head><body>
 
 <header><div class="logoImg">DKC</div><div class="logo">DKC GLOBAL</div><div class="cntr">CNTR</div>
-<div class="icons"><span onclick="alert('⚙️ Settings')">⚙️</span><span onclick="alert('🔔 2 Notifications\nNew video + Live')">🔔<i class="badge">2</i></span><span onclick="search()">🔍</span></div></header>
+<div class="icons"><span onclick="togglePanel('setPanel')">⚙️</span><span onclick="togglePanel('notPanel')">🔔<i class="badge" id="badge">2</i></span><span onclick="toggleSearch()">🔍</span></div></header>
+<div id="searchBar"><input id="q" placeholder="Search videos, music, news..." oninput="liveSearch()"></div>
+<div class="panel" id="setPanel"><b>⚙️ Settings</b><br><label><input type="checkbox" id="auto" checked style="width:auto"> Auto-play on scroll</label><br><label><input type="checkbox" id="sound" style="width:auto"> Sound on</label><br><button class="btn" onclick="clearData()">Clear History & Saved</button></div>
+<div class="panel" id="notPanel"><b>🔔 Notifications</b><br>▶ New: WAKE UP! Kinga Daniel<br>🔴 Live starting soon<br>⚡ New Tools ready<br><button class="btn" onclick="badge.style.display='none';togglePanel('notPanel')">Mark all read</button></div>
 
 <div class="menu" id="menu"></div>
-
-<div class="status">🌍 <b>International server connected • 0 online uploads</b><br>📶 <span>Fast: play on scroll, previous pauses</span></div>
-
+<div class="status">🌍 <b>International server connected • <span id="online">0</span> online uploads</b><br>📶 <span>Fast: play on scroll, previous pauses</span></div>
 <div class="chips" id="chips"></div>
 
-<main id="home" class="page on"><div id="feed"></div></main>
-<section id="shorts" class="page"><div class="short">🟧 SHORTS<br>DKC GLOBAL</div></section>
-<section id="live" class="page"><div class="short">🔴 LIVE<br>DKC GLOBAL</div><a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20Live">Join Live WhatsApp</a></section>
-<section id="reels" class="page"><div class="short">🎬 REELS<br>DKC GLOBAL</div></section>
+<main id="home" class="page on"><div id="feed"></div><div id="loader" style="text-align:center;padding:20px;color:#aaa">Loading more...</div></main>
+<section id="shorts" class="page"><div class="shortWrap" id="shortWrap"></div></section>
+<section id="live" class="page"><div class="box"><h3>🔴 LIVE - DKC GLOBAL</h3><p><span id="viewers">128</span> watching now</p><div id="chat"></div><input id="chatIn" placeholder="Write live chat..." onkeydown="if(event.key=='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button><a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20Live">Join Live WhatsApp</a></div></section>
+<section id="reels" class="page"><div class="shortWrap" id="reelWrap"></div></section>
 
-<section id="you" class="page"><div class="box"><h3>👤 You</h3><p id="hist">History: No videos watched yet</p>
+<section id="you" class="page"><div class="box"><h3>👤 You - @kingadaniel9837</h3><div id="youInfo"></div>
 <a class="btn green" href="https://wa.me/254724447791?text=Hello%20DKC%20Global">🇰🇪 WhatsApp Kenya +254724447791</a>
 <a class="btn green" href="https://wa.me/97450149317?text=Hello%20DKC%20Global">🇶🇦 WhatsApp Qatar +97450149317</a>
 <a class="btn" href="mailto:chegedaniel44@gmail.com">📧 chegedaniel44@gmail.com</a></div></section>
@@ -59,53 +52,72 @@ nav b{display:flex;align-items:center;justify-content:center;height:27px;font-si
 <div class="box"><h3>🛒 DKC Shop</h3><select id="shopP"><option>Website Design</option><option>Logo Design</option><option>Phone Repair</option><option>Social Media Page</option></select><input id="shopN" placeholder="Your name"><button class="btn green" onclick="wa('Hello DKC, I am '+shopN.value+'. I want: '+shopP.value)">💬 Order WhatsApp</button></div>
 <div class="box"><h3>📅 Book Appointment</h3><input id="bookN" placeholder="Your name"><input id="bookD" type="date"><input id="bookT" type="time"><button class="btn" onclick="wa('Hello DKC, I am '+bookN.value+'. Book me '+bookD.value+' at '+bookT.value)">Book WhatsApp</button></div>
 <div class="box"><h3>⭐ Reviews</h3><input id="revN" placeholder="Your name"><textarea id="revT" placeholder="Write review..."></textarea><button class="btn" onclick="addRev()">Post Review</button><div id="revList"></div></div>
-<div class="box"><h3>📸 Gallery</h3><img id="galImg" src="https://picsum.photos/600/400?1" style="width:100%;border-radius:10px"><button class="btn" onclick="galImg.src='https://picsum.photos/600/400?'+(++gi)">Next Photo ➡️</button></div>
-<div class="box"><h3>🎵 Music Player</h3><audio controls style="width:100%"><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
+<div class="box"><h3>📸 Gallery</h3><img id="galImg" loading="lazy" src="https://picsum.photos/600/400?1" style="width:100%;border-radius:10px"><button class="btn" onclick="galImg.src='https://picsum.photos/600/400?'+(++gi)">Next Photo ➡️</button></div>
+<div class="box"><h3>🎵 Music Player</h3><audio controls preload="none" style="width:100%"><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
 <div class="box"><h3>🗺️ Find DKC Global</h3><p>📍 Doha, Qatar</p><a class="btn" target="_blank" href="https://maps.google.com/?q=Doha+Qatar">Open Directions</a>
 <a class="btn green" href="https://wa.me/254724447791">🇰🇪 WhatsApp Kenya</a><a class="btn green" href="https://wa.me/97450149317">🇶🇦 WhatsApp Qatar</a><a class="btn" href="mailto:chegedaniel44@gmail.com">📧 Email</a></div>
 </section>
 
+<input type="file" id="file" accept="video/*,image/*" hidden>
+<div id="toast"></div>
 <nav>
-<div onclick="show('home')"><b>🏠</b>Home</div>
-<div onclick="show('shorts')"><b class="shorts">▶</b>Shorts</div>
-<div onclick="show('live')"><b class="live"></b>Live</div>
-<div onclick="upload()"><b class="plus">+</b>&nbsp;</div>
-<div onclick="show('reels')"><b>🎬</b>Reels</div>
-<div onclick="show('you')"><b>👤</b>You</div>
-<div class="tools" onclick="show('tools')"><b>⚡</b>Tools</div>
-</nav>
+<div onclick="show('home')"><b>🏠</b>Home</div><div onclick="show('shorts')"><b class="shortsI">▶</b>Shorts</div>
+<div onclick="show('live')"><b class="liveI"></b>Live</div><div onclick="file.click()"><b class="plus">+</b>&nbsp;</div>
+<div onclick="show('reels')"><b>🎬</b>Reels</div><div onclick="show('you');renderYou()"><b>👤</b>You</div>
+<div class="tools" onclick="show('tools')"><b>⚡</b>Tools</div></nav>
 
 <script>
-let gi=1,history=[],liked={},saved={},subbed=false;
-const videos=[
-{t:"WAKE UP! Kinga Daniel",c:"Music",img:"https://picsum.photos/800/450?10",time:"0:15"},
-{t:"DKC GLOBAL - City Life",c:"Trending",img:"https://picsum.photos/800/450?20",time:"1:20"},
-{t:"Best Movies on DKC GLOBAL",c:"Movies",img:"https://picsum.photos/800/450?30",time:"2:05"},
-{t:"Comedy Shows",c:"Comedy",img:"https://picsum.photos/800/450?40",time:"0:45"},
-{t:"News Today",c:"News",img:"https://picsum.photos/800/450?50",time:"3:10"}];
-function render(list){feed.innerHTML=list.map((v,i)=>`<section class="card">
-<div class="thumb" onclick="watch('${v.t}')"><img src="${v.img}"><div class="time">${v.time}</div></div>
-<div class="info"><div class="title">${v.t}</div>
-<div class="row"><div class="avatar">DKC</div><div class="meta">@kingadaniel9837<br>Music Videos • HD</div>
-<div class="actions"><div onclick="like(this,${i})"><b>♡</b>Like</div><div onclick="save(this,${i})"><b>▣</b>Save</div><div onclick="subscribe(this)"><b>+</b>Subscribe</div></div></div>
-<div class="desc">Tap + <b>Subscribe</b> to follow this channel. New videos appear in <b>Subs</b> and 🔔 Notifications. Tap again to unsubscribe.</div>
-</div></section>`).join("")}
+const V=["https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"];
+let gi=1,page=0,currentCat="For You";
+let store=JSON.parse(localStorage.getItem('dkc')||'{"like":{},"save":{},"sub":false,"hist":[]}');
+const saveStore=()=>localStorage.setItem('dkc',JSON.stringify(store));
+const base=[
+{t:"WAKE UP! Kinga Daniel",c:"Music",v:V[2]},{t:"DKC GLOBAL - City Life",c:"Trending",v:V[4]},
+{t:"Best Movies on DKC GLOBAL",c:"Movies",v:V[0]},{t:"Comedy Shows",c:"Comedy",v:V[3]},
+{t:"Music Videos HD",c:"Music",v:V[5]},{t:"News Today",c:"News",v:V[1]},{t:"Podcast Episode 1",c:"Podcasts",v:V[2]}];
+let videos=[...base];
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+function card(v,i){return `<section class="card"><div class="thumb"><video src="${v.v}" poster="https://picsum.photos/800/450?${i+10}" muted loop playsinline preload="metadata" onclick="tapVideo(this,'${v.t.replace(/'/g,'')}')"></video><div class="time">HD</div></div>
+<div class="info"><div class="title">${v.t}</div><div class="row"><div class="avatar">DKC</div><div class="meta">@kingadaniel9837<br>${v.c} • HD</div>
+<div class="actions"><div onclick="like(this,'${v.t}')"><b style="color:${store.like[v.t]?'red':'#fff'}">${store.like[v.t]?'♥':'♡'}</b>Like</div>
+<div onclick="saveV('${v.t}')"><b>▣</b>${store.save[v.t]?'Saved':'Save'}</div>
+<div onclick="subscribe(this)"><b>${store.sub?'✓':'+'}</b>${store.sub?'Subscribed':'Subscribe'}</div></div></div>
+<div class="desc">Tap video to play/pause. Tap + <b>Subscribe</b> to follow. New videos appear in <b>Subs</b> and 🔔.</div></div></section>`}
+function render(list){feed.innerHTML=list.map(card).join("");observeVideos()}
 render(videos);
-const menuItems=[["Home","home"],["Subs","you"],["Music","tools"],["News","home"],["Podcasts","tools"],["Posts","home"],["History","you"],["More","tools"]];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{let vid=e.target;if(e.intersectionRatio>.6&&document.getElementById('auto').checked){document.querySelectorAll('video').forEach(x=>{if(x!=vid)x.pause()});vid.muted=!document.getElementById('sound').checked;vid.play().catch(()=>{})}else vid.pause()}),{threshold:[0,.6,1]});
+function observeVideos(){document.querySelectorAll('video').forEach(v=>obs.observe(v))}
+function tapVideo(v,t){v.paused?(document.querySelectorAll('video').forEach(x=>x.pause()),v.muted=!sound.checked,v.play()):v.pause();if(!store.hist.includes(t)){store.hist.unshift(t);saveStore()}}
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&currentCat=="For You"){page++;let more=base.map((v,i)=>({...v,t:v.t+" • Part "+(page+1)}));videos.push(...more);feed.insertAdjacentHTML('beforeend',more.map((v,i)=>card(v,videos.length+i)).join(""));observeVideos()}}).observe(loader);
+
+const menuItems=[["Home","home"],["Subs","subs"],["Music","Music"],["News","News"],["Podcasts","Podcasts"],["Posts","home"],["History","you"],["More","tools"]];
 menu.innerHTML=menuItems.map((x,i)=>`<div class="${i==0?'on':''}" onclick="menuTap(this,'${x[1]}')">${x[0]}</div>`).join("");
+function menuTap(el,id){document.querySelectorAll('.menu div').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+if(id=='home'){show('home');render(base)}else if(id=='tools'||id=='you'){show(id);renderYou()}
+else if(id=='subs'){show('home');render(store.sub?base:[]);if(!store.sub)feed.innerHTML="<div class='box'>No subscriptions yet. Tap Subscribe on a video.</div>"}
+else{show('home');render(base.filter(v=>v.c==id))}}
 const cats=["All","For You","Trending","Movies","Comedy","Music","News","Live"];
 chips.innerHTML=cats.map(c=>`<div class="chip ${c=='For You'?'on':''}" onclick="filterCat(this,'${c}')">${c}</div>`).join("");
-function menuTap(el,id){document.querySelectorAll('.menu div').forEach(x=>x.classList.remove('on'));el.classList.add('on');show(id)}
-function filterCat(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');show('home');render(c=="All"||c=="For You"?videos:videos.filter(v=>v.c==c))}
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');scrollTo(0,0)}
-function watch(t){history.unshift(t);hist.innerHTML="History:<br>"+history.join("<br>");alert("▶ Now Playing\n"+t)}
-function like(el,i){liked[i]=!liked[i];el.querySelector('b').textContent=liked[i]?'♥':'♡';el.style.color=liked[i]?'red':'#fff'}
-function save(el,i){saved[i]=!saved[i];alert(saved[i]?'✅ Saved':'Removed from Saved')}
-function subscribe(el){subbed=!subbed;el.innerHTML=subbed?'<b>✓</b>Subscribed':'<b>+</b>Subscribe';alert(subbed?'✅ Subscribed @kingadaniel9837':'Unsubscribed')}
-function search(){let q=prompt("🔍 Search DKC GLOBAL");if(q){show('home');render(videos.filter(v=>v.t.toLowerCase().includes(q.toLowerCase())))}}
-function upload(){let t=prompt("➕ Upload: Video title?");if(t){videos.unshift({t:t,c:"All",img:"https://picsum.photos/800/450?"+Math.random(),time:"0:30"});render(videos);show('home')}}
+function filterCat(el,c){currentCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+if(c=='Live')return show('live');show('home');render(c=="All"||c=="For You"?base:base.filter(v=>v.c==c))}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');
+document.querySelectorAll('.panel').forEach(p=>p.style.display='none');scrollTo(0,0);observeVideos()}
+function togglePanel(id){let p=document.getElementById(id);let o=p.style.display=='block';document.querySelectorAll('.panel').forEach(x=>x.style.display='none');p.style.display=o?'none':'block'}
+function toggleSearch(){searchBar.style.display=searchBar.style.display=='block'?'none':'block';q.focus()}
+function liveSearch(){show('home');render(base.filter(v=>(v.t+v.c).toLowerCase().includes(q.value.toLowerCase())))}
+function like(el,t){store.like[t]=!store.like[t];saveStore();el.querySelector('b').textContent=store.like[t]?'♥':'♡';el.querySelector('b').style.color=store.like[t]?'red':'#fff';toast(store.like[t]?'♥ Liked':'Like removed')}
+function saveV(t){store.save[t]=!store.save[t];saveStore();toast(store.save[t]?'✅ Saved':'Removed');render(base)}
+function subscribe(el){store.sub=!store.sub;saveStore();toast(store.sub?'✅ Subscribed @kingadaniel9837':'Unsubscribed');render(base)}
+function renderYou(){youInfo.innerHTML=`<b>Subscribed:</b> ${store.sub?'@kingadaniel9837':'None'}<br><b>Liked:</b> ${Object.keys(store.like).filter(k=>store.like[k]).join(', ')||'None'}<br><b>Saved:</b> ${Object.keys(store.save).filter(k=>store.save[k]).join(', ')||'None'}<br><b>History:</b><br>${store.hist.join('<br>')||'No videos watched yet'}`}
+function clearData(){localStorage.removeItem('dkc');store={like:{},save:{},sub:false,hist:[]};render(base);toast('✅ Cleared')}
+file.onchange=()=>{let f=file.files[0];if(!f)return;let url=URL.createObjectURL(f);base.unshift({t:f.name,c:"Uploads",v:url});videos=base;render(base);show('home');online.textContent=+online.textContent+1;toast('✅ Uploaded '+f.name)};
+shortWrap.innerHTML=base.map(v=>`<div class="short"><video src="${v.v}" muted loop playsinline onclick="this.paused?this.play():this.pause()"></video><h3>🟧 ${v.t}<br>@kingadaniel9837</h3></div>`).join("");
+reelWrap.innerHTML=base.map(v=>`<div class="short"><video src="${v.v}" muted loop playsinline onclick="this.paused?this.play():this.pause()"></video><h3>🎬 ${v.t}</h3></div>`).join("");
+let chats=["Welcome to DKC GLOBAL 🔥","Hello from Qatar 🇶🇦","Hello from Kenya 🇰🇪"];chat.innerHTML=chats.map(c=>"<div>"+c+"</div>").join("");
+setInterval(()=>{viewers.textContent=120+Math.floor(Math.random()*80)},3000);
+function sendChat(){if(chatIn.value){chat.innerHTML+="<div><b>You:</b> "+chatIn.value+"</div>";chatIn.value='';chat.scrollTop=9999}}
 function wa(m){location.href='https://wa.me/97450149317?text='+encodeURIComponent(m)}
 let revs=JSON.parse(localStorage.getItem('dkcRev')||'[]');
 function showRev(){revList.innerHTML=revs.map(r=>'⭐⭐⭐⭐⭐ <b>'+r.n+'</b><br>'+r.t+'<hr>').join('')||'No reviews yet'}showRev();
-function addRev(){if(revN.value&&revT.value){revs.unshift({n:revN.value,t:revT.value});localStorage.setItem('dkcRev',JSON.stringify(revs));revT.value='';showRev()}}
+function addRev(){if(revN.value&&revT.value){revs.unshift({n:revN.value,t:revT.value});localStorage.setItem('dkcRev',JSON.stringify(revs));revT.value='';showRev();toast('⭐ Review posted')}}
 </script></body></html>
