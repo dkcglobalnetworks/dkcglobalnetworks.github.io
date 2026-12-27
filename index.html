@@ -527,3 +527,17 @@ panel.style.display='block';panel.style.visibility='visible';
 panel.scrollIntoView({behavior:'smooth'});
 },true);
 </script>
+<script>
+// FIX3 Block Old Code
+document.addEventListener('click',function(e){
+if(!e.target.textContent.includes('CNTR')||e.target.textContent.length>10)return;
+e.preventDefault();e.stopImmediatePropagation();
+function show(){
+let hs=[...document.querySelectorAll('*')].filter(x=>x.children.length===0&&x.textContent.includes('Master Administrator'));
+let shop=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.includes('DKC Shop'));
+let card=shop;while(card.parentElement&&card.offsetHeight<150)card=card.parentElement;
+hs.forEach(h=>{let p=h.parentElement.parentElement;card.parentElement.insertBefore(p,card);p.style.display='block';p.style.visibility='visible';});
+}
+show();setTimeout(show,300);setTimeout(show,1000);
+},true);
+</script>
