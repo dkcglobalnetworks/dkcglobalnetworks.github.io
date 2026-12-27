@@ -727,3 +727,18 @@ const EXTRA={
 'System Configuration':'⚙️ INFO: App settings, version, cache, features. HOW IT WORKS: Admin changes setting here, whole app updates instantly.'};
 Object.keys(EXTRA).forEach(k=>{if(!SECS.includes(k))SECS.push(k);INFO2[k]=EXTRA[k];});
 </script>
+<script>
+// ADD REAL SECTIONS 1-12
+const EXTRA2={
+'Dashboard Overview':'👑 INFO: Total users, active today, revenue, reports, system health. HOW IT WORKS: Master admin opens CNTR and sees whole app summary instantly, taps any area to control it.',
+'Account Verification':'🪪 INFO: Pending IDs, selfies, documents, approved/rejected. HOW IT WORKS: User uploads ID in app, admin approves here, user gets verified badge and can sell/withdraw.',
+'Suspended Accounts':'🚫 INFO: Suspended users, reason, date, duration, appeals. HOW IT WORKS: Suspended user cannot login. Admin reviews appeal here and restores or permanently bans.',
+'Security Monitoring':'🔐 INFO: Failed logins, blocked IPs, suspicious activity, attacks. HOW IT WORKS: System detects danger automatically, admin blocks attacker or unlocks real user.',
+'AI Usage Monitoring':'🤖 INFO: AI requests, users, cost, tokens, errors, popular AI tools. HOW IT WORKS: Every AI use in app records here, admin controls limits and cost.',
+'AI Management':'🧠 INFO: AI models, prompts, safety rules, features on/off. HOW IT WORKS: Admin enables AI tools here, they appear for users in app. Unsafe AI answers are blocked by rules.',
+'Content Moderation':'📝 INFO: Reported posts, videos, reels, comments, queue. HOW IT WORKS: Admin approves or removes content, removed content disappears from Home and profiles.',
+'User Reports':'🚩 INFO: Scam, harassment, fake accounts, spam reports. HOW IT WORKS: User reports profile/content, admin investigates here and warns, suspends or bans offender.',
+'Support Management':'🎫 INFO: Open, pending, resolved tickets, priority. HOW IT WORKS: User sends help request in app, admin replies here, user gets notification.'};
+Object.keys(EXTRA2).forEach(k=>INFO2[k]=EXTRA2[k]);
+SECS.unshift(...Object.keys(EXTRA2).filter(k=>!SECS.includes(k)));
+</script>
