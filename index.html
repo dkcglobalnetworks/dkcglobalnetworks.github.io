@@ -639,3 +639,16 @@ box.querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){db[sec].splic
 render();box.scrollIntoView({behavior:'smooth'});
 });
 </script>
+<script>
+// FIX INFO DISPLAY
+setInterval(function(){
+let box=document.getElementById('adminWork');if(!box)return;
+let h=box.querySelector('h3');if(!h)return;
+let sec=h.textContent.trim();
+if(!INFO[sec]||box.querySelector('#infoBox'))return;
+let d=document.createElement('div');d.id='infoBox';
+d.style.cssText='background:#eff6ff;border:2px solid #2563eb;padding:14px;border-radius:12px;margin-bottom:14px;line-height:1.7;font-size:16px';
+d.innerHTML='<b>ℹ️ '+sec+' Information</b><br>'+INFO[sec];
+box.prepend(d);
+},500);
+</script>
