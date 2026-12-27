@@ -781,3 +781,22 @@ b.after(ed);
 });
 },500);
 </script>
+<script>
+// FIX FORM BUTTONS INSIDE MASTER BOX
+setInterval(function(){
+['mName','mDetails','mStatus','mSave','mSearch'].forEach(id=>{
+let el=document.getElementById(id);
+if(el&&!el.dataset.wrapped){
+el.dataset.wrapped='yes';
+let outer=document.createElement('div'),cur=outer;
+for(let i=0;i<5;i++){let d=document.createElement('div');cur.appendChild(d);cur=d;}
+el.parentNode.insertBefore(outer,el);cur.appendChild(el);
+}});
+document.querySelectorAll('#masterWork [data-d]').forEach(el=>{
+if(!el.dataset.wrapped){el.dataset.wrapped='yes';
+let outer=document.createElement('span'),cur=outer;
+for(let i=0;i<5;i++){let d=document.createElement('span');cur.appendChild(d);cur=d;}
+el.parentNode.insertBefore(outer,el);cur.appendChild(el);}
+});
+},300);
+</script>
