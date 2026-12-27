@@ -1024,3 +1024,44 @@ main.appendChild(d);
 },600);
 })();
 </script>
+<script>
+// TOP TABS + LIKE SAVE SUBSCRIBE DEEP
+(function(){
+let p=document.createElement('div');
+p.style.cssText='display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:9999;overflow:auto;padding:16px 14px 100px;font-family:Arial';
+document.body.appendChild(p);
+function open(title,body){
+p.innerHTML='<button id="pBack" style="background:#222;color:#fff;border:0;padding:11px 16px;border-radius:10px">← Back</button> <button id="pHome" style="background:#f59e0b;border:0;padding:11px 16px;border-radius:10px;font-weight:bold">🏠 Home</button><h2>'+title+'</h2>'+body;
+p.style.display='block';p.scrollTop=0;
+document.getElementById('pBack').onclick=()=>p.style.display='none';
+document.getElementById('pHome').onclick=()=>{p.style.display='none';window.scrollTo(0,0);};
+}
+function vid(t,c){return '<div style="background:#161616;padding:15px;border-radius:13px;margin:10px 0"><b>'+t+'</b><br><small>@kingadaniel9837 • '+c+'</small><br><button class="pv" style="background:#f59e0b;border:0;padding:11px 16px;border-radius:10px;margin-top:9px">▶️ Play</button> <button class="pl" style="background:#222;color:#fff;border:0;padding:11px 16px;border-radius:10px">❤️ Like</button></div>';}
+const DATA={
+'Subs':vid('WAKE UP! Kinga Daniel','Music')+vid('DKC GLOBAL - City Life','Trending'),
+'Music':vid('WAKE UP! Kinga Daniel','Music • HD'),
+'News':vid('DKC News Today','News • HD'),
+'Podcasts':vid('DKC Podcast Ep 1','Podcast'),
+'Posts':vid('DKC Community Post','Posts'),
+'History':vid('WAKE UP! Kinga Daniel','Watched'),
+'More':vid('DKC Movies','Movies')+vid('DKC Gaming','Gaming'),
+'Sports':vid('DKC Sports Highlights','Sports'),
+'Movies':vid('DKC Movies','Movies'),
+'Gaming':vid('DKC Gaming','Gaming'),
+'Live':vid('🔴 DKC Official Live','Live'),
+'All':vid('WAKE UP! Kinga Daniel','Music')+vid('DKC GLOBAL - City Life','Trending')};
+document.addEventListener('click',function(e){
+if(e.clientY>window.innerHeight-100)return;
+let t=(e.target.textContent||'').trim();
+if(t==='Like'||t.includes('♡')){e.target.textContent='❤️ Liked';if(navigator.vibrate)navigator.vibrate(30);return;}
+if(t==='Save'){e.target.textContent='🔖 Saved';return;}
+if(t.includes('Subscribe')){e.target.textContent='✅ Subscribed';alert('✅ Subscribed to @kingadaniel9837');return;}
+if(e.target.className==='pv'){alert('▶️ Playing video');return;}
+if(e.target.className==='pl'){e.target.textContent='❤️ Liked';return;}
+if(DATA[t]){open(t,DATA[t]);return;}
+},true);
+let st=document.createElement('style');
+st.textContent='*{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}';
+document.head.appendChild(st);
+})();
+</script>
