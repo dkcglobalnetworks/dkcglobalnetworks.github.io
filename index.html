@@ -1065,3 +1065,41 @@ st.textContent='*{-webkit-tap-highlight-color:transparent}button{touch-action:ma
 document.head.appendChild(st);
 })();
 </script>
+<script>
+// STRONG TOP TABS FIX
+(function(){
+let p=document.createElement('div');
+p.style.cssText='display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:10005;overflow:auto;padding:16px 14px 100px;font-family:Arial';
+document.body.appendChild(p);
+function vid(t,c){return '<div style="background:#161616;padding:15px;border-radius:13px;margin:10px 0"><b>'+t+'</b><br><small>@kingadaniel9837 • '+c+'</small><br><button onclick="alert(\'▶️ Playing\')" style="background:#f59e0b;border:0;padding:11px 16px;border-radius:10px;margin-top:9px">▶️ Play</button></div>';}
+function open(title){
+p.innerHTML='<button id="fb1" style="background:#222;color:#fff;border:0;padding:12px 17px;border-radius:10px">← Back</button> <button id="fh1" style="background:#f59e0b;border:0;padding:12px 17px;border-radius:10px;font-weight:bold">🏠 Home</button><h2>'+title+'</h2>'
++vid('WAKE UP! Kinga Daniel',title)+vid('DKC GLOBAL - City Life',title)+vid('DKC '+title+' Special',title);
+p.style.display='block';
+document.getElementById('fb1').onclick=function(){p.style.display='none';};
+document.getElementById('fh1').onclick=function(){p.style.display='none';window.scrollTo(0,0);};
+}
+const NAMES=['Subs','Music','News','Podcasts','Posts','History','More','Sports','Movies','Gaming','All','Comedy','Tech','Education'];
+let last=0;
+function handle(e){
+if(p.style.display==='block')return;
+let y=e.clientY;if(e.changedTouches)y=e.changedTouches[0].clientY;
+if(y>window.innerHeight-100||y>430)return;
+let el=e.target;
+for(let i=0;i<5&&el;i++){
+let t=(el.textContent||'').trim();
+if(t.length<35){
+for(let n of NAMES){
+if(t.includes(n)){
+if(Date.now()-last<700)return;last=Date.now();
+e.preventDefault();e.stopImmediatePropagation();open(n);return;
+}
+}
+}
+el=el.parentElement;
+}
+}
+window.addEventListener('touchstart',handle,true);
+window.addEventListener('click',handle,true);
+})();
+</script>
