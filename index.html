@@ -610,3 +610,32 @@ const INFO={
 'Orders':'📦 New orders, processing, shipped, delivered, cancelled, refunds, order total, customer and delivery address.',
 'Delivery Zones':'🚚 Zones, delivery fee, estimated days, rider assignment, free delivery threshold and areas not served.',
 'Promotions':'🎁
+<script>
+// DEEP ADMIN ENGINE All 24 Sections
+document.addEventListener('click',function(e){
+let m=e.target.textContent.trim().match(/^(\d+)\.\s(.+)/);if(!m)return;
+let sec=m[2],box=document.getElementById('adminWork');
+if(!box){
+let s=[...document.querySelectorAll('*')].find(x=>x.children.length===0&&x.textContent.includes('Select section above'));
+if(!s)return;box=s.parentElement;box.id='adminWork';
+}
+let db=JSON.parse(localStorage.getItem('dkcAdminDB')||'{}');db[sec]=db[sec]||[];
+function render(f=''){
+let items=db[sec].filter(x=>(x.name+x.details).toLowerCase().includes(f.toLowerCase()));
+box.innerHTML='<h3>'+sec+'</h3><p>Total saved: <b>'+db[sec].length+'</b></p>'
++'<input id="aName" placeholder="Name / Title" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">'
++'<textarea id="aDetails" placeholder="Full details / information" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></textarea>'
++'<select id="aStatus" style="width:100%;padding:12px;margin:6px 0"><option>Active</option><option>Pending</option><option>Disabled</option></select>'
++'<button id="aSave" style="width:100%;padding:14px;background:#f59e0b;border:0;border-radius:10px;font-size:17px">Save</button>'
++'<input id="aSearch" placeholder="🔍 Search saved..." value="'+f+'" style="width:100%;padding:12px;margin:12px 0;box-sizing:border-box">'
++items.map((x,i)=>'<div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:10px"><b>'+x.name+'</b> ('+x.status+')<br>'+x.details+'<br><small>'+x.date+'</small><br><button data-del="'+i+'" style="background:red;color:#fff;border:0;padding:8px 14px;border-radius:8px;margin-top:6px">Delete</button></div>').join('');
+document.getElementById('aSave').onclick=function(){
+let n=document.getElementById('aName').value;if(!n)return alert('Enter name');
+db[sec].push({name:n,details:document.getElementById('aDetails').value,status:document.getElementById('aStatus').value,date:new Date().toLocaleString()});
+localStorage.setItem('dkcAdminDB',JSON.stringify(db));render();};
+document.getElementById('aSearch').oninput=function(){render(this.value);let s=document.getElementById('aSearch');s.focus();s.setSelectionRange(s.value.length,s.value.length);};
+box.querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){db[sec].splice(b.dataset.del,1);localStorage.setItem('dkcAdminDB',JSON.stringify(db));render();});
+}
+render();box.scrollIntoView({behavior:'smooth'});
+});
+</script>
