@@ -293,3 +293,51 @@ document.querySelectorAll('nav div').forEach(x=>x.style.fontSize='8px');
 }
 small();setInterval(small,500);
   </script>
+<div id="dkcBtn" onclick="document.getElementById('dkcApp').style.display='block'" style="position:fixed;right:15px;bottom:90px;z-index:9999;background:#22c55e;color:#fff;padding:14px 18px;border-radius:30px;font-family:Arial;font-weight:bold;box-shadow:0 4px 15px #000">🏠 Dashboard</div>
+
+<div id="dkcApp" style="display:none;position:fixed;inset:0;z-index:10000;background:#07111f;color:#fff;font-family:Arial;overflow:auto;padding:20px">
+<button onclick="document.getElementById('dkcApp').style.display='none'" style="background:#ef4444;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:bold">✕ Close - Back to Videos</button>
+
+<div id="dkcAuth" style="background:#0f2238;padding:25px;border-radius:20px;max-width:420px;margin:25px auto;text-align:center">
+<h1>🌍 DKC GLOBAL</h1><p>Jobs • Business • Videos • Money</p>
+<input id="dkcName" placeholder="Full name" style="width:100%;padding:15px;margin:8px 0;border-radius:12px;border:0;box-sizing:border-box">
+<input id="dkcEmail" placeholder="Email" style="width:100%;padding:15px;margin:8px 0;border-radius:12px;border:0;box-sizing:border-box">
+<input id="dkcPass" type="password" placeholder="Password" style="width:100%;padding:15px;margin:8px 0;border-radius:12px;border:0;box-sizing:border-box">
+<button onclick="dkcLogin()" style="width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:17px;font-weight:bold">Sign Up / Login</button>
+</div>
+
+<div id="dkcDash" style="display:none;background:#0f2238;padding:25px;border-radius:20px;max-width:420px;margin:25px auto;text-align:center">
+<h1>🎉 Welcome <span id="dkcWho"></span></h1><p>DKC GLOBAL Dashboard</p>
+<button onclick="dkcPage('dkcJobs')" style="width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:17px;font-weight:bold">💼 Jobs</button>
+<button onclick="dkcPage('dkcEarn')" style="width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:17px;font-weight:bold">💰 Earn Money</button>
+<button onclick="dkcPage('dkcBiz')" style="width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:17px;font-weight:bold">🏪 Business</button>
+<button onclick="document.getElementById('dkcApp').style.display='none'" style="width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:17px;font-weight:bold">▶️ Watch Videos</button>
+</div>
+
+<div id="dkcJobs" class="dkcPage" style="display:none;max-width:420px;margin:20px auto"><h2>💼 Jobs</h2>
+<div style="background:#0f2238;padding:18px;border-radius:16px;margin:12px 0"><b>Driver - Doha</b><p>QAR 3,500 / month</p><button onclick="alert('Applied!')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold">Apply Now</button></div>
+<div style="background:#0f2238;padding:18px;border-radius:16px;margin:12px 0"><b>Cleaner - Nairobi</b><p>KES 35,000 / month</p><button onclick="alert('Applied!')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold">Apply Now</button></div>
+<button onclick="dkcPage('dkcDash')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold">⬅ Back Dashboard</button></div>
+
+<div id="dkcEarn" class="dkcPage" style="display:none;max-width:420px;margin:20px auto"><h2>💰 Earn Money</h2>
+<div style="background:#0f2238;padding:18px;border-radius:16px;margin:12px 0"><b>👥 Invite Friends</b><p>Earn KES 100 per friend</p><button onclick="alert('Share: dkcglobalnetworks.github.io')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold">Invite</button></div>
+<button onclick="dkcPage('dkcDash')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold">⬅ Back Dashboard</button></div>
+
+<div id="dkcBiz" class="dkcPage" style="display:none;max-width:420px;margin:20px auto"><h2>🏪 Business</h2>
+<div style="background:#0f2238;padding:18px;border-radius:16px;margin:12px 0"><b>Sell on DKC</b><p>Open your free shop</p><button style="width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:bold">Create Shop</button></div>
+<button onclick="dkcPage('dkcDash')" style="width:100%;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold">⬅ Back Dashboard</button></div>
+</div>
+
+<script>
+function dkcLogin(){
+var n=document.getElementById('dkcName').value,e=document.getElementById('dkcEmail').value,p=document.getElementById('dkcPass').value;
+if(n==''||e==''||p==''){alert('Fill all boxes Dan');return;}
+document.getElementById('dkcWho').innerText=n;dkcPage('dkcDash');
+}
+function dkcPage(id){
+document.getElementById('dkcAuth').style.display='none';
+document.getElementById('dkcDash').style.display='none';
+document.querySelectorAll('.dkcPage').forEach(function(x){x.style.display='none';});
+document.getElementById(id).style.display='block';
+}
+</script>
