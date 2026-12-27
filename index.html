@@ -742,3 +742,42 @@ const EXTRA2={
 Object.keys(EXTRA2).forEach(k=>INFO2[k]=EXTRA2[k]);
 SECS.unshift(...Object.keys(EXTRA2).filter(k=>!SECS.includes(k)));
 </script>
+<script>
+// A LIVE COUNTS + B SEARCH/EDIT + C CNTR PASSWORD
+window.addEventListener('click',function(e){
+if(e.target.textContent.trim()==='CNTR'&&sessionStorage.getItem('dkcMaster')!=='yes'){
+let p=prompt('🔐 Master Administrator Password');
+if(p==='254254'){sessionStorage.setItem('dkcMaster','yes');alert('Welcome Master Dan 👑');}
+else{e.preventDefault();e.stopImmediatePropagation();alert('Wrong password');setTimeout(()=>{let c=document.getElementById('cntrPage');if(c)c.style.display='none';},100);}
+}},true);
+setInterval(function(){
+let box=document.getElementById('masterWork');if(!box||document.getElementById('enhanceBar'))return;
+let h=box.querySelector('h3');if(!h)return;let sec=h.textContent;
+let db=JSON.parse(localStorage.getItem('dkcAdminDB')||'{}');
+let bar=document.createElement('div');bar.id='enhanceBar';
+bar.innerHTML='<input id="mSearch" placeholder="🔍 Search records..." style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:2px solid #2563eb;border-radius:10px">';
+h.after(bar);
+if(sec.includes('Dashboard')){
+let real=['User Management','Account Verification','Suspended Accounts','Security Monitoring','AI Management','AI Usage Monitoring','Content Moderation','User Reports','Support Management','Country Management','Language Management','Notification Management','System Monitoring','API Management','Database Management','Backup Management','Financial Management','Legal Management','Audit Logs','Administrator Management','Role and Permission Management','Platform Announcements','System Configuration'];
+let total=real.reduce((a,s)=>a+((db[s]||[]).length),0);
+let d=document.createElement('div');
+d.innerHTML='<div style="background:#111827;color:#fff;padding:14px;border-radius:12px"><b>📊 LIVE TOTAL RECORDS: '+total+'</b><br>'+real.map(s=>s+': <b>'+((db[s]||[]).length)+'</b>').join('<br>')+'</div>';
+bar.after(d);
+}
+document.getElementById('mSearch').oninput=function(){
+let q=this.value.toLowerCase();
+box.querySelectorAll('[data-d]').forEach(b=>{b.parentElement.style.display=b.parentElement.textContent.toLowerCase().includes(q)?'':'none';});
+};
+box.querySelectorAll('[data-d]').forEach(b=>{
+let ed=document.createElement('button');ed.textContent='✏️ Edit';
+ed.style.cssText='background:#2563eb;color:#fff;border:0;padding:8px 14px;border-radius:8px;margin-left:6px';
+ed.onclick=function(){
+let i=b.dataset.d,item=db[sec][i];
+let n=prompt('Name',item.name);if(n===null)return;
+let det=prompt('Details',item.details);if(det===null)return;
+item.name=n;item.details=det;localStorage.setItem('dkcAdminDB',JSON.stringify(db));alert('Saved ✅ Tap section again to refresh');
+};
+b.after(ed);
+});
+},500);
+</script>
