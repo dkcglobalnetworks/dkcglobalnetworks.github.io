@@ -710,3 +710,20 @@ box.querySelectorAll('[data-d]').forEach(b=>b.onclick=function(){db[sec].splice(
 render();box.scrollIntoView({behavior:'smooth'});
 },true);
 </script>
+<script>
+// ADD REAL SECTIONS 13-24
+const EXTRA={
+'Notification Management':'🔔 INFO: Push, email, SMS, in-app alerts. HOW IT WORKS: Admin sends to all users or one country, users receive on phone and inbox.',
+'System Monitoring':'🖥️ INFO: Server uptime, speed, errors, storage, active users. HOW IT WORKS: System checks health every minute, admin sees warnings before app crashes.',
+'API Management':'🔑 INFO: API keys, permissions, usage, rate limits. HOW IT WORKS: External systems connect using key, admin can revoke to block access instantly.',
+'Database Management':'🗄️ INFO: Tables, records, size, users, posts, orders data. HOW IT WORKS: All app data is stored here, admin can search, clean and optimize.',
+'Backup Management':'💾 INFO: Backup schedule, size, last backup, restore points. HOW IT WORKS: System copies all data, admin restores it if data is lost.',
+'Financial Management':'💰 INFO: Revenue, expenses, payouts, commissions, balances. HOW IT WORKS: Every payment is recorded here, admin approves money out.',
+'Legal Management':'⚖️ INFO: Terms, privacy policy, copyright, disputes. HOW IT WORKS: Admin updates legal pages, users must accept new terms in app.',
+'Audit Logs':'🧾 INFO: Who did what, when, IP address. HOW IT WORKS: Every admin action records automatically for investigation.',
+'Administrator Management':'👑 INFO: Admin accounts, levels, last login. HOW IT WORKS: Master admin adds/removes admins, controls who enters CNTR.',
+'Role and Permission Management':'🛡️ INFO: Roles and what each role can do. HOW IT WORKS: Admin ticks permissions, user menu and access change immediately.',
+'Platform Announcements':'📣 INFO: Banners, announcements, maintenance notices. HOW IT WORKS: Admin publishes, announcement appears on Home for all users.',
+'System Configuration':'⚙️ INFO: App settings, version, cache, features. HOW IT WORKS: Admin changes setting here, whole app updates instantly.'};
+Object.keys(EXTRA).forEach(k=>{if(!SECS.includes(k))SECS.push(k);INFO2[k]=EXTRA[k];});
+</script>
