@@ -341,3 +341,76 @@ document.querySelectorAll('.dkcPage').forEach(function(x){x.style.display='none'
 document.getElementById(id).style.display='block';
 }
 </script>
+<script>
+// DKC Login First - Part 1
+(function(){
+document.querySelectorAll('button,a,div').forEach(e=>{if(e.textContent.trim()==='🏠 Dashboard')e.style.display='none'});
+let code='',userType='Guest';
+let d=document.createElement('div');
+d.id='dkcApp';
+d.innerHTML=`
+<div id="dkcLogin" style="position:fixed;inset:0;background:#0b1220;color:#fff;z-index:99999;padding:24px;font-family:Arial;overflow:auto;text-align:center">
+<h1>DKC Global</h1><p>Welcome</p>
+<button onclick="dkcGuest()" style="width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:18px">Continue as Guest</button>
+<button onclick="dkcShow('email')" style="width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:18px">Login with Email</button>
+<button onclick="dkcShow('mobile')" style="width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:18px">Login with Mobile Number</button>
+<div id="dkcBox"></div>
+</div>
+<div id="dkcDash" style="display:none;position:fixed;inset:0;background:#f3f4f6;z-index:99998;padding:20px;font-family:Arial;overflow:auto">
+<h2>🏠 Dashboard</h2><p id="dkcWho"></p>
+<button onclick="dkcProfile()" style="padding:14px;border:0;border-radius:10px;background:#111827;color:#fff">👤 My Profile</button>
+<button onclick="dkcPost()" style="padding:14px;border:0;border-radius:10px;background:#22c55e;color:#fff">➕ Post</button>
+<div style="background:#fff;padding:16px;border-radius:12px;margin-top:16px"><b>Welcome to DKC Dashboard</b><p>View posts here. Create your profile to start using the app.</p></div>
+<div id="dkcForm"></div>
+</div>`;
+document.body.appendChild(d);
+window.dkcGuest=()=>{userType='Guest';dkcOpenDash()};
+window.dkcShow=t=>{
+document.getElementById('dkcBox').innerHTML=`
+<input id="dkcInput" placeholder="${t=='email'?'Enter email':'Enter mobile number'}" style="width:100%;padding:15px;margin:12px 0;border-radius:10px;border:0;box-sizing:border-box">
+<button onclick="dkcSend()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#f59e0b;color:#fff;font-size:17px">Send 6-Digit Code</button>
+<div id="dkcCodeBox"></div>`};
+window.dkcSend=()=>{
+let v=document.getElementById('dkcInput').value.trim();
+if(!v)return alert('Enter email or mobile number');
+userType=v;code=Math.floor(100000+Math.random()*900000)+'';
+alert('TEST CODE: '+code+'\nReal email/SMS we connect in Part 2');
+document.getElementById('dkcCodeBox').innerHTML=`
+<input id="dkcCode" placeholder="Enter 6-digit code" maxlength="6" style="width:100%;padding:15px;margin:12px 0;border-radius:10px;border:0;box-sizing:border-box;text-align:center;font-size:20px">
+<button onclick="dkcVerify()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-size:17px">Verify & Enter Dashboard</button>`};
+window.dkcVerify=()=>{
+if(document.getElementById('dkcCode').value.trim()!==code)return alert('Wrong code');
+dkcOpenDash()};
+function dkcOpenDash(){
+document.getElementById('dkcLogin').style.display='none';
+document.getElementById('dkcDash').style.display='block';
+let p=JSON.parse(localStorage.getItem('dkcProfile')||'null');
+document.getElementById('dkcWho').textContent=p?('Hello @'+p.username):('Logged in as '+userType+' - view only');}
+window.dkcPost=()=>{
+let p=localStorage.getItem('dkcProfile');
+if(!p)return alert('Create your profile first to post');
+alert('Profile ready. Next we connect posting.');};
+window.dkcProfile=()=>{
+let p=JSON.parse(localStorage.getItem('dkcProfile')||'{}');
+document.getElementById('dkcForm').innerHTML=`
+<div style="background:#fff;padding:16px;border-radius:12px;margin-top:16px">
+<h3>Create Profile</h3>
+<input id="pName" placeholder="Full name" value="${p.name||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pUser" placeholder="Username" value="${p.username||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pPhoto" type="file" accept="image/*" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pPhone" placeholder="Phone number" value="${p.phone||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<input id="pLoc" placeholder="Location / Country" value="${p.location||''}" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">
+<textarea id="pBio" placeholder="Bio / About me" style="width:100%;padding:13px;margin:6px 0;box-sizing:border-box">${p.bio||''}</textarea>
+<button onclick="dkcSave()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#2563eb;color:#fff">Save Profile</button>
+<button onclick="dkcMain()" style="width:100%;padding:15px;border:0;border-radius:10px;background:#111827;color:#fff;margin-top:10px">Open Main App</button>
+</div>`};
+window.dkcSave=()=>{
+let p={name:pName.value,username:pUser.value,phone:pPhone.value,location:pLoc.value,bio:pBio.value};
+if(!p.name||!p.username)return alert('Enter full name and username');
+localStorage.setItem('dkcProfile',JSON.stringify(p));
+alert('Profile saved @'+p.username);dkcOpenDash()};
+window.dkcMain=()=>{
+if(!localStorage.getItem('dkcProfile'))return alert('Save profile first');
+document.getElementById('dkcDash').style.display='none';};
+})();
+</script>
