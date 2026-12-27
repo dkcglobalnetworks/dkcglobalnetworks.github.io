@@ -858,3 +858,34 @@ try{JSON.parse(t);localStorage.setItem('dkcAdminDB',t);alert('Imported ✅ Tap s
 },600);
 })();
 </script>
+<script>
+// FORCE YOU PROFILE PAGE
+(function(){
+let pg=document.createElement('div');pg.id='dkcYouPage';
+pg.style.cssText='display:none;position:fixed;inset:0;background:#0f172a;color:#fff;z-index:9999;overflow:auto;padding:20px 16px 90px;font-family:Arial';
+pg.innerHTML='<button id="youBack" style="background:#1e293b;color:#fff;border:0;padding:10px 16px;border-radius:10px">← Back</button>'
++'<div style="text-align:center;margin:20px 0"><div style="font-size:70px">👤</div><h2>Dan Kinga</h2><p>@daniel_kinga254 • Kenya 🇰🇪</p><p><b>1.2K</b> Following &nbsp; <b>8.5K</b> Followers &nbsp; <b>120K</b> Likes</p></div>'
++'<div style="background:linear-gradient(135deg,#f59e0b,#dc2626);padding:18px;border-radius:16px"><small>DKC Wallet Balance</small><h1 id="youBal">KES 0</h1><button id="youTop" style="padding:10px 16px;border:0;border-radius:10px">+ Top Up</button> <button id="youWithdraw" style="padding:10px 16px;border:0;border-radius:10px">Withdraw</button></div>'
++'<div id="youMenu" style="margin-top:16px"></div><div id="youPanel" style="background:#fff;color:#111;padding:16px;border-radius:14px;margin-top:14px;display:none"></div>';
+document.body.appendChild(pg);
+let bal=+localStorage.getItem('dkcWallet')||0;
+function showBal(){document.getElementById('youBal').textContent='KES '+bal.toLocaleString();}
+showBal();
+document.getElementById('youBack').onclick=()=>pg.style.display='none';
+document.getElementById('youTop').onclick=function(){let a=+prompt('Top up amount KES');if(a>0){bal+=a;localStorage.setItem('dkcWallet',bal);showBal();alert('Wallet updated ✅');}};
+document.getElementById('youWithdraw').onclick=function(){let a=+prompt('Withdraw amount KES');if(a>0&&a<=bal){bal-=a;localStorage.setItem('dkcWallet',bal);showBal();alert('Withdrawal requested ✅');}else alert('Insufficient balance');};
+const MENU={'🎬 My Videos':'Your uploaded videos, views, likes and earnings will show here. Tap + below to upload.','🛍️ My Shop':'Your products, orders and shop earnings. Products approved in CNTR Shop appear here.','❤️ Liked Videos':'Videos you liked with ❤️ on Home.','🔖 Saved':'Videos you saved for watching later.','👥 Followers':'People following you and people you follow.','🔔 Notifications':'Likes, comments, followers, orders and DKC announcements.','⚙️ Settings':'Language, country, currency, privacy, password, notifications.','🪪 Verification':'Upload ID to get verified badge. Admin approves in CNTR Account Verification.','🎧 Support':'Send help request. Admin replies in CNTR Support Management.'};
+let menu=document.getElementById('youMenu');
+Object.keys(MENU).forEach(k=>{
+let b=document.createElement('button');b.textContent=k;
+b.style.cssText='display:block;width:100%;text-align:left;background:#1e293b;color:#fff;border:0;padding:16px;margin:8px 0;border-radius:12px;font-size:16px';
+b.onclick=function(){let p=document.getElementById('youPanel');p.style.display='block';p.innerHTML='<h3>'+k+'</h3><p>'+MENU[k]+'</p>';p.scrollIntoView({behavior:'smooth'});};
+menu.appendChild(b);
+});
+window.addEventListener('click',function(e){
+let t=e.target.textContent.trim();
+if(t==='You'||t==='👤You'||t==='👤 You'){
+e.preventDefault();e.stopImmediatePropagation();pg.style.display='block';showBal();
+}},true);
+})();
+</script>
