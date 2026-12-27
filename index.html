@@ -121,3 +121,24 @@ let revs=JSON.parse(localStorage.getItem('dkcRev')||'[]');
 function showRev(){revList.innerHTML=revs.map(r=>'⭐⭐⭐⭐⭐ <b>'+r.n+'</b><br>'+r.t+'<hr>').join('')||'No reviews yet'}showRev();
 function addRev(){if(revN.value&&revT.value){revs.unshift({n:revN.value,t:revT.value});localStorage.setItem('dkcRev',JSON.stringify(revs));revT.value='';showRev();toast('⭐ Review posted')}}
 </script></body></html>
+<script>
+let s3=document.createElement('style');s3.innerHTML=`
+header{padding:12px 14px 8px!important;gap:10px!important}
+.logoImg{width:46px!important;height:46px!important;font-size:11px!important;border:2px solid #fff}
+.logo{font-size:19px!important}
+.cntr{margin-left:auto!important;margin-right:14px!important;font-size:16px!important;font-weight:900;border:1.5px solid #fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+.icons{gap:20px!important;align-items:center}
+.icons span:nth-child(1){color:#8fc1d4;font-size:30px;line-height:1}
+.icons span:nth-child(2){font-size:26px;filter:grayscale(1) brightness(2)}
+.icons span:nth-child(3){font-size:24px;filter:grayscale(1) brightness(2)}
+.badge{color:red!important;font-size:15px!important;top:-10px!important;right:-10px!important}
+.menu{display:flex!important;justify-content:space-between!important;gap:8px!important;overflow:visible!important;padding:10px 12px 12px!important;border-bottom:1px solid #333}
+.menu div{font-size:15px!important;font-weight:700!important;white-space:nowrap!important;padding-bottom:7px!important}
+.menu div.on{border-bottom:3px solid #fff!important}
+`;document.head.appendChild(s3);
+document.querySelector('.icons span:nth-child(1)').textContent='⚙';
+document.querySelector('.icons span:nth-child(3)').textContent='⌕';
+document.querySelector('.cntr').onclick=()=>show('tools');
+if(![...document.querySelectorAll('.menu div')].some(x=>x.textContent=='More')){
+let m=document.createElement('div');m.textContent='More';m.onclick=()=>show('tools');document.querySelector('.menu').appendChild(m);}
+</script>
