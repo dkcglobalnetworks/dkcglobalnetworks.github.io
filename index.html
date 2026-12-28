@@ -1329,3 +1329,15 @@ if(s){s.style.color='#fff';s.style.fontSize='15px';s.style.letterSpacing='2px';}
 },300);
 })();
 </script>
+<script>
+// RUNNING WORDS BESIDE BACK, SAME SIZE
+(function(){
+setInterval(function(){
+document.querySelectorAll('button[data-dkc-run]').forEach(function(b){
+b.style.cssText='display:inline-block;background:transparent;border:0;padding:12px 0;border-radius:0;font-weight:normal;overflow:hidden;width:calc(100vw - 145px);max-width:none;margin:0 0 0 8px;white-space:nowrap;vertical-align:middle;box-sizing:border-box';
+let s=b.querySelector('span');
+if(s){s.style.color='#fff';s.style.fontSize='16px';s.style.letterSpacing='1px';}
+});
+},300);
+})();
+</script>
