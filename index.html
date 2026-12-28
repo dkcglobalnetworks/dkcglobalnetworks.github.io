@@ -1141,3 +1141,40 @@ b.onclick=closeAll;b.ontouchstart=function(e){e.preventDefault();closeAll();};
 },400);
 })();
   </script>
+<script>
+// NETFLIX ROWS DESIGN - ALL PAGES
+(function(){
+const EM={Music:'🎵',News:'📰',Sports:'⚽',Movies:'🎬',Gaming:'🎮',Comedy:'😂',Tech:'💻',Education:'🎓',Podcasts:'🎙️',Posts:'📝',History:'🕐',Subs:'👥',More:'•••',All:'🌍'};
+const COL=['linear-gradient(135deg,#f59e0b,#dc2626)','linear-gradient(135deg,#2563eb,#7c3aed)','linear-gradient(135deg,#059669,#0ea5e9)','linear-gradient(135deg,#db2777,#f59e0b)','linear-gradient(135deg,#111827,#374151)'];
+function card(title,cat,i){
+return '<div onclick="alert(\'▶️ Playing: '+title+'\')" style="min-width:150px;width:150px;background:#161616;border-radius:12px;overflow:hidden">'
++'<div style="height:92px;background:'+COL[i%5]+';display:flex;align-items:center;justify-content:center;font-size:38px;position:relative">'+(EM[cat]||'▶️')
++'<span style="position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:3px 7px;border-radius:20px">▶ Play</span></div>'
++'<div style="padding:9px"><b style="font-size:13px;color:#fff">'+title+'</b><br><small style="color:#aaa">@kingadaniel9837</small><br><small style="color:#f59e0b">'+(12+i*7)+'K views • '+(i+1)+'h ago</small></div></div>';
+}
+function row(name,cat,items){
+let h='<h3 style="color:#fff;margin:20px 0 10px">'+name+'</h3><div style="display:flex;gap:11px;overflow-x:auto;padding-bottom:8px">';
+items.forEach(function(t,i){h+=card(t,cat,i);});
+return h+'</div>';
+}
+function build(p,cat){
+p.dataset.done=cat;
+p.innerHTML='<button style="background:#222;color:#fff;border:0;padding:12px 17px;border-radius:10px">← Back</button> '
++'<button style="background:#f59e0b;border:0;padding:12px 17px;border-radius:10px;font-weight:bold">🏠 Home</button>'
++'<h2 style="color:#fff;margin:16px 0 2px">'+(EM[cat]||'')+' '+cat+'</h2><small style="color:#aaa">DKC GLOBAL • Swipe sideways ➡️</small>'
++row('🔥 Trending Now',cat,['WAKE UP! Kinga Daniel','DKC '+cat+' Special','City Life Episode 1','DKC GLOBAL Live'])
++row('🆕 Latest '+cat,cat,['New '+cat+' Today','DKC '+cat+' Update','Morning Show','Evening Edition'])
++row('👑 Most Watched',cat,['Best of DKC','Viral '+cat+' Clip','Top 10 '+cat,'Fan Favourite'])
++'<div style="height:70px"></div>';
+}
+setInterval(function(){
+document.querySelectorAll('div').forEach(function(d){
+let s=getComputedStyle(d);
+if(s.position==='fixed'&&parseInt(s.zIndex)>=10005&&s.display!=='none'){
+let h=d.querySelector('h2');
+if(h&&d.dataset.done!==h.textContent.trim())build(d,h.textContent.trim());
+}
+});
+},300);
+})();
+</script>
