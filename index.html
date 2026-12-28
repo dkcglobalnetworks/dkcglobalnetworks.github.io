@@ -1300,3 +1300,20 @@ e.preventDefault();e.stopImmediatePropagation();openAll();
 },true);
 })();
 </script>
+<style>
+@keyframes dkcRun{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+</style>
+<script>
+// REPLACE HOME WITH RUNNING DKC GLOBAL NETWORKS
+(function(){
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('Home')&&!b.dataset.dkcRun){
+b.dataset.dkcRun='1';
+b.style.cssText='background:#f59e0b;border:0;padding:12px 0;border-radius:10px;font-weight:bold;overflow:hidden;width:62vw;max-width:420px;vertical-align:middle;white-space:nowrap';
+b.innerHTML='<span style="display:inline-block;white-space:nowrap;animation:dkcRun 7s linear infinite;color:#000">DKC GLOBAL NETWORKS &nbsp;•&nbsp; DKC GLOBAL NETWORKS &nbsp;•&nbsp; DKC GLOBAL NETWORKS</span>';
+}
+});
+},300);
+})();
+</script>
