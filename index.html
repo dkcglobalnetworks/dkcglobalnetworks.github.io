@@ -1317,3 +1317,15 @@ b.innerHTML='<span style="display:inline-block;white-space:nowrap;animation:dkcR
 },300);
 })();
 </script>
+<script>
+// NO BAR, ONLY FLOWING WHITE WORDS FULL WIDTH
+(function(){
+setInterval(function(){
+document.querySelectorAll('button[data-dkc-run]').forEach(function(b){
+b.style.cssText='display:block;background:transparent;border:0;padding:4px 0;border-radius:0;font-weight:bold;overflow:hidden;width:100vw;max-width:none;margin:8px 0 0 -14px;white-space:nowrap;height:26px;box-sizing:border-box';
+let s=b.querySelector('span');
+if(s){s.style.color='#fff';s.style.fontSize='15px';s.style.letterSpacing='2px';}
+});
+},300);
+})();
+</script>
