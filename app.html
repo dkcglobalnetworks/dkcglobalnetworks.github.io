@@ -56,3 +56,78 @@ new MutationObserver(dkcClean).observe(document.body,{childList:true,subtree:tru
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.textContent.trim()!='Delete'||dkcAllow)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:center;justify-content:center';o.innerHTML='<div style="background:#fff;padding:24px;border-radius:14px;width:80%;text-align:center;font-size:20px;font-weight:bold">Confirm delete<br><br><button id=dkcNo style="padding:10px 22px;margin-right:12px">Cancel</button><button id=dkcYes style="padding:10px 22px;background:red;color:#fff;border:0;border-radius:8px">OK</button></div>';document.body.appendChild(o);o.querySelector('#dkcNo').onclick=()=>o.remove();o.querySelector('#dkcYes').onclick=()=>{o.remove();dkcAllow=true;b.click()}},true);</script>
 <script>setInterval(()=>{if(document.getElementById('dkcTT'))return;var post=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='POST');var cap=document.querySelector('textarea');if(!post||!cap||!document.body.textContent.includes('Create Post'))return;cap.maxLength=2200;cap.placeholder='Describe your video... #hashtags @mentions';var d=document.createElement('div');d.id='dkcTT';d.style.cssText='background:#111;color:#fff;padding:16px;border-radius:16px;margin:14px 0;text-align:left;font-size:16px;line-height:2.2';d.innerHTML=`<b>Post settings</b><br><button onclick="document.querySelector('textarea').value+=' #';document.querySelector('textarea').focus()"># Hashtags</button> <button onclick="document.querySelector('textarea').value+=' @';document.querySelector('textarea').focus()">@ Mention</button><br>📍 Add location <input placeholder="Location" style="width:55%"><br>🔗 Add link <input placeholder="Link" style="width:55%"><br>👀 Who can watch this video<br><select style="width:100%;padding:10px"><option>Everyone</option><option>Followers</option><option>Friends</option><option>Only me</option></select><br><label><input type=checkbox checked> Allow comments</label><br><label><input type=checkbox checked> Allow Duet</label><br><label><input type=checkbox checked> Allow Stitch</label><br><label><input type=checkbox checked> Save to device</label><br><label><input type=checkbox> AI-generated content</label><br><label><input type=checkbox> Disclose branded content / Paid partnership</label><br><label><input type=checkbox checked> Copyright check</label><br><small>Caption max 2,200 characters. Video/photo required. No copyright, dangerous, hateful, sexual or misleading content.</small>`;post.parentElement.insertBefore(d,post)},600);</script>
 <style>#dkcTT label{display:flex!important;align-items:center;gap:12px;margin:8px 0}#dkcTT input[type=checkbox]{width:22px!important;height:22px;flex:0 0 22px;margin:0}#dkcTT button{width:48%;display:inline-block}</style>
+<script>
+setInterval(()=>{
+var tt=document.getElementById('dkcTT');if(tt)tt.style.display='none';
+if(document.getElementById('dkcWiz')||!document.body.textContent.includes('Create Post'))return;
+var post=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='POST');if(!post)return;
+var w=document.createElement('div');w.id='dkcWiz';
+w.style.cssText='position:fixed;inset:0;background:#000;color:#fff;z-index:9999;padding:22px;overflow:auto;font-family:sans-serif';
+var tags=['#fyp','#foryou','#viral','#trending','#foryoupage','#tiktok','#video','#photo','#funny','#dance','#music','#love','#travel','#food','#fashion','#football','#qatar','#doha','#kenya','#africa','#dkc'];
+w.innerHTML=`
+<h2 id=dkcTitle></h2>
+<div class=dkcStep><h3>What are you posting?</h3>
+<label><input type=radio name=dkcType value=Post checked> Post</label><br><br>
+<label><input type=radio name=dkcType value="Status 24 hours"> Status, stays 24 hours only</label>
+<h3>Upload photo or video</h3><input id=dkcFile type=file accept="image/*,video/*"><div id=dkcPrev></div></div>
+
+<div class=dkcStep style="display:none"><h3>🎬 Advanced Editor</h3><div id=dkcPrev2></div><div id=dkcFilters></div>
+Brightness<input type=range id=dkcB min=50 max=150 value=100 style="width:100%">
+Contrast<input type=range id=dkcC min=50 max=150 value=100 style="width:100%">
+Colour<input type=range id=dkcS min=0 max=200 value=100 style="width:100%">
+<button id=dkcEnhance style="padding:12px;background:#00c2ff;border:0;border-radius:10px;font-weight:bold">✨ AI Enhance HD</button>
+<button id=dkcRotate style="padding:12px">↻ Rotate</button><br><br>
+Size <select id=dkcRatio style="padding:10px"><option>9:16</option><option>1:1</option><option>16:9</option><option>4:5</option></select>
+Quality <select id=dkcQuality style="padding:10px"><option>1080p HD</option><option>4K Ultra HD</option><option>720p</option></select>
+<br><br>Text / stickers on photo or video<input id=dkcOverlay placeholder="Write text..." style="width:100%;padding:12px">
+<div>${['😀','❤️','🔥','⭐','🎵','👑','🇶🇦','🇰🇪'].map(e=>`<button style="font-size:26px;margin:4px" onclick="dkcOverlay.value+='${e}'">${e}</button>`).join('')}</div></div>
+
+<div class=dkcStep style="display:none"><h3>Caption</h3>
+<textarea id=dkcCap maxlength=2200 placeholder="Describe... #hashtags @mentions" style="width:100%;height:120px"></textarea>
+<h3>Choose hashtags</h3><div>${tags.map(t=>`<button style="margin:4px;padding:9px;border-radius:20px" onclick="dkcCap.value+=' ${t}'">${t}</button>`).join('')}</div>
+<h3>Tag someone / @mention</h3>
+<input id=dkcTagName placeholder="Username example daniel" style="width:65%;padding:12px"> <button id=dkcAddTag style="padding:12px">Tag</button><div id=dkcTagged></div>
+<br>📍 Location<input id=dkcLoc style="width:100%;padding:12px"><br>🔗 Link<input id=dkcLink style="width:100%;padding:12px"></div>
+
+<div class=dkcStep style="display:none"><h3>Privacy and settings</h3>
+Who can watch<select id=dkcWho style="width:100%;padding:12px"><option>Everyone</option><option>Followers</option><option>Friends</option><option>Only me</option></select><br>
+<label><input type=checkbox checked> Allow comments</label><br>
+<label><input type=checkbox checked> Allow Duet</label><br>
+<label><input type=checkbox checked> Allow Stitch</label><br>
+<label><input type=checkbox checked> Save to device</label><br>
+<label><input type=checkbox> AI-generated content</label><br>
+<label><input type=checkbox> Branded content / Paid partnership</label><br>
+<label><input type=checkbox checked> Copyright check</label>
+<p><small>Caption max 2,200 characters. No copyright, dangerous, hateful, sexual or misleading content.</small></p></div>
+
+<div class=dkcStep style="display:none"><h3>Review and finish</h3><div id=dkcReview></div></div>
+<br><button id=dkcBack style="padding:14px 24px">Back</button>
+<button id=dkcNext style="padding:14px 34px;background:#fe2c55;color:#fff;border:0;border-radius:10px;font-weight:bold">Next</button>`;
+document.body.appendChild(w);
+var s=0,steps=w.querySelectorAll('.dkcStep'),rot=0,base='';
+function media(){return w.querySelectorAll('#dkcPrev img,#dkcPrev video,#dkcPrev2 img,#dkcPrev2 video')}
+function apply(){media().forEach(m=>{m.style.filter=base+` brightness(${dkcB.value}%) contrast(${dkcC.value}%) saturate(${dkcS.value}%)`;m.style.transform='rotate('+rot+'deg)';m.style.aspectRatio=dkcRatio.value.replace(':','/');m.style.objectFit='cover';m.style.width='100%'})}
+var filters={Original:'',Vivid:'saturate(160%) contrast(115%)',Cinematic:'contrast(120%) sepia(25%)',Beauty:'brightness(112%) saturate(120%)',Mono:'grayscale(100%)',Warm:'sepia(45%) saturate(140%)',Cool:'hue-rotate(25deg) saturate(130%)',Night:'brightness(125%) contrast(125%)',Golden:'sepia(35%) brightness(110%) saturate(160%)'};
+dkcFilters.innerHTML=Object.keys(filters).map(f=>`<button style="margin:4px;padding:10px;border-radius:20px" data-f="${filters[f]}">${f}</button>`).join('');
+dkcFilters.querySelectorAll('button').forEach(b=>b.onclick=()=>{base=b.dataset.f;apply()});
+['dkcB','dkcC','dkcS','dkcRatio'].forEach(id=>document.getElementById(id).oninput=apply);
+dkcEnhance.onclick=()=>{dkcB.value=108;dkcC.value=118;dkcS.value=135;base='contrast(110%)';apply()};
+dkcRotate.onclick=()=>{rot=(rot+90)%360;apply()};
+dkcAddTag.onclick=()=>{var v=dkcTagName.value.trim().replace('@','');if(!v)return;dkcCap.value+=' @'+v;dkcTagged.innerHTML+='<br>Tagged @'+v;dkcTagName.value=''};
+dkcFile.onchange=()=>{var f=dkcFile.files[0];if(!f)return;var html=f.type.startsWith('video')?'<video controls src="'+URL.createObjectURL(f)+'"></video>':'<img src="'+URL.createObjectURL(f)+'">';dkcPrev.innerHTML=html;dkcPrev2.innerHTML=html;setTimeout(apply,100)};
+function show(){steps.forEach((e,i)=>e.style.display=i==s?'block':'none');dkcTitle.textContent='Step '+(s+1)+' of 5';dkcNext.textContent=s==4?'POST':'Next';dkcBack.style.visibility=s?'visible':'hidden';
+if(s==4)dkcReview.innerHTML='<b>'+document.querySelector('input[name=dkcType]:checked').value+'</b><br>'+(dkcFile.files[0]?.name||'')+'<br>'+dkcQuality.value+'<br><br>'+dkcCap.value+'<br>📍 '+dkcLoc.value+'<br>👀 '+dkcWho.value}
+dkcBack.onclick=()=>{s--;show()};
+dkcNext.onclick=()=>{if(s==0&&!dkcFile.files[0]){alert('Select photo or video');return}if(s<4){s++;show();apply();return}
+var f=dkcFile.files[0],type=document.querySelector('input[name=dkcType]:checked').value;
+var exp=type.includes('24')?' [STATUS expires '+new Date(Date.now()+864e5).toISOString()+']':'';
+var cap=document.querySelector('textarea');
+cap.value=(dkcOverlay.value?dkcOverlay.value+' ':'')+dkcCap.value+(dkcLoc.value?' 📍'+dkcLoc.value:'')+(dkcLink.value?' '+dkcLink.value:'')+' 👀'+dkcWho.value+' '+dkcQuality.value+exp;
+cap.dispatchEvent(new Event('input',{bubbles:true}));
+var inputs=[...document.querySelectorAll('input[type=file]')].filter(i=>i.id!='dkcFile');
+var target=inputs.find(i=>(i.accept||'').includes(f.type.split('/')[0]))||inputs[0];
+var dt=new DataTransfer();dt.items.add(f);target.files=dt.files;target.dispatchEvent(new Event('change',{bubbles:true}));
+w.remove();setTimeout(()=>post.click(),800)};
+show();
+},700);
+  </script>
