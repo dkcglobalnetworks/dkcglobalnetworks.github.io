@@ -1341,3 +1341,17 @@ if(s){s.style.color='#fff';s.style.fontSize='16px';s.style.letterSpacing='1px';}
 },300);
 })();
 </script>
+<script>
+// SMALLER + GLOWING RAINBOW COLOURS
+(function(){
+let st=document.createElement('style');
+st.innerHTML='@keyframes dkcGlow{0%{color:#fff;text-shadow:0 0 8px #fff}20%{color:#00e5ff;text-shadow:0 0 12px #00e5ff}40%{color:#ffea00;text-shadow:0 0 12px #ffea00}60%{color:#ff4081;text-shadow:0 0 12px #ff4081}80%{color:#69f0ae;text-shadow:0 0 12px #69f0ae}100%{color:#fff;text-shadow:0 0 8px #fff}}';
+document.head.appendChild(st);
+setInterval(function(){
+document.querySelectorAll('button[data-dkc-run]').forEach(function(b){
+let s=b.querySelector('span');
+if(s){s.style.fontSize='13px';s.style.animation='dkcGlow 3s linear infinite';}
+});
+},300);
+})();
+</script>
