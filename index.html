@@ -1234,3 +1234,31 @@ openBottom(name==='+'?'Create':name);
 },true);
 })();
 </script>
+<script>
+// REMOVE ARROWS ON MAIN SCREEN + EASY FINGER SWIPE
+(function(){
+function clean(){
+document.querySelectorAll('button').forEach(function(b){
+let t=b.textContent.trim();
+if(['‹','›','<','>','❮','❯'].indexOf(t)>-1){
+let p=b.closest('div');
+let inside=false;
+let el=b;
+while(el){let s=getComputedStyle(el);if(s.position==='fixed'&&parseInt(s.zIndex)>=10005){inside=true;break;}el=el.parentElement;}
+if(!inside)b.style.display='none';
+}
+});
+// make all rows easy swipe
+document.querySelectorAll('div').forEach(function(r){
+let s=getComputedStyle(r);
+if(s.overflowX==='auto'||s.overflowX==='scroll'){
+r.style.touchAction='pan-x pan-y';
+r.style.webkitOverflowScrolling='touch';
+r.style.scrollBehavior='smooth';
+r.style.scrollbarWidth='none';
+}
+});
+}
+setInterval(clean,300);clean();
+})();
+</script>
