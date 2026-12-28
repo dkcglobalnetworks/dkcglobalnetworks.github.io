@@ -1355,3 +1355,18 @@ if(s){s.style.fontSize='13px';s.style.animation='dkcGlow 3s linear infinite';}
 },300);
 })();
 </script>
+<script>
+// SLOW RUNNING + GLOWING COLOURS TOGETHER
+(function(){
+let st=document.createElement('style');
+st.innerHTML='@keyframes dkcHue{0%{filter:hue-rotate(0deg) drop-shadow(0 0 6px #00e5ff)}100%{filter:hue-rotate(360deg) drop-shadow(0 0 6px #ff4081)}}';
+document.head.appendChild(st);
+setInterval(function(){
+document.querySelectorAll('button[data-dkc-run]').forEach(function(b){
+b.style.animation='dkcHue 4s linear infinite';
+let s=b.querySelector('span');
+if(s){s.style.fontSize='13px';s.style.color='#00e5ff';s.style.animationDuration='18s';}
+});
+},300);
+})();
+</script>
