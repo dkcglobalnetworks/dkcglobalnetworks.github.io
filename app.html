@@ -139,3 +139,11 @@ show();
 <div style="width:120px;height:4px;background:#222;border-radius:9px;margin-top:26px;overflow:hidden"><div style="width:70%;height:100%;background:red"></div></div>
 </div>
 <script>setTimeout(()=>document.getElementById('dkcSplash').style.display='none',3500)</script>
+<script>
+document.querySelectorAll('h1,h2,h3,div').forEach(e=>{
+ if(e.textContent.trim()==='Step 1 of 5'){
+  let p=e; for(let i=0;i<3;i++) p=p.parentElement;
+  p.style.display='none'; p.id='oldCreate';
+ }
+});
+</script>
