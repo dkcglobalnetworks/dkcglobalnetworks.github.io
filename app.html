@@ -161,3 +161,19 @@ document.querySelectorAll('h1,h2,h3,div').forEach(e=>{
 <div style="color:red">🏠<br>Home</div><div>🧭<br>Discover</div>
 <div style="background:red;width:48px;height:48px;border-radius:50%;font-size:32px;line-height:44px;margin-top:-18px">+</div>
 <div>💬<br>Messages</div><div>👤<br>Profile</div></div></div>
+<script>
+setInterval(()=>{
+document.querySelectorAll('*').forEach(e=>{
+if(e.children.length==0 && e.textContent.trim()=='Step 1 of 5'){
+let p=e;
+while(p.parentElement && p.parentElement!=document.body) p=p.parentElement;
+p.style.display='none';
+}
+if(e.textContent.includes('Welcome to DKC GLOBAL') && e.style.position=='fixed'){
+e.style.zIndex='2147483646';
+}
+});
+let s=document.getElementById('dkcSplash');
+if(s) s.style.zIndex='2147483647';
+},300);
+</script>
