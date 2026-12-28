@@ -88,3 +88,25 @@ input{width:100%;padding:16px;margin-top:14px;background:#111;border:1px solid #
 <p class="grey" style="margin-top:24px">New here? <a>Sign Up</a></p></div>
 <script>setTimeout(()=>{splash.style.display='none';login.style.display='block'},2500)</script>
 </body></html>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{margin:0;box-sizing:border-box;font-family:Arial}body{background:#000;color:#fff;text-align:center}
+#splash{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.logo{width:130px;height:130px;border:3px solid #ff1e2d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 0 35px #ff1e2d;position:relative}
+.logo:after{content:"";position:absolute;width:170px;height:55px;border:3px solid #ff1e2d;border-radius:50%;transform:rotate(-18deg)}
+h1{font-size:38px;margin-top:28px}h1 span{color:#ff1e2d}.grey{color:#aaa;margin-top:8px}
+.load{width:150px;height:5px;background:#333;border-radius:9px;margin-top:35px}.load i{display:block;height:100%;width:70%;background:#ff1e2d}
+#login{display:none;padding:55px 24px}.small{width:82px;height:82px;font-size:46px;margin:auto}.small:after{width:110px;height:36px}
+input{width:100%;padding:16px;margin-top:14px;background:#111;border:1px solid #333;border-radius:14px;color:#fff;font-size:16px}
+.btn{width:100%;padding:16px;margin-top:18px;background:#ff1e2d;border:0;border-radius:14px;color:#fff;font-size:17px;font-weight:800;box-shadow:0 0 22px #ff1e2d88}
+.btn2{background:#111;border:1px solid #ff1e2d;box-shadow:none}
+.row{display:flex;justify-content:space-between;color:#aaa;font-size:14px;margin-top:16px}a{color:#ff1e2d;font-weight:700}
+</style></head><body>
+<div id="splash"><div class="logo">🌐</div><h1>DKC <span>GLOBAL</span></h1><p class="grey">Connect. Create. Go Global.</p><div class="load"><i></i></div></div>
+<div id="login"><div class="logo small">🌐</div><h1 style="font-size:30px">DKC <span>GLOBAL</span></h1><p class="grey">Welcome back</p>
+<input placeholder="Email or username"><input type="password" placeholder="Password">
+<div class="row"><span>☑ Remember me</span><a>Forgot password?</a></div>
+<button class="btn" onclick="alert('Welcome to DKC GLOBAL 🔥')">Log In</button>
+<button class="btn btn2">Create New Account</button>
+<p class="grey" style="margin-top:24px">New here? <a>Sign Up</a></p></div>
+<script>setTimeout(()=>{splash.style.display='none';login.style.display='block'},2500)</script>
+</body></html>
