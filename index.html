@@ -215,3 +215,14 @@ let chips=document.querySelector(".chips")||document.getElementById("dkcTop");
 chips.after(L);
 L.querySelector("button").onclick=()=>{let v=document.querySelector("video");v.scrollIntoView({behavior:"smooth"});v.play()};
 </script>
+<script>
+let c=document.querySelector(".chips");
+if(c){
+c.innerHTML=["All","Videos","Shorts","Live","Music","News","Podcasts"]
+.map((x,i)=>`<button class="chip ${i==0?'active':''}">${x}</button>`).join("");
+c.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+c.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+});
+}
+</script>
