@@ -393,3 +393,19 @@ if(p&&p.parentElement)p.after(bar);
 });
 },500);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll("video").forEach(v=>{
+let card=v.parentElement;
+if(card&&!card.querySelector(".dlBar")){
+let h=document.createElement("span");
+h.className="dlBar";h.style.display="none";
+card.appendChild(h);
+}
+});
+document.querySelectorAll(".dlBar").forEach(bar=>{
+let prev=bar.previousElementSibling;
+if(prev&&prev.classList.contains("dlBar")&&bar.style.display!="none")bar.remove();
+});
+},300);
+</script>
