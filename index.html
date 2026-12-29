@@ -545,3 +545,34 @@ msg.textContent="✅ Posted!";}
 async function dkcLike(id){await dkcDb.collection("posts").doc(id).update({likes:firebase.firestore.FieldValue.increment(1)})}
 async function dkcDeletePost(id){if(confirm("Delete this post?"))await dkcDb.collection("posts").doc(id).delete()}
 dkcDb.collection("posts").order
+<script>
+document.getElementById("dkcPostBtn").style.display="none";
+window.dkcEsc2=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+window.dkcOpenFeed=()=>{document.getElementById("dkcFeed").style.display="block"};
+window.dkcCreatePost=async()=>{
+let u=dkcA.currentUser,msg=document.getElementById("dkcFeedMsg");
+if(!u){msg.textContent="⚠️ Login first";return}
+let text=document.getElementById("dkcPostText").value.trim();
+if(!text){msg.textContent="⚠️ Write something first";return}
+let p=await dkcDb.collection("users").doc(u.uid).get();
+await dkcDb.collection("posts").add({uid:u.uid,username:(p.exists&&p.data().username)||"Dan",text:text,image:document.getElementById("dkcPostImg").value.trim(),likes:0,created:Date.now()});
+document.getElementById("dkcPostText").value="";document.getElementById("dkcPostImg").value="";
+msg.textContent="✅ Posted!";};
+window.dkcLike=async id=>{await dkcDb.collection("posts").doc(id).update({likes:firebase.firestore.FieldValue.increment(1)})};
+window.dkcDeletePost=async id=>{if(confirm("Delete this post?"))await dkcDb.collection("posts").doc(id).delete()};
+dkcDb.collection("posts").orderBy("created","desc").limit(30).onSnapshot(s=>{
+let box=document.getElementById("dkcPosts");box.innerHTML=s.empty?"<p>No posts yet. Be first!</p>":"";
+s.forEach(d=>{let p=d.data(),mine=dkcA.currentUser&&dkcA.currentUser.uid===p.uid;
+box.innerHTML+=`<div class="dkcPost"><b>👤 ${dkcEsc2(p.username)}</b> <small>${new Date(p.created).toLocaleString()}</small><p>${dkcEsc2(p.text)}</p>${p.image?`<img src="${dkcEsc2(p.image)}">`:""}<button onclick="dkcLike('${d.id}')">❤️ ${p.likes||0}</button>${mine?`<button class="white" onclick="dkcDeletePost('${d.id}')">🗑 Delete</button>`:""}</div>`;});
+},e=>{document.getElementById("dkcPosts").textContent=e.message});
+setTimeout(()=>{
+let els=[...document.querySelectorAll("a,button,div,span")].filter(e=>e.textContent.trim()==="Tools");
+if(!els.length)return;
+let el=els[els.length-1],item=el.closest("a,button")||el.parentElement,nav=item.parentElement;
+let clone=item.cloneNode(true);
+clone.innerHTML=clone.innerHTML.replace("Tools","Posts").replace("🛠","📝").replace("🔧","📝").replace("⚙️","📝");
+clone.removeAttribute("href");clone.removeAttribute("id");
+clone.onclick=e=>{e.preventDefault();dkcOpenFeed()};
+nav.appendChild(clone);
+},500);
+</script>
