@@ -509,3 +509,39 @@ if(p.photo)$("dkcPhoto").src=p.photo;
 msg(u.emailVerified?"✅ Email verified":"⚠️ Email not verified yet");}
 });
 </script>
+<style>
+#dkcPostBtn{position:fixed;right:12px;bottom:92px;z-index:999;background:#fff;color:#000;border:3px solid #e50914;border-radius:25px;padding:11px 16px;font-weight:bold}
+#dkcFeed{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.95);display:none;overflow:auto;padding:16px}
+.dkcFeedBox{max-width:520px;margin:auto;color:#fff;font-family:Arial}
+.dkcFeedBox h2{text-align:center}.dkcFeedBox h2 span{color:#e50914}
+.dkcFeedBox textarea,.dkcFeedBox input{width:100%;box-sizing:border-box;margin:6px 0;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:#fff}
+.dkcFeedBox button{padding:12px 16px;margin:5px 3px;border:0;border-radius:10px;background:#e50914;color:#fff;font-weight:bold}
+.dkcPost{background:#151515;border:1px solid #333;border-radius:16px;padding:15px;margin:14px 0}
+.dkcPost img{width:100%;border-radius:12px;margin-top:10px}
+.dkcPost small{color:#aaa}.dkcPost .white{background:#fff;color:#000}
+</style>
+<button id="dkcPostBtn" onclick="dkcOpenFeed()">📝 Posts</button>
+<div id="dkcFeed"><div class="dkcFeedBox">
+<h2>DKC <span>FEED</span></h2>
+<p id="dkcFeedMsg" style="text-align:center;color:#ffcc00"></p>
+<textarea id="dkcPostText" placeholder="What's happening, Dan?"></textarea>
+<input id="dkcPostImg" placeholder="Photo link (optional)">
+<button onclick="dkcCreatePost()">Post</button>
+<button class="white" style="background:#fff;color:#000" onclick="document.getElementById('dkcFeed').style.display='none'">✕ Close</button>
+<div id="dkcPosts">Loading posts...</div>
+</div></div>
+<script>
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function dkcOpenFeed(){document.getElementById("dkcFeed").style.display="block"}
+async function dkcCreatePost(){
+let u=dkcA.currentUser,msg=document.getElementById("dkcFeedMsg");
+if(!u){msg.textContent="⚠️ Login first with Profile button";return}
+let text=document.getElementById("dkcPostText").value.trim();
+if(!text){msg.textContent="⚠️ Write something first";return}
+let p=await dkcDb.collection("users").doc(u.uid).get();
+await dkcDb.collection("posts").add({uid:u.uid,username:(p.exists&&p.data().username)||"Dan",text:text,image:document.getElementById("dkcPostImg").value.trim(),likes:0,created:Date.now()});
+document.getElementById("dkcPostText").value="";document.getElementById("dkcPostImg").value="";
+msg.textContent="✅ Posted!";}
+async function dkcLike(id){await dkcDb.collection("posts").doc(id).update({likes:firebase.firestore.FieldValue.increment(1)})}
+async function dkcDeletePost(id){if(confirm("Delete this post?"))await dkcDb.collection("posts").doc(id).delete()}
+dkcDb.collection("posts").order
