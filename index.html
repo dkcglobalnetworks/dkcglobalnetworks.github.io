@@ -380,3 +380,16 @@ d.querySelector("div").append(t);
 cmtList2.appendChild(d);cmtTxt2.value="";
 };
 </script>
+<style>
+.dlBar{position:relative!important;z-index:9999!important;pointer-events:auto!important;background:#000!important}
+.dlBar button{position:relative!important;z-index:10000!important;pointer-events:auto!important;touch-action:manipulation}
+</style>
+<script>
+setInterval(()=>{
+document.querySelectorAll(".dlBar:not(.moved)").forEach(bar=>{
+bar.classList.add("moved");
+let p=bar.parentElement;
+if(p&&p.parentElement)p.after(bar);
+});
+},500);
+</script>
