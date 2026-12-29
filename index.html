@@ -493,3 +493,14 @@ box.querySelector("input").value="";
 <style>
 .myBar,.myBox,.dlBar,.deadBar{display:none!important}
 </style>
+<style>
+.dlBar{display:flex!important;position:relative!important;z-index:9999!important;pointer-events:auto!important}
+</style>
+<script>
+setInterval(()=>{
+document.querySelectorAll(".dlBar").forEach(b=>{
+b.classList.add("moved");
+if(!b.querySelector("button"))b.style.display="none";
+});
+},50);
+</script>
