@@ -256,3 +256,25 @@ x.style.display="none";
 }
 });
 </script>
+<style>
+.dlBtn{background:#f5b301!important;color:#000!important;border:0!important;border-radius:20px!important;padding:9px 14px!important;font-weight:900!important}
+</style>
+<script>
+document.querySelectorAll("p,div,small").forEach(x=>{
+if(x.children.length==0&&x.textContent.includes("Tap video to play"))x.style.display="none";
+if(x.children.length==0&&x.textContent.trim()=="Music • HD")x.textContent="Music • HD • 12K views • 2 hours ago";
+});
+document.querySelectorAll("button").forEach(b=>{
+if(b.textContent.includes("Subscribe")&&!b.parentElement.querySelector(".dlBtn")){
+let d=document.createElement("button");
+d.className="dlBtn";d.textContent="⬇️ Download";
+d.onclick=()=>{
+let v=b.closest("div").parentElement.querySelector("video")||document.querySelector("video");
+let a=document.createElement("a");
+a.href=v.currentSrc||v.src;a.download="DKC-Video.mp4";a.target="_blank";
+document.body.appendChild(a);a.click();a.remove();
+};
+b.after(d);
+}
+});
+</script>
