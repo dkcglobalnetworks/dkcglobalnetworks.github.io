@@ -607,3 +607,23 @@ clone.onclick=e=>{e.preventDefault();dkcOpenFeed()};
 nav.appendChild(clone);
 },500);
 </script>
+<script>
+setTimeout(()=>{
+let els=[...document.querySelectorAll("a,button,div,span")]
+.filter(e=>e.textContent.includes("Tools")&&e.textContent.trim().length<15)
+.sort((a,b)=>a.textContent.length-b.textContent.length);
+if(!els.length)return;
+let el=els[0],item=el.closest("a,button")||el;
+while(item.parentElement&&item.parentElement.children.length<3)item=item.parentElement;
+let nav=item.parentElement;
+if(nav.textContent.includes("Posts"))return;
+let clone=item.cloneNode(true);
+clone.innerHTML=clone.innerHTML.replace("Tools","Posts").replace("⚡","📝");
+clone.removeAttribute("href");clone.removeAttribute("id");
+clone.onclick=e=>{e.preventDefault();dkcOpenFeed()};
+nav.style.overflowX="auto";
+[...nav.children].forEach(c=>c.style.flexShrink="0");
+clone.style.flexShrink="0";
+nav.appendChild(clone);
+},800);
+</script>
