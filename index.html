@@ -357,3 +357,26 @@ document.getElementById("comments").style.display="block";
 });
 },800);
 </script>
+<div id="cmtPanel" style="display:none;position:fixed;left:0;right:0;bottom:0;top:20%;z-index:10000;background:#0b0b0b;border-radius:22px 22px 0 0;padding:18px 14px;overflow:auto">
+<button id="cmtClose" style="float:right;background:#222;color:#fff;border:0;border-radius:18px;padding:9px 13px;font-weight:900">✕ Close</button>
+<h3 id="cmtTitle">💬 Comments</h3>
+<div class="cmt"><i>👑</i><div><b>Daniel Kinga</b> <small>• 1h</small><br>Welcome to DKC Global CNTR 🔥</div></div>
+<div id="cmtList2"></div>
+<div id="cmtBox"><input id="cmtTxt2" placeholder="Add a comment..."><button id="cmtBtn2">Post</button></div>
+</div>
+<script>
+document.addEventListener("click",e=>{
+let b=e.target.closest(".cmtPost");
+if(!b)return;
+e.preventDefault();e.stopPropagation();
+cmtPanel.style.display="block";
+},true);
+cmtClose.onclick=()=>cmtPanel.style.display="none";
+cmtBtn2.onclick=()=>{
+let t=cmtTxt2.value.trim();if(!t)return;
+let d=document.createElement("div");d.className="cmt";
+d.innerHTML=`<i>👑</i><div><b>Daniel</b> <small>• now</small><br></div>`;
+d.querySelector("div").append(t);
+cmtList2.appendChild(d);cmtTxt2.value="";
+};
+</script>
