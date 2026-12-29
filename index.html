@@ -674,3 +674,6 @@ setInterval(dkcEnhance,1000);
 <script>
 window.esc=function(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
 </script>
+<script>
+setInterval(function(){let seen=false;document.querySelectorAll('div').forEach(function(d){if(d.children.length)return;let t=d.innerText.trim();if(t==='Dan:')d.style.display='none';if(t==='Dan: 👋 Hi'){if(seen)d.style.display='none';seen=true;}});},500);
+</script>
