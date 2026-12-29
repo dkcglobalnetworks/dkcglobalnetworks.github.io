@@ -503,4 +503,17 @@ b.classList.add("moved");
 if(!b.querySelector("button"))b.style.display="none";
 });
 },50);
+</script><script>
+setTimeout(()=>{
+for(let i=1;i<10000;i++)clearInterval(i);
+let seen=new Set();
+document.querySelectorAll(".dlBar").forEach(b=>{
+if(!b.querySelector("button")){b.remove();return;}
+let t=b.textContent;
+if(seen.has(t)&&b.previousElementSibling&&b.previousElementSibling.classList.contains("dlBar"))b.remove();
+else seen.add(t);
+b.style.display="flex";
+});
+document.querySelectorAll(".myBar,.myBox").forEach(x=>x.remove());
+},2500);
 </script>
