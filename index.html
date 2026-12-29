@@ -133,3 +133,11 @@ im.replaceWith(v);}
 });
 }
 </script>
+<script>
+document.querySelectorAll("video").forEach(v=>{
+v.removeAttribute("poster");
+v.src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4";
+v.controls=true;v.playsInline=true;v.muted=true;v.load();
+v.onclick=()=>{v.muted=false;v.paused?v.play():v.pause()};
+});
+</script>
