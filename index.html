@@ -245,3 +245,14 @@ if(x.querySelector("video"))x.style.display=x.textContent.toLowerCase().includes
 });
 };
 </script>
+<style>
+.status{display:none!important}
+</style>
+<script>
+document.querySelectorAll("div,nav,section").forEach(x=>{
+let t=x.textContent.trim();
+if(t.startsWith("Home")&&t.includes("Subs")&&t.includes("Podcasts")&&t.includes("More")&&x.children.length>4&&x.children.length<12){
+x.style.display="none";
+}
+});
+</script>
