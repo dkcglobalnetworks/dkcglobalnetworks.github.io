@@ -627,3 +627,42 @@ clone.style.flexShrink="0";
 nav.appendChild(clone);
 },800);
 </script>
+<script>
+async function dkcEnhance(){
+document.querySelectorAll('.dkcPost:not([data-x])').forEach(async el=>{
+el.dataset.x=1;
+let b=el.querySelector('button[onclick*="dkcLike"]');if(!b)return;
+let id=(b.getAttribute('onclick').match(/'([^']+)'/)||[])[1];if(!id)return;
+let pd=await dkcDb.collection('posts').doc(id).get();if(!pd.exists)return;
+let p=pd.data();
+let ud=await dkcDb.collection('users').doc(p.uid).get();
+let up=ud.exists?ud.data():{};
+let head=document.createElement('div');
+head.innerHTML=(up.photo?'<img src="'+esc(up.photo)+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px">':'👤 ')+'<button onclick="dkcFollow(\''+p.uid+'\',this)">➕ Follow</button>';
+if(dkcA.currentUser&&dkcA.currentUser.uid===p.uid)head.querySelector('button').remove();
+el.prepend(head);
+let c=document.createElement('div');
+c.innerHTML='<div id="cm-'+id+'"></div><input id="ci-'+id+'" placeholder="Write comment..." style="width:65%"><button onclick="dkcComment(\''+id+'\')">💬 Send</button>';
+el.appendChild(c);
+dkcDb.collection('posts').doc(id).collection('comments').orderBy('time').onSnapshot(s=>{
+let e=document.getElementById('cm-'+id);
+if(e)e.innerHTML=s.docs.map(d=>{let x=d.data();return '<p><b>'+esc(x.username)+'</b>: '+esc(x.text)+'</p>'}).join('');
+});
+});
+}
+async function dkcComment(id){
+let u=dkcA.currentUser;if(!u)return alert('Login first');
+let i=document.getElementById('ci-'+id);if(!i.value.trim())return;
+let n=await dkcDb.collection('users').doc(u.uid).get();
+await dkcDb.collection('posts').doc(id).collection('comments').add({uid:u.uid,username:n.exists?n.data().username:'User',text:i.value.trim(),time:Date.now()});
+i.value='';
+}
+async function dkcFollow(uid,btn){
+let u=dkcA.currentUser;if(!u)return alert('Login first');
+let r=dkcDb.collection('users').doc(u.uid).collection('following').doc(uid);
+let d=await r.get();
+if(d.exists){await r.delete();btn.textContent='➕ Follow';}
+else{await r.set({time:Date.now()});btn.textContent='✅ Following';}
+}
+setInterval(dkcEnhance,1000);
+                                                                 </script>
