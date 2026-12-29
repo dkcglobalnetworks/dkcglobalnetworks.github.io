@@ -409,3 +409,25 @@ if(prev&&prev.classList.contains("dlBar")&&bar.style.display!="none")bar.remove(
 });
 },300);
 </script>
+<script>
+setInterval(()=>{
+let vids=[...document.querySelectorAll("video")];
+vids.forEach(v=>{
+let card=v.parentElement;
+if(card&&!card.querySelector(".dlBar")){
+let h=document.createElement("span");
+h.className="dlBar moved";h.style.display="none";
+card.appendChild(h);
+}
+});
+let seen=new Set();
+document.querySelectorAll(".dlBar").forEach(bar=>{
+if(bar.style.display=="none"||!bar.querySelector("button"))return;
+let idx=-1;
+vids.forEach((v,i)=>{
+if(v.compareDocumentPosition(bar)&Node.DOCUMENT_POSITION_FOLLOWING)idx=i;
+});
+if(seen.has(idx))bar.remove();else seen.add(idx);
+});
+},300);
+</script>
