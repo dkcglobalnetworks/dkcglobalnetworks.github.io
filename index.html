@@ -167,3 +167,32 @@ d.innerHTML=`<h2>Good Morning, Daniel 👋</h2>
 let s=document.querySelector(".status")||document.querySelector("header");
 s.after(d);
 </script>
+<style>
+#sideBtn{background:none;border:0;color:#fff;font-size:24px;margin-right:2px}
+#side{position:fixed;inset:0 auto 0 0;width:78%;max-width:300px;background:#071426;z-index:9999;transform:translateX(-105%);transition:.25s;overflow-y:auto;padding:16px 12px;border-right:1px solid #1e3a5f}
+#side.open{transform:none}
+#side h3{color:#8aa0bd;font-size:12px;letter-spacing:1px;margin:18px 8px 8px}
+#side a{display:flex;gap:12px;color:#fff;text-decoration:none;padding:11px 10px;border-radius:10px;font-size:16px}
+#side a:active,#side a.on{background:#f5b301;color:#000;font-weight:800}
+#shade{position:fixed;inset:0;background:#000a;z-index:9998;display:none}
+</style>
+<div id="shade" onclick="side.classList.remove('open');this.style.display='none'"></div>
+<nav id="side">
+<b style="font-size:19px">👑 DKC GLOBAL <span style="color:#f5b301">CNTR</span></b>
+<div style="height:14px"></div>
+<a class="on">🏠 Home</a><a>▶️ Shorts</a><a>📺 Subscriptions</a>
+<h3>YOU</h3>
+<a>📚 Library</a><a>🕘 History</a><a>🎵 Playlists</a><a>⏰ Watch Later</a><a>❤️ Liked Videos</a>
+<h3>SUBSCRIPTIONS</h3>
+<a>👑 Daniel Kinga</a><a>🎵 DKC Music</a><a>📰 DKC News</a><a>⚽ DKC Sports</a>
+<h3>EXPLORE</h3>
+<a>🔥 Trending</a><a>🎵 Music</a><a>🎮 Gaming</a><a>📰 News</a><a>⚽ Sports</a>
+<h3></h3>
+<a>⚙️ Settings</a><a>❓ Help</a>
+</nav>
+<script>
+let b=document.createElement("button");b.id="sideBtn";b.textContent="☰";
+b.onclick=()=>{side.classList.add("open");shade.style.display="block"};
+document.querySelector("header").prepend(b);
+document.querySelectorAll("#side a").forEach(a=>a.onclick=()=>{side.classList.remove("open");shade.style.display="none";alert(a.textContent.trim())});
+</script>
