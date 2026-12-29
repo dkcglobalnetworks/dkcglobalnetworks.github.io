@@ -115,3 +115,21 @@ header{gap:7px!important;padding:10px 10px 8px!important}
 .actions{gap:13px!important;font-size:11px!important}
 nav div{font-size:12px!important;min-width:42px!important}
 </style></body></html>
+<script>
+let vids=[
+"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"];
+document.querySelectorAll("video").forEach((v,i)=>{
+v.src=vids[i%3];v.controls=true;v.playsInline=true;v.preload="auto";
+v.onclick=()=>v.paused?v.play():v.pause();
+});
+if(!document.querySelector("video")){
+document.querySelectorAll("img").forEach((im,i)=>{
+if(i<3){let v=document.createElement("video");
+v.src=vids[i];v.poster=im.src;v.controls=true;v.playsInline=true;
+v.style.cssText="width:100%;aspect-ratio:16/9;background:#000;display:block";
+im.replaceWith(v);}
+});
+}
+</script>
