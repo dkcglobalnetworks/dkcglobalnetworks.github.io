@@ -442,3 +442,70 @@ rec.start();await v.play();draw();
 v.onended=()=>{if(rec.state!="inactive")rec.stop();};
 },true);
             </script>
+<style>
+#dkcAuthBtn{position:fixed;top:12px;right:12px;z-index:999;background:#e50914;color:#fff;border:2px solid #fff;border-radius:25px;padding:9px 16px;font-weight:bold}
+#dkcAuth{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.dkcBox{background:#111;color:#fff;border:2px solid #e50914;border-radius:18px;padding:22px;width:100%;max-width:400px;max-height:92vh;overflow:auto;font-family:Arial}
+.dkcBox h2{text-align:center;margin:0}.dkcBox h2 span{color:#e50914}
+.dkcBox input,.dkcBox select,.dkcBox textarea{width:100%;box-sizing:border-box;margin:7px 0;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:#fff}
+.dkcBox button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;background:#e50914;color:#fff;font-weight:bold;font-size:16px}
+.dkcBox .white{background:#fff;color:#000}.dkcBox .link{background:none;color:#fff;text-decoration:underline;font-size:14px}
+#dkcMsg{text-align:center;color:#ffcc00;min-height:20px}
+#dkcPhoto{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:10px auto;border:3px solid #e50914}
+</style>
+<button id="dkcAuthBtn" onclick="dkcOpen()">👤 Login</button>
+<div id="dkcAuth"><div class="dkcBox">
+<h2>DKC <span>GLOBAL</span></h2><p id="dkcMsg"></p>
+<div id="dkcForm">
+<input id="dkcName" placeholder="Username (register only)">
+<input id="dkcEmail" type="email" placeholder="Email">
+<input id="dkcPass" type="password" placeholder="Password (6+ characters)">
+<input id="dkcCountry" placeholder="Country (register only)">
+<select id="dkcLang"><option>English</option><option>Swahili</option><option>Arabic</option><option>French</option><option>Spanish</option></select>
+<button onclick="dkcRegister()">Create Free Account</button>
+<button class="white" onclick="dkcLogin()">Login</button>
+<button class="link" onclick="dkcReset()">Forgot password?</button>
+</div>
+<div id="dkcProfile" style="display:none">
+<img id="dkcPhoto" src="https://via.placeholder.com/90">
+<input id="dkcPName" placeholder="Username">
+<input id="dkcPPhoto" placeholder="Profile photo link (optional)">
+<textarea id="dkcPBio" placeholder="Bio"></textarea>
+<input id="dkcPCountry" placeholder="Country">
+<select id="dkcPLang"><option>English</option><option>Swahili</option><option>Arabic</option><option>French</option><option>Spanish</option></select>
+<label><input type="checkbox" id="dkcPrivate" style="width:auto"> Private account</label>
+<button onclick="dkcSave()">Save Profile</button>
+<button class="white" onclick="dkcVerify()">Send Verification Email</button>
+<button onclick="dkcLogout()">Logout</button>
+</div>
+<button class="link" onclick="dkcClose()">✕ Close</button>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDzn1oYziHeN-4kkTjmoJCZqNbgTiwFwa8",authDomain:"dkc-global.firebaseapp.com",projectId:"dkc-global",storageBucket:"dkc-global.firebasestorage.app",messagingSenderId:"122744000738",appId:"1:122744000738:web:3def293756978efd28cebb"});
+const dkcA=firebase.auth(),dkcDb=firebase.firestore(),$=id=>document.getElementById(id);
+const msg=t=>$("dkcMsg").textContent=t;
+function dkcOpen(){$("dkcAuth").style.display="flex"}
+function dkcClose(){$("dkcAuth").style.display="none"}
+async function dkcRegister(){try{let u=await dkcA.createUserWithEmailAndPassword($("dkcEmail").value.trim(),$("dkcPass").value);
+await dkcDb.collection("users").doc(u.user.uid).set({username:$("dkcName").value.trim(),email:u.user.email,country:$("dkcCountry").value.trim(),language:$("dkcLang").value,bio:"",photo:"",private:false,created:Date.now()});
+await u.user.sendEmailVerification();msg("✅ Account created. Check email to verify.");}catch(e){msg(e.message)}}
+async function dkcLogin(){try{await dkcA.signInWithEmailAndPassword($("dkcEmail").value.trim(),$("dkcPass").value);msg("✅ Logged in");}catch(e){msg(e.message)}}
+async function dkcReset(){try{await dkcA.sendPasswordResetEmail($("dkcEmail").value.trim());msg("✅ Password reset email sent");}catch(e){msg(e.message)}}
+async function dkcVerify(){try{await dkcA.currentUser.sendEmailVerification();msg("✅ Verification email sent");}catch(e){msg(e.message)}}
+async function dkcSave(){let u=dkcA.currentUser;await dkcDb.collection("users").doc(u.uid).set({username:$("dkcPName").value,photo:$("dkcPPhoto").value,bio:$("dkcPBio").value,country:$("dkcPCountry").value,language:$("dkcPLang").value,private:$("dkcPrivate").checked,email:u.email},{merge:true});msg("✅ Profile saved");}
+async function dkcLogout(){await dkcA.signOut();msg("Logged out");}
+dkcA.onAuthStateChanged(async u=>{
+$("dkcForm").style.display=u?"none":"block";
+$("dkcProfile").style.display=u?"block":"none";
+$("dkcAuthBtn").textContent=u?"👤 Profile":"👤 Login";
+if(u){let d=await dkcDb.collection("users").doc(u.uid).get();let p=d.exists?d.data():{};
+$("dkcPName").value=p.username||"";$("dkcPPhoto").value=p.photo||"";
+$("dkcPBio").value=p.bio||"";$("dkcPCountry").value=p.country||"";
+$("dkcPLang").value=p.language||"English";$("dkcPrivate").checked=!!p.private;
+if(p.photo)$("dkcPhoto").src=p.photo;
+msg(u.emailVerified?"✅ Email verified":"⚠️ Email not verified yet");}
+});
+</script>
