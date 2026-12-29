@@ -99,4 +99,19 @@ let revs=JSON.parse(localStorage.getItem('dkcRev')||'[]');
 function showRev(){revList.innerHTML=revs.map(r=>'⭐⭐⭐⭐⭐ <b>'+r.n+'</b><br>'+r.t+'<hr>').join('')||'No reviews yet'}showRev();
 function addRev(){if(revN.value&&revT.value){revs.unshift({n:revN.value,t:revT.value});localStorage.setItem('dkcRev',JSON.stringify(revs));revT.value='';showRev();toast('⭐ Review posted')}}
 ["Dashboard Overview","User Management","Security Monitoring","AI Management","Content Moderation","Support Management","Financial Management","Audit Logs","System Configuration"].forEach((s,i)=>{let b=document.createElement('button');b.className='btn';b.textContent=(i+1)+'. '+s;b.onclick=()=>adminView.innerHTML='<b>'+s+'</b><br>Role: '+adminRole.value+'<br>Status: Ready';adminGrid.appendChild(b)});
-</script></body></html>
+</script> <style>
+*{max-width:100%}
+header{gap:7px!important;padding:10px 10px 8px!important}
+.logoImg{width:36px!important;height:36px!important;font-size:8px!important}
+.logo{font-size:17px!important}.cntr{font-size:17px!important}
+.icons{gap:12px!important}.icons svg{width:26px!important;height:26px!important}
+.badge{font-size:13px!important;top:-8px!important;right:-9px!important}
+.menu{gap:4px!important;padding:8px 10px 10px!important;overflow-x:auto!important;scrollbar-width:none}
+.menu div{font-size:14px!important}
+.status{font-size:13px!important;padding:10px 12px!important}
+.chip{font-size:13px!important;padding:6px 13px!important}
+.title{font-size:16px!important}.meta{font-size:13px!important}.desc{font-size:13px!important}
+.avatar{width:38px!important;height:38px!important}
+.actions{gap:13px!important;font-size:11px!important}
+nav div{font-size:12px!important;min-width:42px!important}
+</style></body></html>
