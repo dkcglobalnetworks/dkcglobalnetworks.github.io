@@ -454,3 +454,10 @@ card.appendChild(h);
 });
 },300);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll(".dlBar").forEach(b=>{
+if(!b.querySelector("button"))b.className="deadBar";
+});
+},50);
+</script>
