@@ -300,3 +300,37 @@ document.body.appendChild(a);a.click();a.remove();
 });
 },1000);
 </script>
+<style>
+#comments{padding:16px 12px 110px;background:#000}
+#comments h3{margin:0 0 12px}
+.cmt{display:flex;gap:10px;margin:14px 0}
+.cmt i{width:38px;height:38px;border-radius:50%;background:#123;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.cmt small{color:#999}
+#cmtBox{display:flex;gap:8px;margin-top:16px}
+#cmtBox input{flex:1;background:#161616;border:1px solid #333;color:#fff;border-radius:20px;padding:11px 14px}
+#cmtBox button{background:#f5b301;border:0;border-radius:20px;padding:11px 15px;font-weight:900}
+</style>
+<section id="comments">
+<h3>💬 Comments</h3>
+<div id="cmtList">
+<div class="cmt"><i>👑</i><div><b>Daniel Kinga</b> <small>• 1h</small><br>Welcome to DKC Global CNTR 🔥</div></div>
+<div class="cmt"><i>🎵</i><div><b>DKC Music</b> <small>• 32m</small><br>New videos coming soon!</div></div>
+</div>
+<div id="cmtBox"><input id="cmtTxt" placeholder="Add a comment..."><button id="cmtBtn">Post</button></div>
+</section>
+<script>
+let saved=JSON.parse(localStorage.getItem("dkcComments")||"[]");
+saved.forEach(t=>addCmt(t));
+function addCmt(t){
+let d=document.createElement("div");d.className="cmt";
+d.innerHTML=`<i>👑</i><div><b>Daniel</b> <small>• now</small><br></div>`;
+d.querySelector("div").append(t);
+cmtList.appendChild(d);
+}
+cmtBtn.onclick=()=>{
+let t=cmtTxt.value.trim();if(!t)return;
+addCmt(t);saved.push(t);
+localStorage.setItem("dkcComments",JSON.stringify(saved));
+cmtTxt.value="";
+};
+</script>
