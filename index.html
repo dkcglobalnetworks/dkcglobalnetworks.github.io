@@ -431,3 +431,26 @@ if(seen.has(idx))bar.remove();else seen.add(idx);
 });
 },300);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll(".dlBar").forEach(b=>{
+if(!b.querySelector("button"))b.remove();
+});
+let vids=[...document.querySelectorAll("video")];
+let seen=new Set();
+document.querySelectorAll(".dlBar").forEach(bar=>{
+let idx=-1;
+vids.forEach((v,i)=>{
+if(v.compareDocumentPosition(bar)&Node.DOCUMENT_POSITION_FOLLOWING)idx=i;
+});
+if(idx<0||seen.has(idx)){bar.remove();return;}
+seen.add(idx);
+let card=vids[idx].parentElement;
+if(card&&!card.querySelector(".dlBar")){
+let h=document.createElement("span");
+h.className="dlBar moved";h.style.display="none";
+card.appendChild(h);
+}
+});
+},300);
+</script>
