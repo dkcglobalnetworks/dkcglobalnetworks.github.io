@@ -230,3 +230,18 @@ b.classList.add("active");
 .chips .chip{color:#fff!important;background:#1a1a1a!important;border:1px solid #444!important;border-radius:10px!important;padding:9px 16px!important;font-weight:700}
 .chips .chip.active{color:#000!important;background:#f5b301!important;border-color:#f5b301!important}
 </style>
+<style>
+#searchBox{padding:10px 12px;background:#000}
+#searchBox input{width:100%;box-sizing:border-box;background:#161616;border:1px solid #333;color:#fff;border-radius:24px;padding:12px 16px;font-size:15px}
+</style>
+<script>
+let sb=document.createElement("div");sb.id="searchBox";
+sb.innerHTML=`<input id="q" placeholder="🔍 Search DKC Global...">`;
+document.querySelector("header").after(sb);
+document.getElementById("q").oninput=e=>{
+let t=e.target.value.toLowerCase();
+document.querySelectorAll("main .card,main article,main>div").forEach(x=>{
+if(x.querySelector("video"))x.style.display=x.textContent.toLowerCase().includes(t)?"":"none";
+});
+};
+</script>
