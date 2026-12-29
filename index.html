@@ -461,3 +461,32 @@ if(!b.querySelector("button"))b.className="deadBar";
 });
 },50);
 </script>
+<style>
+.myBar{display:flex;gap:10px;padding:10px;background:#000;position:relative;z-index:9999}
+.myBar button{flex:1;padding:12px;border-radius:10px;border:0;background:#222;color:#fff;font-weight:bold}
+.myBox{padding:10px;background:#111;color:#fff}
+.myBox input{width:75%;padding:10px;border-radius:8px;border:0}
+.myBox button{padding:10px;border-radius:8px;border:0;background:#f5c518;font-weight:bold}
+</style>
+<script>
+setInterval(()=>{
+document.querySelectorAll("video").forEach(v=>{
+if(v.dataset.myBar)return;v.dataset.myBar=1;
+let bar=document.createElement("div");bar.className="myBar";
+bar.innerHTML="<button>⬇ Download</button><button>💬 Comments</button>";
+let box=document.createElement("div");box.className="myBox";box.style.display="none";
+let key="c_"+(v.currentSrc||v.src);
+let list=JSON.parse(localStorage.getItem(key)||"[]");
+box.innerHTML="<div>"+list.map(x=>"💬 "+x).join("<br>")+"</div><br><input placeholder='Write comment'><button>Post</button>";
+let card=v.parentElement;card.after(box);card.after(bar);
+bar.children[0].onclick=()=>window.open(v.currentSrc||v.src);
+bar.children[1].onclick=()=>box.style.display=box.style.display=="none"?"block":"none";
+box.querySelector("button").onclick=()=>{
+let t=box.querySelector("input").value.trim();if(!t)return;
+list.push(t);localStorage.setItem(key,JSON.stringify(list));
+box.querySelector("div").innerHTML=list.map(x=>"💬 "+x).join("<br>");
+box.querySelector("input").value="";
+};
+});
+},500);
+</script>
