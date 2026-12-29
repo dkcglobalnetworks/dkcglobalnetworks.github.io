@@ -380,3 +380,21 @@ d.querySelector("div").append(t);
 cmtList2.appendChild(d);cmtTxt2.value="";
 };
 </script>
+<style>
+.dkcMark{transition:all .5s}
+</style>
+<script>
+setInterval(()=>{
+document.querySelectorAll(".dkcMark").forEach(m=>{
+let v=m.parentElement.querySelector("video");
+if(!v||!v.duration)return;
+if(v.currentTime>=v.duration/2){
+m.style.top="auto";m.style.left="auto";
+m.style.bottom="12px";m.style.right="12px";
+}else{
+m.style.bottom="auto";m.style.right="auto";
+m.style.top="12px";m.style.left="12px";
+}
+});
+},500);
+</script>
