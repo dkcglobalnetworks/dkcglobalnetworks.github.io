@@ -1,248 +1,221 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>DKC GLOBAL™</title>
+<title>DKC GLOBAL</title>
 <style>
 *{box-sizing:border-box;border:0!important;outline:0!important}
-body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;padding-bottom:64px}
-header{position:sticky;top:0;z-index:60;padding:14px;display:flex;justify-content:space-between;background:#000}
-.logo{font-weight:bold;font-size:19px;background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tabs{display:flex;gap:10px;overflow:auto;padding:10px;white-space:nowrap;background:#000}
-.tabs span{padding:8px 14px;border-radius:22px;background:#111}
-.tabs b{padding:8px 14px;border-radius:22px;background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055)}
-.chip{display:inline-block;padding:8px 14px;margin:4px;border-radius:22px;background:linear-gradient(90deg,#00b0ff,#7c4dff);font-weight:bold;font-size:14px}
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;padding-bottom:70px}
+header{position:sticky;top:0;z-index:60;padding:14px;display:flex;justify-content:space-between;align-items:center;background:#000}
+.logo{font-weight:bold;font-size:20px;letter-spacing:1px}.logo span{color:#e50914}
+.topIcons span{margin-left:16px;font-size:18px}
+.tabs{display:flex;gap:22px;overflow:auto;padding:10px 14px;white-space:nowrap;background:#000}
+.tabs span{opacity:.75}.tabs b{color:#fff;border-bottom:3px solid #e50914;padding-bottom:4px}
+.stories{display:flex;gap:14px;overflow:auto;padding:12px 14px;background:#000}
+.story{text-align:center;font-size:12px;min-width:64px}
+.story div{width:60px;height:60px;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:22px;margin:auto}
+.story.live div{box-shadow:0 0 0 3px #e50914}
+.chip{display:inline-block;padding:8px 14px;margin:4px;border-radius:22px;background:#e50914;color:#fff;font-weight:bold;font-size:14px}
+.chipDark{background:#1a1a1a}
 .card{margin:0;padding:14px;background:#000}
-.btn{display:block;width:100%;margin:9px 0;padding:14px;border-radius:18px;background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055);color:#fff;font-weight:bold;text-align:left;font-size:15px}
-.btnWhite{background:#fff;color:#000;text-align:center}
-input,select{width:100%;margin:7px 0;padding:14px;border-radius:18px;background:#111;color:#fff;font-size:15px}
-nav{position:fixed;bottom:0;left:0;right:0;height:58px;display:flex;justify-content:space-around;align-items:center;font-size:13px;z-index:70;background:#000}
-#panel{position:fixed;inset:0;bottom:58px;background:#000;z-index:90;display:none;overflow:auto}
+.btn{display:block;width:100%;margin:9px 0;padding:14px;border-radius:14px;background:#e50914;color:#fff;font-weight:bold;text-align:left;font-size:15px}
+.btnDark{background:#1a1a1a}.btnWhite{background:#fff;color:#000;text-align:center}
+input,select,textarea{width:100%;margin:7px 0;padding:14px;border-radius:14px;background:#1a1a1a;color:#fff;font-size:15px;font-family:Arial}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;display:flex;justify-content:space-around;align-items:center;font-size:11px;z-index:70;background:#000;text-align:center}
+nav div{flex:1}nav .active{color:#e50914;font-weight:bold}
+.createBtn{width:52px;height:38px;margin:auto;border-radius:12px;background:#e50914;color:#fff;font-size:26px;line-height:38px;font-weight:bold}
+#panel{position:fixed;inset:0;bottom:64px;background:#000;z-index:90;display:none;overflow:auto}
 #panelInner{padding:14px}
 #login{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;justify-content:center;padding:24px;background:#000;overflow:auto}
-#login h1{font-size:38px;background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent}
+#login h1{font-size:38px}.red{color:#e50914}
 h2{font-size:20px;margin:16px 0}h3{font-size:18px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid div{padding:20px 12px;border-radius:20px;background:#0a0a0a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid div{padding:20px 12px;border-radius:16px;background:#1a1a1a}
 .row{display:flex;justify-content:space-between;align-items:center;padding:16px 8px}
 .item{padding:17px 8px}.item small{display:block;font-size:12px;opacity:.8}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:22px;z-index:500}
-#indicator{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.88)}
-#indicator div{background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055);padding:26px 32px;border-radius:22px}
-.warn{position:fixed;top:58px;left:10px;right:10px;background:#ffb300;color:#000;padding:12px;border-radius:16px;z-index:500;display:none}
-#keyboard{position:fixed;left:0;right:0;bottom:58px;background:#000;z-index:250;display:none;padding:8px;text-align:center}
-#keyboard span{display:inline-block;width:9%;padding:12px 0}
+#indicator{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.9)}
+#indicator div{background:#e50914;padding:26px 32px;border-radius:18px}
+.warn{position:fixed;top:58px;left:10px;right:10px;background:#fff;color:#000;padding:12px;border-radius:14px;z-index:500;display:none}
 small{font-size:12px;color:#bbb}
 .post{margin:0;padding:0;background:#000}.postInfo{padding:16px 16px 8px}.postActions{padding:8px 12px 22px}
-/* CLEAN BRIGHT VIDEO */
-video.homeVid{width:100%;display:block;background:#000;max-height:580px;object-fit:cover;filter:brightness(1.18) contrast(1.06) saturate(1.18) sharpness(1)}
-audio{width:100%}img.preview{width:100%;border-radius:18px;display:none}
-.backBtn{display:inline-block;padding:9px 16px;border-radius:22px;background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055);margin:10px;font-weight:bold}
-.hero{padding:22px 16px;background:#000}
-.hero h2{font-size:28px;background:linear-gradient(90deg,#00b0ff,#7c4dff,#ff0055,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent}
-.liveBadge{display:inline-block;padding:4px 10px;border-radius:14px;background:#ff0055;font-weight:bold;font-size:12px}
+video.homeVid{width:100%;display:block;background:#000;max-height:580px;object-fit:cover;filter:brightness(1.16) contrast(1.05) saturate(1.15)}
+video.fullVid{width:100%;height:72vh;display:block;background:#000;object-fit:cover;filter:brightness(1.16) contrast(1.05) saturate(1.15)}
+audio{width:100%}img.preview{width:100%;border-radius:16px;display:none}
+.backBtn{display:inline-block;padding:9px 16px;border-radius:22px;background:#e50914;margin:10px;font-weight:bold}
+.hero{padding:18px 16px 4px;background:#000}.liveBadge{display:inline-block;padding:4px 10px;border-radius:12px;background:#e50914;font-weight:bold;font-size:12px}
+.cover{height:130px;background:linear-gradient(135deg,#e50914,#1a1a1a);border-radius:16px}
+.avatar{width:84px;height:84px;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:34px;margin-top:-42px;margin-left:14px}
+@media(min-width:800px){body{max-width:760px;margin:auto}nav{max-width:760px;margin:auto}}
 </style></head><body>
-<div id="login"><h1>DKC GLOBAL™</h1><p id="greetLogin">Welcome</p>
-<div class="tabs"><b onclick="loginType('CEO')">CEO Login</b><span onclick="loginType('Creator')">Creator</span><span onclick="loginType('Business')">Business</span><span onclick="loginType('Public')">Public</span><span onclick="loginType('Kids')">Kids</span><span onclick="loginType('Guest')">Guest</span></div>
-<input id="ln" placeholder="Name / Username"><input id="lphone" placeholder="Phone number"><input type="password" placeholder="Password / PIN">
-<select id="accType"><option>CEO Account</option><option>Creator Account</option><option>Business Account</option><option>Public Account</option><option>Fun Account</option><option>Kids Account</option><option>Adults Account</option></select>
-<label class="btn">Direct Upload Profile Photo<input type="file" accept="image/*" style="display:none" onchange="previewUpload(this,'loginPhoto')"></label>
-<img id="loginPhoto" class="preview">
-<button class="btn" onclick="login()">Login Securely</button>
-<button class="btn" onclick="faceLogin()">Face / Fingerprint Login</button>
-<button class="btn btnWhite" onclick="login('Guest')">Guest Login</button></div>
+<div id="login"><h1>DKC <span class="red">GLOBAL</span></h1><p id="greetLogin">Welcome</p>
+<div class="tabs"><b onclick="loginType('CEO')">CEO</b><span onclick="loginType('Creator')">Creator</span><span onclick="loginType('Business')">Business</span><span onclick="loginType('Public')">Public</span><span onclick="loginType('Kids')">Kids</span></div>
+<input id="ln" placeholder="Username"><input placeholder="Email or international phone"><input type="password" placeholder="Password">
+<select id="country"><option>Kenya</option><option>Qatar</option><option>United States</option><option>United Kingdom</option><option>Nigeria</option><option>South Africa</option><option>India</option><option>Other Country</option></select>
+<label class="btn btnDark">Direct Upload Profile Photo<input type="file" accept="image/*" style="display:none" onchange="previewUpload(this,'loginPhoto')"></label><img id="loginPhoto" class="preview">
+<button class="btn" onclick="login()">Login</button><button class="btn btnWhite" onclick="login('Guest')">Guest</button></div>
 
-<header><span onclick="page('Menu')">☰ Menu</span><div class="logo">DKC GLOBAL™</div>
-<div><span onclick="page('Search')">Search</span> <span onclick="page('More')">More</span> <span onclick="cctr()">CCTR</span></div></header>
+<header><div class="logo">DKC <span>GLOBAL</span></div>
+<div class="topIcons"><span onclick="page('Search')">⌕</span><span onclick="page('Notifications')">🔔</span><span onclick="page('Messages')">✉</span><span onclick="cctr()">CCTR</span></div></header>
 <div id="warn" class="warn"></div><div id="indicator"><div id="indicatorText">Done</div></div>
-<div class="tabs"><b onclick="showHome()">For You</b><span onclick="openReels()">Reels</span><span onclick="page('Live')">● LIVE</span><span onclick="page('More')">More</span><span onclick="page('Privacy')">Privacy</span><span onclick="page('Education')">Education</span><span onclick="page('Bible')">Bible</span><span onclick="page('Health')">Health</span><span onclick="page('Songs')">Songs</span><span onclick="page('POS')">POS</span><span onclick="page('Money')">Money</span><span onclick="page('Groups')">Groups</span><span onclick="page('Kenya')">Kenya</span></div>
-<main id="home"></main><div id="panel"></div><div id="keyboard"></div>
-<nav><div onclick="showHome()">Home</div><div onclick="openReels()">Reels</div><div onclick="page('Create')">Create</div><div onclick="page('Messages')">Messages</div><div onclick="page('More')">More</div><div onclick="page('Profile')">Profile</div></nav>
+<div id="topTabs"></div>
+<main id="home"></main><div id="panel"></div>
+<nav>
+<div id="navHome" class="active" onclick="showHome()">⌂<br>HOME</div>
+<div id="navVideos" onclick="openVideos()">▶<br>VIDEOS</div>
+<div onclick="page('Create')"><div class="createBtn">+</div>CREATE</div>
+<div id="navLive" onclick="page('Live')">●<br>LIVE</div>
+<div id="navProfile" onclick="page('Profile')">◉<br>PROFILE</div>
+</nav>
 <script>
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 var coins=+localStorage.coins||500,volumeLevel=+(localStorage.volume||100);
 var comments=load('com',[]),chats=load('chats',[]),favourites=load('favs',[]),downloads=load('downloads',[]),friends=load('friends',[]),supportMsgs=load('support',[]);
-var alerts=load('alerts',[]),orders=load('orders',[]),historyList=load('historyList',[]),monitor=load('monitor',[]);
+var alerts=load('alerts',[]),orders=load('orders',[]),historyList=load('historyList',[]),monitor=load('monitor',[]),drafts=load('drafts',[]),following=load('following',[]);
 var stats=load('stats',{followers:1200000,views:25000000,likes:8400000,profileViews:3400000});
-var dataSet=load('dataSet',{dataSaver:0,quality:'optimized',autoplay:'mobile_wifi',sounds:1,reshareStories:0,shareReelsStory:0});
-var vs=load('videoSet',{notifications:1,captions:1,liveChat:1,privacy:0,likeness:1,experimental:0,quality:'1080p High Density',playback:'Autoplay ON',language:'English',premium:0,hdr:1,brightness:118});
-var privacy=load('privacy',{privateAccount:0,hideOnline:0,hideFollowers:0,hideLikes:0,blockUnknown:0,commentFilter:1,downloadProtect:0,locationHide:1,faceProtect:1,twoStep:0,loginAlerts:1,dataEncrypt:1});
-var settings=load('settings',{filter:1,kids:0,early:0,family:0});
-var language=localStorage.language||'English',picked=null,activeInput=null,cart=[],stream=null,recorder=null,chunks=[],loginKind='CEO';
-var products=[{n:'DKC GLOBAL Shirt',p:1500},{n:'Cap',p:800},{n:'Mug',p:500}];
+var dataSet=load('dataSet',{dataSaver:0,sounds:1,autoplay:'mobile_wifi',reshareStories:0,shareReelsStory:0});
+var vs=load('videoSet',{quality:'1080p High Density',brightness:116,captions:1,hdr:1,premium:0,language:'English'});
+var privacy=load('privacy',{privateAccount:0,hideOnline:0,commentFilter:1,downloadProtect:0,locationHide:1,twoStep:0,loginAlerts:1});
+var picked=null,cart=[],stream=null,recorder=null,chunks=[],loginKind='CEO',feedMode='Recommended',videoIndex=0;
+var products=[{n:'DKC GLOBAL Shirt',p:1500,cat:'Fashion'},{n:'Cap',p:800,cat:'Fashion'},{n:'Mug',p:500,cat:'Home'}];
 var songs=[['DKC GLOBAL Anthem','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'],['Afro Vibes','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3']];
-var topics=['Viral Trends','Liquors','Foods','Landscaping','Layouts','Ethnicities','Kenya Knowledge','African Styles','Vibes','Fashion','Design','Innovation','Skills','Aviation','Animals','Countries','Programs','Money'];
-var kenyaTopics=['Kenya History','Maasai Culture','Kikuyu Culture','Luo Culture','Nairobi','Mombasa','Maasai Mara'];
-var subjects=['Mathematics','English','Science','Biology','Chemistry','Physics','Geography','History','Computer','Business','Medicine','Law','Engineering'];
+var topics=['Trending','Music','Education','News','Business','Fashion','Foods','Kenya','African Styles','Aviation','Animals','Countries','Technology','Sports'];
+var subjects=['Mathematics','English','Science','Biology','Chemistry','Physics','Geography','History','Computer','Business','Medicine','Law'];
 var vids=[
-{url:'https://www.w3schools.com/html/mov_bbb.mp4',title:'Big Buck Bunny',category:'Movies',location:'Kenya',sound:'DKC Anthem',desc:'Clean bright high density.',tags:'#DKC #Kenya',views:12500000,likes:920000,live:1},
-{url:'https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4',title:'Sintel Dragon',category:'Adventure',location:'International',sound:'Afro Vibes',desc:'Clean bright adventure.',tags:'#DKC #Viral',views:9800000,likes:810000},
-{url:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',title:'Flower Nature',category:'Nature',location:'Earth',sound:'Nature',desc:'Bright beautiful nature.',tags:'#DKC #Nature',views:6400000,likes:520000}];
+{url:'https://www.w3schools.com/html/mov_bbb.mp4',title:'Big Buck Bunny',creator:'creator_one',category:'Movies',location:'Kenya',sound:'Original sound',desc:'Clean bright high density.',tags:'#DKC #Kenya #Trending',views:12500000,likes:920000,live:1},
+{url:'https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4',title:'Sintel Dragon',creator:'creator_two',category:'Adventure',location:'International',sound:'Afro Vibes',desc:'Clean bright adventure.',tags:'#DKC #Viral',views:9800000,likes:810000},
+{url:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',title:'Flower Nature',creator:'creator_three',category:'Nature',location:'Earth',sound:'Nature',desc:'Bright beautiful nature.',tags:'#DKC #Nature',views:6400000,likes:520000}];
 function greeting(){var d=new Date(),h=d.getHours(),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-var g=h<5?'Good night, welcome':h<12?'Good morning, welcome':h<17?'Good afternoon, welcome':h<21?'Good evening, welcome':'Good night, welcome';
-return g+' to DKC GLOBAL™<br><small>'+d.toLocaleString()+' · '+tz+'</small>'}
+var g=h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night';
+return g+', welcome to DKC GLOBAL<br><small>'+d.toLocaleString()+' · '+tz+'</small>'}
 document.getElementById('greetLogin').innerHTML=greeting();
 function fmt(n){return n>=1000000?(n/1000000).toFixed(1)+'M':n}
-function logMonitor(action){monitor.unshift({date:new Date().toLocaleString(),action:action,user:localStorage.user||'Guest',device:navigator.userAgent.slice(0,60)});monitor=monitor.slice(0,100);save('monitor',monitor)}
-function saveData(){save('dataSet',dataSet);applyData()}function saveVS(){save('videoSet',vs);applyData()}
-function applyData(){document.querySelectorAll('video').forEach(function(v){v.preload=dataSet.dataSaver?'none':'auto';v.muted=!dataSet.sounds;v.volume=dataSet.sounds?volumeLevel/100:0;
-v.style.filter='brightness('+(vs.brightness/100)+') contrast(1.06) saturate(1.18)'})}
+function logMonitor(a){monitor.unshift({date:new Date().toLocaleString(),action:a,user:localStorage.user||'Guest'});monitor=monitor.slice(0,100);save('monitor',monitor)}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 function notify(m){alerts.unshift({date:new Date().toLocaleString(),msg:m});save('alerts',alerts)}
 function indicate(s,d,after){var b=document.getElementById('indicator');b.style.display='flex';document.getElementById('indicatorText').innerHTML=s;
 setTimeout(function(){document.getElementById('indicatorText').innerHTML='✓ '+d;notify(d);logMonitor(d)},550);
 setTimeout(function(){b.style.display='none';if(after)after()},1450)}
-function warn(m){var w=document.getElementById('warn');w.textContent='Warning: '+m;w.style.display='block';logMonitor('Warning '+m);setTimeout(function(){w.style.display='none'},3200)}
+function warn(m){var w=document.getElementById('warn');w.textContent='Warning: '+m;w.style.display='block';setTimeout(function(){w.style.display='none'},3200)}
 function pauseAll(){document.querySelectorAll('video,audio').forEach(function(m){try{m.pause()}catch(e){}});if(stream)stream.getTracks().forEach(function(t){t.stop()})}
-document.addEventListener('visibilitychange',function(){if(document.hidden){pauseAll();logMonitor('App background paused')}});
-var lastShake=0;window.addEventListener('devicemotion',function(e){var a=e.accelerationIncludingGravity;if(a&&Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z)>55&&Date.now()-lastShake>4000){lastShake=Date.now();page('ShakeReport')}});
-function loginType(t){loginKind=t;document.getElementById('accType').value=t+' Account';toast(t+' Login selected')}
-function faceLogin(){indicate('Scanning face / fingerprint...','Secure login verified',function(){login(loginKind)})}
-function login(n){localStorage.user=n||document.getElementById('ln').value||loginKind;localStorage.accType=document.getElementById('accType').value;document.getElementById('login').style.display='none';logMonitor('Login '+localStorage.accType);indicate('Logging in securely...','Welcome '+localStorage.user)}
+document.addEventListener('visibilitychange',function(){if(document.hidden)pauseAll()});
+function loginType(t){loginKind=t;toast(t+' login')}
+function login(n){localStorage.user=n||document.getElementById('ln').value||loginKind;localStorage.country=document.getElementById('country').value;document.getElementById('login').style.display='none';logMonitor('Login '+loginKind);indicate('Logging in...','Welcome')}
 if(localStorage.user)document.getElementById('login').style.display='none';
 history.pushState({},'');window.addEventListener('popstate',function(){back();history.pushState({},'')});
-function back(){pauseAll();hideKeyboard();document.getElementById('panel').style.display='none'}
+function setNav(id){['navHome','navVideos','navLive','navProfile'].forEach(function(x){document.getElementById(x).className=''});if(id)document.getElementById(id).className='active'}
+function back(){pauseAll();document.getElementById('panel').style.display='none';setNav('navHome')}
 function earn(n){coins+=n;localStorage.coins=coins;indicate('Adding coins...','Coins '+coins)}
-function clean(t){if(!settings.filter)return t;['fuck','shit','bitch','porn','nude'].forEach(function(w){t=t.replace(new RegExp(w,'gi'),'***')});return t}
+function clean(t){['fuck','shit','bitch','porn','nude'].forEach(function(w){t=t.replace(new RegExp(w,'gi'),'***')});return privacy.commentFilter?t:t}
 function previewUpload(input,imgId){var f=input.files[0];if(!f)return;var img=document.getElementById(imgId);if(img){img.src=URL.createObjectURL(f);img.style.display='block'}indicate('Direct uploading...','Uploaded '+f.name)}
-function postHTML(v,i){return '<div class="post"><div class="postInfo"><small>DKC GLOBAL™ · '+vs.quality+(v.live?' · <span class="liveBadge">● LIVE</span>':'')+'</small><h3>'+v.title+'</h3><p>'+v.category+' · '+v.location+'<br>Views '+fmt(v.views)+' · Likes '+fmt(v.likes)+'</p></div>'
+function followBtn(name){var on=following.indexOf(name)>=0;return '<span class="chip '+(on?'chipDark':'')+'" onclick="toggleFollow(\''+name+'\',this)">'+(on?'Following':'Follow')+'</span>'}
+function toggleFollow(name,e){var i=following.indexOf(name);if(i>=0)following.splice(i,1);else following.push(name);save('following',following);e.textContent=i>=0?'Follow':'Following';indicate('Updating...',i>=0?'Unfollowed':'Following '+name)}
+function postHTML(v,i){return '<div class="post"><div class="postInfo"><small>@'+v.creator+' · '+vs.quality+(v.live?' · <span class="liveBadge">● LIVE</span>':'')+'</small><h3>'+v.title+'</h3><p>'+v.category+' · '+v.location+'<br>Views '+fmt(v.views)+' · Likes '+fmt(v.likes)+'</p>'+followBtn(v.creator)+'</div>'
 +'<video class="homeVid" src="'+v.url+'" controls playsinline loop preload="auto" onplay="onPlay(this,\''+v.title+'\')"></video>'
-+'<div class="postActions"><p>'+v.desc+'<br>'+v.tags+'<br>Sound '+v.sound+'</p>'
-+'<span class="chip" onclick="likeVideo(this)">Like</span><span class="chip" onclick="page(\'Comments\')">Comment</span><span class="chip" onclick="doSave('+i+')">Save</span><span class="chip" onclick="doDownload('+i+')">Download</span><span class="chip" onclick="doShare()">Share</span><span class="chip" onclick="doDuet('+i+')">Duet</span><span class="chip" onclick="page(\'Quality\')">Bright Quality</span><span class="chip" onclick="page(\'Promote\')">Promote</span></div></div>'}
-function onPlay(el,t){document.querySelectorAll('video').forEach(function(x){if(x!==el)x.pause()});historyList.unshift(t);save('historyList',historyList);logMonitor('Watched '+t)}
-function likeVideo(e){e.textContent=e.textContent=='Liked'?'Like':'Liked';indicate('Liking...','Liked')}
++'<div class="postActions"><p>'+v.desc+'<br>'+v.tags+'<br>♪ '+v.sound+'</p>'
++'<span class="chip" onclick="likeVideo(this)">♥ Like</span><span class="chip chipDark" onclick="indicate(\'Disliking...\',\'Disliked\')">Dislike</span><span class="chip" onclick="page(\'Comments\')">Comment</span><span class="chip" onclick="doSave('+i+')">Save</span><span class="chip" onclick="doDownload('+i+')">Download</span><span class="chip" onclick="doShare()">Share</span></div></div>'}
+function onPlay(el,t){document.querySelectorAll('video').forEach(function(x){if(x!==el)x.pause()});historyList.unshift(t);save('historyList',historyList)}
+function likeVideo(e){e.textContent=e.textContent=='♥ Liked'?'♥ Like':'♥ Liked';indicate('Liking...','Liked')}
 function doSave(i){favourites.push(vids[i].title);save('favs',favourites);indicate('Saving...','Saved')}
-function doDownload(i){if(privacy.downloadProtect)return warn('Download protected by privacy');downloads.unshift(vids[i].title);save('downloads',downloads);indicate('Downloading...','Downloaded')}
-function doShare(){if(navigator.share)navigator.share({title:'DKC GLOBAL™',url:location.href}).catch(function(){});indicate('Sharing...','Shared')}
-function doDuet(i){var p=document.getElementById('panel');p.style.display='block';p.innerHTML='<span class="backBtn" onclick="openReels()">← Back</span><div id="panelInner"><h2>Duet</h2><div style="display:flex"><video src="'+vids[i].url+'" controls style="width:50%"></video><video id="duetCam" autoplay muted playsinline style="width:50%"></video></div><button class="btn" onclick="startCam(\'duetCam\')">Camera</button><label class="btn">Direct Upload Duet Video<input type="file" accept="video/*" style="display:none" onchange="pickVideo(this)"></label><button class="btn" onclick="indicate(\'Publishing...\',\'Duet published\',showHome)">Publish Duet</button></div>'}
-function startCam(id){navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}},audio:true}).then(function(s){stream=s;var v=document.getElementById(id);v.srcObject=s;v.style.display='block';indicate('Camera...','Camera LIVE clean bright')}).catch(function(){warn('Camera permission')})}
-function showHome(){pauseAll();document.getElementById('panel').style.display='none';
-var h='<div class="hero"><h2>DKC GLOBAL™</h2><p>'+greeting()+'<br><span class="liveBadge">● LIVE</span> '+vs.quality+' · Followers '+stats.followers.toLocaleString()+' · Coins '+coins+'</p></div>';
-vids.forEach(function(v,i){h+=postHTML(v,i)});document.getElementById('home').innerHTML=h;applyData();window.scrollTo(0,0)}
-function openReels(){var p=document.getElementById('panel');p.style.display='block';var h='<span class="backBtn" onclick="back()">← Back</span>';
-vids.forEach(function(v,i){h+=postHTML(v,i)});p.innerHTML=h;applyData()}
+function doDownload(i){if(privacy.downloadProtect)return warn('Download protected');downloads.unshift(vids[i].title);save('downloads',downloads);var a=document.createElement('a');a.href=vids[i].url;a.target='_blank';a.download=vids[i].title;a.click();indicate('Downloading...','Downloaded')}
+function doShare(){if(navigator.share)navigator.share({title:'DKC GLOBAL',url:location.href}).catch(function(){});indicate('Sharing...','Shared')}
+function storiesHTML(){var s=[['Your Story','+',0],['Creator','◉',1],['Business','◆',1],['Music','♪',0],['Kenya','●',0],['Education','✎',0]];
+return '<div class="stories">'+s.map(function(x){return '<div class="story '+(x[2]?'live':'')+'" onclick="page(\'Create\')"><div>'+x[1]+'</div>'+x[0]+'</div>'}).join('')+'</div>'}
+function showHome(){pauseAll();setNav('navHome');document.getElementById('panel').style.display='none';
+document.getElementById('topTabs').innerHTML='<div class="tabs"><b onclick="setFeed(\'Recommended\')">Recommended</b><span onclick="setFeed(\'Following\')">Following</span><span onclick="setFeed(\'Trending\')">Trending</span><span onclick="page(\'Explore\')">Explore</span><span onclick="page(\'Marketplace\')">Business</span></div>'+storiesHTML();
+var h='<div class="hero"><p>'+greeting()+'</p></div>';
+vids.forEach(function(v,i){h+=postHTML(v,i)});
+h+='<div class="card"><h3>Suggested accounts</h3><p>@creator_one '+followBtn('creator_one')+'<br>@business_one '+followBtn('business_one')+'</p></div>';
+document.getElementById('home').innerHTML=h;window.scrollTo(0,0)}
+function setFeed(m){feedMode=m;indicate('Loading '+m+'...',m+' feed',showHome)}
+function openVideos(){pauseAll();setNav('navVideos');document.getElementById('topTabs').innerHTML='';
+var p=document.getElementById('panel');p.style.display='block';var v=vids[videoIndex%vids.length];
+p.innerHTML='<span class="backBtn" onclick="back()">← Back</span><div class="postInfo"><small>@'+v.creator+'</small><h3>'+v.title+'</h3></div>'
++'<video class="fullVid" src="'+v.url+'" controls autoplay playsinline loop ontouchstart="touchY=event.touches[0].clientY" ontouchend="swipeVideo(event)"></video>'
++'<div class="postActions"><p>'+v.desc+'<br>'+v.tags+'<br>♪ '+v.sound+'</p>'
++'<span class="chip" onclick="likeVideo(this)">♥ Like</span><span class="chip chipDark" onclick="indicate(\'Disliking...\',\'Disliked\')">Dislike</span><span class="chip" onclick="page(\'Comments\')">Comment</span><span class="chip" onclick="doSave('+videoIndex+')">Save</span><span class="chip" onclick="doDownload('+videoIndex+')">Download</span><span class="chip" onclick="doShare()">Share</span>'+followBtn(v.creator)
++'<br><span class="chip chipDark" onclick="prevVideo()">↑ Previous</span><span class="chip" onclick="nextVideo()">↓ Next Video</span></div>'}
+var touchY=0;function swipeVideo(e){var dy=e.changedTouches[0].clientY-touchY;if(dy<-60)nextVideo();else if(dy>60)prevVideo()}
+function nextVideo(){videoIndex=(videoIndex+1)%vids.length;openVideos()}
+function prevVideo(){videoIndex=(videoIndex-1+vids.length)%vids.length;openVideos()}
 function searchInside(q){q=q||document.getElementById('sq').value;var out=document.getElementById('searchOut');out.textContent='Searching...';
 fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(d){out.innerHTML=d.extract?'<h3>'+d.title+'</h3><p>'+d.extract+'</p>':'No result'}).catch(function(){warn('Search failed')})}
-function topicPage(t){var p=document.getElementById('panel');p.style.display='block';p.innerHTML='<span class="backBtn" onclick="back()">← Back</span><div id="panelInner"><h2>'+t+'</h2><input id="sq" value="'+t+'"><button class="btn" onclick="searchInside()">Search Inside App</button><div id="searchOut"></div></div>';searchInside(t)}
-function showKeyboard(input){activeInput=input;var kb=document.getElementById('keyboard');kb.style.display='block';var h='<p>Keyboard <span onclick="hideKeyboard()">Close</span></p>';
-['1234567890','qwertyuiop','asdfghjkl','zxcvbnm'].forEach(function(r){r.split('').forEach(function(k){h+='<span onclick="typeKey(\''+k+'\')">'+k+'</span>'});h+='<br>'});kb.innerHTML=h}
-function typeKey(k){if(activeInput)activeInput.value+=k}
-function hideKeyboard(){document.getElementById('keyboard').style.display='none'}
-function toggleData(k,label){dataSet[k]=dataSet[k]?0:1;saveData();indicate('Saving...',label+' '+(dataSet[k]?'ON':'OFF'),function(){page('DataSaver')})}
-function setData(k,v,label){dataSet[k]=v;saveData();indicate('Saving...',label,function(){page('DataSaver')})}
-function toggleVS(k,label){vs[k]=vs[k]?0:1;saveVS();indicate('Saving...',label+' '+(vs[k]?'ON':'OFF'),function(){page('VideoSettings')})}
-function setVS(k,v,backTo){vs[k]=v;saveVS();indicate('Saving...',k+' '+v,function(){page(backTo||'VideoSettings')})}
-function togglePriv(k,label){privacy[k]=privacy[k]?0:1;save('privacy',privacy);indicate('Privacy saving...',label+' '+(privacy[k]?'ON':'OFF'),function(){page('Privacy')})}
+function topicPage(t){var p=document.getElementById('panel');p.style.display='block';p.innerHTML='<span class="backBtn" onclick="back()">← Back</span><div id="panelInner"><h2>'+t+'</h2><input id="sq" value="'+t+'"><button class="btn" onclick="searchInside()">Search</button><div id="searchOut"></div></div>';searchInside(t)}
 function item(t,s,a){return '<div class="item" onclick="'+a+'">'+t+(s?'<small>'+s+'</small>':'')+'</div>'}
-function uploadBtn(label,accept,imgId){return '<label class="btn">'+label+'<input type="file" accept="'+accept+'" style="display:none" onchange="previewUpload(this,\''+(imgId||'')+'\')"></label>'+(imgId?'<img id="'+imgId+'" class="preview">':'')}
+function uploadBtn(label,accept,imgId){return '<label class="btn btnDark">'+label+'<input type="file" accept="'+accept+'" style="display:none" onchange="previewUpload(this,\''+(imgId||'')+'\')"></label>'+(imgId?'<img id="'+imgId+'" class="preview">':'')}
 function page(name){pauseAll();var p=document.getElementById('panel');p.style.display='block';logMonitor('Opened '+name);
+if(name=='Live')setNav('navLive');if(name=='Profile')setNav('navProfile');
 var h='<span class="backBtn" onclick="back()">← Back</span><div id="panelInner">';
-if(name=='More'){h+='<h2>More - Advanced Technology</h2><div class="grid">'
-+'<div onclick="page(\'Privacy\')">Privacy Advanced</div><div onclick="cctr()">CCTR Monitor</div>'
-+'<div onclick="page(\'Create\')">Direct Upload Video</div><div onclick="page(\'UploadCenter\')">Upload Center</div>'
-+'<div onclick="page(\'Quality\')">Clean Bright Video</div><div onclick="page(\'Live\')">● Go Live</div>'
-+'<div onclick="page(\'AIAssistant\')">AI Assistant</div><div onclick="page(\'CreatorDashboard\')">Creator Dashboard</div>'
-+'<div onclick="page(\'Promote\')">Promote</div><div onclick="page(\'Marketplace\')">Marketplace</div>'
-+'<div onclick="page(\'Money\')">Money Wallet</div><div onclick="page(\'POS\')">POS Shop</div>'
-+'<div onclick="page(\'Education\')">Education</div><div onclick="page(\'Bible\')">Bible</div>'
-+'<div onclick="page(\'Health\')">Health</div><div onclick="page(\'Songs\')">Songs Upload</div>'
-+'<div onclick="page(\'Groups\')">Groups Live</div><div onclick="page(\'Friends\')">Friends Sync</div>'
-+'<div onclick="page(\'Notifications\')">Notifications</div><div onclick="page(\'Tools\')">Advanced Tools</div>'
-+'<div onclick="page(\'Security\')">Security Center</div><div onclick="page(\'Records\')">Records Monitor</div>'
-+'<div onclick="page(\'Games\')">Games</div><div onclick="page(\'Jobs\')">Jobs</div>'
-+'<div onclick="page(\'Events\')">Events</div><div onclick="page(\'Memories\')">Memories</div></div>'
-+uploadBtn('Direct Upload Photo','image/*','morePhoto')+uploadBtn('Direct Upload Video','video/*','')+uploadBtn('Direct Upload Song','audio/*','')+uploadBtn('Direct Upload Document','*/*','')}
-else if(name=='UploadCenter'){h+='<h2>Direct Upload Center</h2><p>Upload directly, no links needed.</p>'
-+uploadBtn('Upload Video','video/*','')+uploadBtn('Upload Photo','image/*','upPhoto')+uploadBtn('Upload Song','audio/*','')+uploadBtn('Upload Document','*/*','')+uploadBtn('Upload Profile Photo','image/*','upProfile')
-+'<button class="btn" onclick="page(\'Create\')">Create Post With Upload</button>'}
-else if(name=='Privacy'){h+='<h2>Privacy Advanced</h2>'
-+[['privateAccount','Private account'],['hideOnline','Hide online status'],['hideFollowers','Hide followers'],['hideLikes','Hide likes'],['blockUnknown','Block unknown messages'],['commentFilter','Comment nasty filter'],['downloadProtect','Download protection'],['locationHide','Hide location'],['faceProtect','Face likeness protection'],['twoStep','Two-step verification'],['loginAlerts','Login alerts'],['dataEncrypt','Data encryption']].map(function(x){return '<div class="row"><span>'+x[1]+'</span><span onclick="togglePriv(\''+x[0]+'\',\''+x[1]+'\')">'+(privacy[x[0]]?'● ON':'○ OFF')+'</span></div>'}).join('')
-+'<button class="btn" onclick="indicate(\'Blocking...\',\'Blocked list opened\')">Blocked Accounts</button><button class="btn" onclick="page(\'Security\')">Security Center</button>'}
-else if(name=='Security'){h+='<h2>Security Center</h2><div class="card">Fully monitored<br>Login alerts '+(privacy.loginAlerts?'ON':'OFF')+'<br>Encryption '+(privacy.dataEncrypt?'ON':'OFF')+'</div><button class="btn" onclick="faceLogin()">Face / Fingerprint</button><button class="btn" onclick="cctr()">CCTR Monitor</button>'}
-else if(name=='Menu'){h+='<h2>Menu</h2><p>'+greeting()+'</p><div class="row" onclick="page(\'Profile\')"><span><b>CEO Profile</b><br><small>View your profile</small></span><span>⌄</span></div>'
-+item('More Advanced','','page(\'More\')')+item('Switch account','','page(\'SwitchAccount\')')+item('Invite friends','','page(\'InviteFriends\')')
-+'<div class="grid"><div onclick="page(\'CreatorDashboard\')">Creator Dashboard</div><div onclick="page(\'Messages\')">Messages</div><div onclick="page(\'Groups\')">Groups</div><div onclick="page(\'Friends\')">Friends</div><div onclick="openReels()">Reels</div><div onclick="page(\'Marketplace\')">Marketplace</div><div onclick="page(\'AIAssistant\')">AI Assistant</div><div onclick="page(\'Pages\')">Pages</div><div onclick="page(\'Saved\')">Saved</div><div onclick="page(\'Privacy\')">Privacy</div><div onclick="page(\'UploadCenter\')">Direct Upload</div><div onclick="page(\'Live\')">● LIVE</div></div>'
-+'<h3>Settings &amp; privacy</h3>'+item('Settings','','page(\'VideoSettings\')')+item('Privacy Advanced','','page(\'Privacy\')')+item('Orders and payments','','page(\'OrdersPayments\')')+item('Aa Language',language,'page(\'Language\')')
-+'<div class="row"><span onclick="page(\'DataSaver\')">Data saver</span><span onclick="toggleData(\'dataSaver\',\'Data saver\')">'+(dataSet.dataSaver?'● ON':'○ OFF')+'</span></div>'
-+item('Clear space','','page(\'ClearSpace\')')+item('Early access','','page(\'EarlyAccess\')')
-+'<h3>Help &amp; support</h3>'+item('Help','','page(\'Help\')')+item('Creator support','','page(\'CreatorSupport\')')+item('Account status','','page(\'AccountStatus\')')+item('Support Inbox','','page(\'SupportInbox\')')+item('About','','page(\'About\')')+item('Report a problem','','page(\'ShakeReport\')')+item('Add account','','page(\'AddAccount\')')+item('Log out','','logout()')}
-else if(name=='VideoSettings'){h+='<h2>Settings</h2>'
-+item('General','','page(\'General\')')+item('Privacy Advanced','','page(\'Privacy\')')+item('Family Centre','','page(\'FamilyCentre\')')+item('Languages',vs.language,'page(\'Language\')')+item('Time management',vs.timeLimit,'page(\'TimeManagement\')')
-+'<div class="row"><span>Notifications</span><span onclick="toggleVS(\'notifications\',\'Notifications\')">'+(vs.notifications?'● ON':'○ OFF')+'</span></div>'
-+item('Try Premium for QAR 0','Restrictions apply. Cancel at any time.','page(\'Premium\')')+item('Purchases and memberships','','page(\'Purchases\')')+item('Billing and payments','','page(\'Billing\')')+item('Manage all history','','page(\'History\')')+item('Your data','','page(\'YourData\')')
-+'<h3>Video and audio</h3>'+item('Clean Bright Quality',vs.quality,'page(\'Quality\')')+item('Playback',vs.playback,'page(\'Playback\')')
-+'<div class="row"><span>HDR Bright</span><span onclick="toggleVS(\'hdr\',\'HDR\')">'+(vs.hdr?'● ON':'○ OFF')+'</span></div>'
-+'<div class="row"><span>CC Captions</span><span onclick="toggleVS(\'captions\',\'Captions\')">'+(vs.captions?'● ON':'○ OFF')+'</span></div>'
-+item('Data saving','','page(\'DataSaver\')')+item('Accessibility','','page(\'Accessibility\')')+item('Watch on TV','','page(\'WatchTV\')')
-+item('Help','','page(\'Help\')')+item('Terms of Service','','page(\'Terms\')')+item('Send feedback','','page(\'Feedback\')')+item('About','','page(\'About\')')}
-else if(name=='Quality'){h+='<h2>Clean Bright High Density</h2><label>Brightness '+vs.brightness+'</label><input type="range" min="80" max="140" value="'+vs.brightness+'" oninput="vs.brightness=+this.value;saveVS();toast(\'Brightness \'+this.value)">'
-+['2160p 4K High Density','1440p 2K High Density','1080p High Density','720p HD','480p','360p','144p Data Saver','Auto'].map(function(q){return '<div class="row" onclick="setVS(\'quality\',\''+q+'\',\'Quality\')"><span>'+q+'</span><span>'+(vs.quality==q?'◉':'○')+'</span></div>'}).join('')
-+'<button class="btn" onclick="vs.brightness=125;saveVS();indicate(\'Cleaning video...\',\'Video clean bright\',showHome)">Clean Bright Auto Enhance</button>'}
-else if(name=='DataSaver'){h+='<h2>Data saver</h2><div class="row"><span>Data saver</span><span onclick="toggleData(\'dataSaver\',\'Data saver\')">'+(dataSet.dataSaver?'● ON':'○ OFF')+'</span></div>'
-+'<div class="row" onclick="setData(\'quality\',\'optimized\',\'Optimized\')"><span>Optimized</span><span>'+(dataSet.quality=='optimized'?'◉':'○')+'</span></div><div class="row" onclick="setData(\'quality\',\'lowest\',\'Lowest\')"><span>Lowest quality</span><span>'+(dataSet.quality=='lowest'?'◉':'○')+'</span></div>'
-+'<div class="row" onclick="setData(\'autoplay\',\'mobile_wifi\',\'Autoplay\')"><span>Autoplay mobile and Wi-Fi</span></div><div class="row" onclick="setData(\'autoplay\',\'wifi_only\',\'Wi-Fi only\')"><span>Autoplay Wi-Fi only</span></div><div class="row" onclick="setData(\'autoplay\',\'never\',\'Never\')"><span>Autoplay Never</span></div>'
-+'<div class="row"><span>Sounds</span><span onclick="toggleData(\'sounds\',\'Sounds\')">'+(dataSet.sounds?'● ON':'○ OFF')+'</span></div><label>Volume '+volumeLevel+'</label><input type="range" min="0" max="100" value="'+volumeLevel+'" oninput="setVol(this.value)">'
-+'<div class="row"><span>Reshare to stories</span><span onclick="toggleData(\'reshareStories\',\'Reshare\')">'+(dataSet.reshareStories?'● ON':'○ OFF')+'</span></div><div class="row"><span>Always share reels to story</span><span onclick="toggleData(\'shareReelsStory\',\'Share story\')">'+(dataSet.shareReelsStory?'● ON':'○ OFF')+'</span></div>'}
-else if(name=='Live'){h+='<h2><span class="liveBadge">● LIVE</span> Live</h2><p>'+greeting()+'</p><button class="btn" onclick="page(\'Create\')">Go Live Camera</button><button class="btn" onclick="openReels()">Watch Live</button>'}
-else if(name=='Create'){h+='<h2>Create Direct Upload</h2>'
+if(name=='Explore'){h+='<h2>Explore</h2><input id="sq" placeholder="Search videos, people, hashtags, countries"><button class="btn" onclick="searchInside()">Search</button><div id="searchOut"></div><div class="grid">'+topics.map(function(t){return '<div onclick="topicPage(\''+t+'\')">'+t+'</div>'}).join('')+'</div><h3>Trending videos</h3>';vids.forEach(function(v,i){h+=postHTML(v,i)})}
+else if(name=='Create'){h+='<h2>Create</h2>'
 +'<label class="btn">Direct Upload Video<input type="file" accept="video/*" style="display:none" onchange="pickVideo(this)"></label>'
-+'<label class="btn">Direct Upload Photo<input type="file" accept="image/*" style="display:none" onchange="previewUpload(this,\'createPhoto\')"></label><img id="createPhoto" class="preview">'
-+'<label class="btn">Direct Upload Song<input type="file" accept="audio/*" style="display:none" onchange="previewUpload(this,\'\')"></label>'
-+'<button class="btn" onclick="startCam(\'preview\')">● Go Live Camera Clean Bright</button><button class="btn" onclick="recordVideo()">Record / Stop</button>'
-+'<video id="preview" controls autoplay muted playsinline style="display:none;width:100%"></video><input id="vtitle" placeholder="Title"><button class="btn" onclick="publishVideo()">Publish</button>'}
-else if(name=='Profile'){h+='<h2>CEO Profile</h2><p>'+greeting()+'<br>Followers '+stats.followers.toLocaleString()+'</p>'+uploadBtn('Direct Upload Profile Photo','image/*','profPhoto')+'<button class="btn" onclick="page(\'AccountStatus\')">Account Status</button><button class="btn" onclick="page(\'Privacy\')">Privacy</button>'}
-else if(name=='Songs'){h+='<h2>Songs</h2>'+uploadBtn('Direct Upload Song','audio/*','')+songs.map(function(s){return '<div class="card">'+s[0]+'<audio controls src="'+s[1]+'"></audio></div>'}).join('')}
-else if(name=='POS'||name=='Marketplace'){h+='<h2>Marketplace / POS</h2>'+uploadBtn('Direct Upload Product Photo','image/*','prodPhoto')+'<div class="grid">'+products.map(function(pr,i){return '<div onclick="addCart('+i+')">'+pr.n+'<br>KES '+pr.p+'</div>'}).join('')+'</div><button class="btn" onclick="checkout()">Checkout</button>'}
-else if(name=='Groups'){h+='<h2>Groups</h2>'+uploadBtn('Direct Upload Group Photo','image/*','groupPhoto')+['Kenya Vibes','African Styles','Bible Study','Business'].map(function(g){return '<div class="card">'+g+' <span class="chip" onclick="indicate(\'Joining...\',\'Joined\')">Join</span><span class="chip" onclick="indicate(\'Live...\',\'Group Live\')">● Live</span></div>'}).join('')}
-else if(name=='Messages'){h+='<h2>Messages</h2>'+chats.map(function(c){return '<div class="card">'+c+' ✓✓</div>'}).join('')+uploadBtn('Direct Upload Photo / Video','image/*,video/*','msgPhoto')+'<input id="chatin" placeholder="Message" onfocus="showKeyboard(this)"><button class="btn" onclick="sendChat()">Send</button>'}
-else if(name=='Comments'){h+='<h2>Comments</h2>'+comments.map(function(c){return '<div class="card">'+c+' ✓</div>'}).join('')+'<input id="cin" placeholder="Comment" onfocus="showKeyboard(this)"><button class="btn" onclick="sendComment()">Post</button>'}
-else if(name=='Promote'){h+='<h2>Promote</h2><div class="card">Coins '+coins+' Followers '+stats.followers.toLocaleString()+' Views '+stats.views.toLocaleString()+'</div><button class="btn" onclick="promote(\'views\',50,10000)">Promote Views</button><button class="btn" onclick="earn(100)">Free Coins</button>'}
++uploadBtn('Direct Upload Photo','image/*','createPhoto')
++'<button class="btn btnDark" onclick="startCam(\'preview\')">Record Video / Go Live Camera</button><button class="btn btnDark" onclick="recordVideo()">Record / Stop</button>'
++'<video id="preview" controls autoplay muted playsinline style="display:none;width:100%"></video>'
++'<input id="vtitle" placeholder="Title"><textarea id="caption" placeholder="Caption"></textarea><input id="hashtags" placeholder="#hashtags"><input placeholder="Tag users @username"><input placeholder="Location">'
++'<select id="audience"><option>Public</option><option>Followers</option><option>Private</option></select>'
++'<button class="btn btnDark" onclick="saveDraft()">Save Draft</button><button class="btn" onclick="publishVideo()">Publish</button>'}
+else if(name=='Live'){h+='<h2><span class="liveBadge">● LIVE</span> Live</h2><p>Viewers 12.4K · Creator level 8</p>'
++'<button class="btn" onclick="page(\'Create\')">Start Live Broadcast</button><button class="btn btnDark" onclick="openVideos()">Watch Live</button>'
++'<div class="card">Live comments<br>'+chats.slice(0,5).map(function(c){return '<p>'+c+'</p>'}).join('')+'</div><input id="liveChat" placeholder="Live comment"><button class="btn" onclick="sendLiveChat()">Send Live Comment</button>'
++'<span class="chip" onclick="sendGift()">Send Gift</span><span class="chip" onclick="doShare()">Share Live</span><span class="chip chipDark" onclick="indicate(\'Reporting...\',\'Live reported\')">Report</span><span class="chip chipDark" onclick="indicate(\'Blocking...\',\'Viewer blocked\')">Block Viewer</span>'}
+else if(name=='Profile'){h+='<div class="cover"></div><div class="avatar">◉</div><h2>CEO Profile</h2><p>@dkcglobal · '+(localStorage.country||'International')+'<br>International creator and business platform.</p>'
++'<p><b>'+fmt(stats.followers)+'</b> Followers · <b>'+following.length+'</b> Following · <b>'+fmt(stats.likes)+'</b> Likes</p>'
++uploadBtn('Direct Upload Profile Photo','image/*','profPhoto')+uploadBtn('Direct Upload Cover Photo','image/*','coverPhoto')
++'<button class="btn" onclick="page(\'EditProfile\')">Edit Profile</button><button class="btn btnDark" onclick="page(\'Settings\')">Account Settings</button><button class="btn btnDark" onclick="page(\'Saved\')">Saved Posts</button><h3>Videos</h3>';vids.forEach(function(v,i){h+=postHTML(v,i)})}
+else if(name=='EditProfile'){h+='<h2>Edit Profile</h2><input value="CEO Profile"><input value="@dkcglobal"><textarea>Biography</textarea><select><option>Kenya</option><option>Qatar</option><option>International</option></select><button class="btn" onclick="indicate(\'Saving profile...\',\'Profile saved\',function(){page(\'Profile\')})">Save Profile</button>'}
+else if(name=='Messages'){h+='<h2>Messages</h2><p>Online · Private and group conversations</p>'+chats.map(function(c){return '<div class="card">'+c+' ✓✓</div>'}).join('')+uploadBtn('Direct Upload Photo / Video','image/*,video/*','msgPhoto')+'<button class="btn btnDark" onclick="indicate(\'Recording voice...\',\'Voice message sent\')">Voice Message</button><input id="chatin" placeholder="Message"><button class="btn" onclick="sendChat()">Send</button><button class="btn btnDark" onclick="indicate(\'Blocking...\',\'User blocked\')">Block / Report</button>'}
+else if(name=='Notifications'){h+='<h2>Notifications</h2>'+(alerts.map(function(a){return '<div class="card">'+a.date+'<br>'+a.msg+'</div>'}).join('')||'No notifications')+'<button class="btn" onclick="page(\'Settings\')">Notification Preferences</button>'}
+else if(name=='Search'){h+='<h2>Search</h2><input id="sq" placeholder="Search DKC GLOBAL"><button class="btn" onclick="searchInside()">Search</button><div class="card" id="searchOut"></div><div class="grid">'+topics.map(function(t){return '<div onclick="topicPage(\''+t+'\')">'+t+'</div>'}).join('')+'</div>'}
+else if(name=='Comments'){h+='<h2>Comments</h2>'+comments.map(function(c){return '<div class="card">'+c+' ✓</div>'}).join('')+'<input id="cin" placeholder="Comment"><button class="btn" onclick="sendComment()">Post Comment</button>'}
+else if(name=='Marketplace'){h+='<h2>Marketplace</h2><input placeholder="Search products"><div class="grid">'+products.map(function(pr,i){return '<div>'+pr.n+'<br>'+pr.cat+'<br>KES '+pr.p+'<br><span class="chip" onclick="addCart('+i+')">Add Cart</span></div>'}).join('')+'</div>'+uploadBtn('Direct Upload Product Photo','image/*','prodPhoto')+'<button class="btn" onclick="checkout()">Checkout Cart</button><button class="btn btnDark" onclick="page(\'BusinessCentre\')">Seller Dashboard</button>'}
+else if(name=='BusinessCentre'){h+='<h2>Business Centre</h2>'+uploadBtn('Direct Upload Company Logo','image/*','logoPhoto')+'<div class="card">Engagement '+fmt(stats.views)+'<br>Customers '+friends.length+'</div><button class="btn" onclick="page(\'Promote\')">Create Campaign</button>'}
+else if(name=='CreatorCentre'||name=='CreatorDashboard'){h+='<h2>Creator Centre</h2><div class="card">Views '+fmt(stats.views)+'<br>Followers '+fmt(stats.followers)+'<br>Likes '+fmt(stats.likes)+'<br>Level 8<br>Gifts received: records in Wallet</div><button class="btn" onclick="page(\'Wallet\')">Wallet and Rewards</button><button class="btn btnDark" onclick="page(\'Promote\')">Promote</button>'}
+else if(name=='Wallet'||name=='Money'){h+='<h2>Wallet and Rewards</h2><div class="card">Virtual coins: '+coins+'<br><small>Withdrawals require backend payment verification. No fake earnings shown.</small></div><button class="btn" onclick="earn(20)">Daily Reward Coins</button><button class="btn btnDark" onclick="warn(\'Backend payment verification required\')">Request Withdrawal</button>'}
+else if(name=='Settings'){h+='<h2>Settings</h2><h3>Account</h3>'+item('Personal information','','page(\'EditProfile\')')+item('Change password','','indicate(\'Security...\',\'Password change ready\')')+item('Account verification','','indicate(\'Verifying...\',\'Verification submitted\')')+item('Deactivate account','','warn(\'Confirm in CCTR\')')
++'<h3>Privacy</h3>'+item('Privacy controls','','page(\'Privacy\')')+item('Blocked accounts','','indicate(\'Blocked...\',\'Blocked list\')')
++'<h3>Security</h3>'+item('Two-factor authentication','','togglePriv(\'twoStep\',\'Two-factor\')')+item('Login history','','page(\'Records\')')+item('Active devices','','cctr()')
++'<h3>General</h3>'+item('Language','','page(\'Language\')')+item('Country','','indicate(\'Country...\',localStorage.country||\'International\')')+item('Dark mode','Black theme ON','indicate(\'Design...\',\'Black theme ON\')')+item('Data usage','','page(\'DataSaver\')')+item('Help centre','','page(\'Help\')')+item('Terms and conditions','','page(\'Terms\')')+item('Privacy policy','','page(\'Privacy\')')}
+else if(name=='Privacy'){h+='<h2>Privacy</h2>'+[['privateAccount','Private account'],['hideOnline','Hide activity status'],['commentFilter','Comment filter'],['downloadProtect','Download protection'],['locationHide','Hide location'],['twoStep','Two-factor'],['loginAlerts','Login alerts']].map(function(x){return '<div class="row"><span>'+x[1]+'</span><span onclick="togglePriv(\''+x[0]+'\',\''+x[1]+'\')">'+(privacy[x[0]]?'● ON':'○ OFF')+'</span></div>'}).join('')}
+else if(name=='Menu'){h+='<h2>Menu</h2><div class="grid"><div onclick="page(\'Explore\')">Explore</div><div onclick="page(\'Marketplace\')">Marketplace</div><div onclick="page(\'BusinessCentre\')">Business Centre</div><div onclick="page(\'CreatorCentre\')">Creator Centre</div><div onclick="page(\'Wallet\')">Wallet</div><div onclick="page(\'Settings\')">Settings</div><div onclick="page(\'Privacy\')">Privacy</div><div onclick="page(\'Groups\')">Groups</div><div onclick="page(\'Education\')">Education</div><div onclick="page(\'Bible\')">Bible</div><div onclick="page(\'Health\')">Health</div><div onclick="page(\'Songs\')">Songs</div></div><button class="btn btnDark" onclick="logout()">Log out</button>'}
+else if(name=='DataSaver'){h+='<h2>Data usage</h2><div class="row"><span>Data saver</span><span onclick="toggleData()">'+(dataSet.dataSaver?'● ON':'○ OFF')+'</span></div><div class="row"><span>Sounds</span><span onclick="dataSet.sounds=dataSet.sounds?0:1;save(\'dataSet\',dataSet);page(\'DataSaver\')">'+(dataSet.sounds?'● ON':'○ OFF')+'</span></div>'}
+else if(name=='Quality'){h+='<h2>Clean Bright Quality</h2><label>Brightness '+vs.brightness+'</label><input type="range" min="90" max="135" value="'+vs.brightness+'" oninput="vs.brightness=+this.value;save(\'videoSet\',vs)">'+['2160p 4K','1080p High Density','720p HD','480p','360p','Auto'].map(function(q){return '<div class="row" onclick="vs.quality=\''+q+'\';save(\'videoSet\',vs);indicate(\'Saving...\',\''+q+'\',function(){page(\'Quality\')})"><span>'+q+'</span><span>'+(vs.quality==q?'◉':'○')+'</span></div>'}).join('')}
+else if(name=='Promote'){h+='<h2>Promote</h2><div class="card">Coins '+coins+' Views '+fmt(stats.views)+'</div><button class="btn" onclick="promote()">Promote Views</button><button class="btn btnDark" onclick="earn(100)">Free Coins</button>'}
 else if(name=='Education'){h+='<h2>Education</h2><div class="grid">'+subjects.map(function(s){return '<div onclick="topicPage(\''+s+'\')">'+s+'</div>'}).join('')+'</div>'}
 else if(name=='Bible'){h+='<h2>Bible</h2><input id="bref" value="John 3:16"><button class="btn" onclick="readBible()">Read</button><div class="card" id="bibleOut"></div>'}
 else if(name=='Health'){h+='<h2>Health</h2><input id="hw" type="number" placeholder="Weight"><input id="hh" type="number" placeholder="Height cm"><button class="btn" onclick="checkBMI()">BMI</button>'}
-else if(name=='Kenya'){h+='<h2>Kenya</h2><div class="grid">'+kenyaTopics.map(function(t){return '<div onclick="topicPage(\''+t+'\')">'+t+'</div>'}).join('')+'</div>'}
-else if(name=='Trends'){h+='<h2>Trends</h2><div class="grid">'+topics.map(function(t){return '<div onclick="topicPage(\''+t+'\')">'+t+'</div>'}).join('')+'</div>'}
-else if(name=='Friends'){h+='<h2>Friends</h2><input id="friendIn" placeholder="Friend"><button class="btn" onclick="addFriend()">Add</button>'+friends.map(function(f){return '<div class="card">'+f+'</div>'}).join('')}
-else if(name=='Search'||name=='AIAssistant'){h+='<h2>Search / AI Assistant</h2><input id="sq" placeholder="Search" onfocus="showKeyboard(this)"><button class="btn" onclick="hideKeyboard();searchInside()">Search Inside App</button><div class="card" id="searchOut"></div>'}
-else if(name=='AccountStatus'){h+='<h2>Account status</h2><div class="card"><p>Your account looks good!</p><p>Creator Page has no issues ✓</p></div>'}
-else if(name=='ShakeReport'){h+='<h2>Report a problem</h2><p>Shake phone anytime</p><button class="btn btnWhite" onclick="page(\'ReportProblem\')">Continue</button>'}
-else if(name=='ReportProblem'||name=='Feedback'){h+='<h2>Report a problem</h2>'+uploadBtn('Direct Upload Screenshot','image/*','repPhoto')+'<input id="repIn" placeholder="Describe"><button class="btn btnWhite" onclick="sendReport()">Continue</button>'}
+else if(name=='Groups'){h+='<h2>Groups</h2>'+['Kenya Vibes','Business','Study','Music'].map(function(g){return '<div class="card">'+g+' <span class="chip" onclick="indicate(\'Joining...\',\'Joined\')">Join</span></div>'}).join('')}
+else if(name=='Songs'){h+='<h2>Songs</h2>'+uploadBtn('Direct Upload Song','audio/*','')+songs.map(function(s){return '<div class="card">'+s[0]+'<audio controls src="'+s[1]+'"></audio></div>'}).join('')}
+else if(name=='Saved'){h+='<h2>Saved</h2>'+(favourites.map(function(f){return '<div class="card">✓ '+f+'</div>'}).join('')||'No saved posts')}
+else if(name=='Records'){h+='<h2>Login / Monitor Records</h2>'+monitor.map(function(m){return '<div class="card">'+m.date+'<br>'+m.action+'</div>'}).join('')}
+else if(name=='Language'){h+='<h2>Language</h2>'+['English','Swahili','French','Arabic','Spanish'].map(function(l){return '<div class="row" onclick="indicate(\'Changing...\',\'Language '+l+'\')"><span>'+l+'</span></div>'}).join('')}
+else if(name=='Help'){h+='<h2>Help Centre</h2><button class="btn" onclick="page(\'SupportInbox\')">Support Inbox</button><button class="btn btnDark" onclick="page(\'ReportProblem\')">Report Problem</button>'}
+else if(name=='ReportProblem'){h+='<h2>Report</h2>'+uploadBtn('Direct Upload Screenshot','image/*','repPhoto')+'<input id="repIn" placeholder="Describe"><button class="btn" onclick="sendReport()">Submit Report</button>'}
 else if(name=='SupportInbox'){h+='<h2>Support Inbox</h2>'+(supportMsgs.map(function(m){return '<div class="card">'+m.msg+'</div>'}).join('')||'No messages')}
-else if(name=='Records'){h+='<h2>Records Monitor</h2>'+monitor.map(function(m){return '<div class="card">'+m.date+'<br>'+m.action+'</div>'}).join('')}
-else if(name=='Tools'){h+='<h2>Advanced Tools</h2><div class="card">Calculator<input id="calc" placeholder="500+250"><button class="btn" onclick="calcNow()">Calculate</button></div><button class="btn" onclick="page(\'UploadCenter\')">Upload Center</button><button class="btn" onclick="page(\'Quality\')">Video Enhancer</button>'}
-else if(name=='Notifications'){h+='<h2>Notifications</h2><button class="btn" onclick="warn(\'Test warning\')">Test Warning</button>'+alerts.map(function(a){return '<div class="card">'+a.msg+'</div>'}).join('')}
-else if(name=='CreatorDashboard'){h+='<h2>Creator Dashboard</h2><div class="card">Followers '+stats.followers.toLocaleString()+' Views '+stats.views.toLocaleString()+'</div><button class="btn" onclick="cctr()">CCTR Monitor</button>'}
-else if(name=='Saved'){h+='<h2>Saved</h2>'+(favourites.map(function(f){return '<div class="card">✓ '+f+'</div>'}).join('')||'No saved')}
-else if(name=='Money'){h+='<h2>Money Wallet</h2><div class="card">Coins '+coins+'</div><button class="btn" onclick="earn(20)">Daily Coins</button>'}
-else if(name=='Watch'){h+='<h2>Watch Clean Bright</h2><button class="btn" onclick="openReels()">Watch</button>'}
-else if(name=='Language'){h+='<h2>Languages</h2>'+['English','Swahili','French','Arabic'].map(function(l){return '<div class="row" onclick="setLang(\''+l+'\')"><span>'+l+'</span></div>'}).join('')}
-else if(name=='Premium'){h+='<h2>Premium QAR 0</h2><button class="btn btnWhite" onclick="vs.premium=1;saveVS();indicate(\'Activating...\',\'Premium active\')">Try Premium</button>'}
-else if(name=='About'){h+='<h2>About</h2><div class="card">DKC GLOBAL™ Advanced Technology International</div>'}
-else{h+='<h2>'+name+'</h2><div class="card"><input id="sq" value="'+name+'"><button class="btn" onclick="searchInside()">Search Inside App</button><div id="searchOut"></div></div>'+uploadBtn('Direct Upload','*/*','')}
-h+='</div>';p.innerHTML=h;p.scrollTop=0;applyData()}
-function logout(){logMonitor('Logout');localStorage.removeItem('user');indicate('Logging out...','Logged out',function(){location.reload()})}
-function setVol(v){volumeLevel=+v;localStorage.volume=v;toast('Volume '+v)}
-function setLang(l){language=l;localStorage.language=l;vs.language=l;saveVS();indicate('Changing...','Language '+l,function(){page('Menu')})}
-function promote(t,c,g){if(coins<c)return warn('Not enough coins');coins-=c;localStorage.coins=coins;stats[t]+=g;save('stats',stats);indicate('Promoting...','Promoted',function(){page('Promote')})}
-function readBible(){fetch('https://bible-api.com/'+encodeURIComponent(document.getElementById('bref').value)).then(function(r){return r.json()}).then(function(d){document.getElementById('bibleOut').innerHTML='<h3>'+d.reference+'</h3><p>'+d.text+'</p>'})}
-function pickVideo(i){picked=i.files[0];if(picked){var v=document.getElementById('preview');if(v){v.src=URL.createObjectURL(picked);v.style.display='block'}indicate('Direct uploading...','Video uploaded '+picked.name)}}
+else if(name=='Terms'){h+='<h2>Terms and Conditions</h2><div class="card">Use respectfully. No harmful content. Creator and business rules apply.</div>'}
+else{h+='<h2>'+name+'</h2><div class="card"><input id="sq" value="'+name+'"><button class="btn" onclick="searchInside()">Search</button><div id="searchOut"></div></div>'}
+h+='</div>';p.innerHTML=h;p.scrollTop=0}
+function togglePriv(k,label){privacy[k]=privacy[k]?0:1;save('privacy',privacy);indicate('Privacy...',label+' '+(privacy[k]?'ON':'OFF'),function(){page('Privacy')})}
+function toggleData(){dataSet.dataSaver=dataSet.dataSaver?0:1;save('dataSet',dataSet);indicate('Saving...','Data saver '+(dataSet.dataSaver?'ON':'OFF'),function(){page('DataSaver')})}
+function logout(){localStorage.removeItem('user');indicate('Logging out...','Logged out',function(){location.reload()})}
+function startCam(id){navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}},audio:true}).then(function(s){stream=s;var v=document.getElementById(id);v.srcObject=s;v.style.display='block';indicate('Camera...','Camera LIVE')}).catch(function(){warn('Camera permission')})}
+function pickVideo(i){picked=i.files[0];if(picked){var v=document.getElementById('preview');if(v){v.src=URL.createObjectURL(picked);v.style.display='block'}indicate('Direct uploading...','Video uploaded')}}
 function recordVideo(){if(!stream)return warn('Camera first');if(recorder&&recorder.state=='recording')return recorder.stop();chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=function(e){chunks.push(e.data)};recorder.onstop=function(){picked=new File(chunks,'video.webm');indicate('Recording...','Recorded')};recorder.start();toast('● LIVE Recording')}
-function publishVideo(){if(!picked)return warn('Direct upload video first');vids.unshift({url:URL.createObjectURL(picked),title:document.getElementById('vtitle').value||'My Video',category:'Creator',location:'Kenya',sound:'Original',desc:'Clean bright high density',tags:'#DKC',views:0,likes:0,live:1});indicate('Publishing...','Published LIVE',showHome)}
-function sendChat(){var m=clean(document.getElementById('chatin').value);if(!m)return warn('Type message');chats.push(m);save('chats',chats);hideKeyboard();indicate('Sending...','Message sent ✓✓',function(){page('Messages')})}
-function sendComment(){var m=clean(document.getElementById('cin').value);if(!m)return warn('Type comment');comments.push(m);save('com',comments);hideKeyboard();indicate('Posting...','Comment posted ✓',function(){page('Comments')})}
-function sendReport(){supportMsgs.unshift({msg:document.getElementById('repIn').value});save('support',supportMsgs);indicate('Reporting...','Reported ✓',function(){page('SupportInbox')})}
-function addCart(i){cart.push(products[i]);indicate('Cart...','Added',function(){page('POS')})}
-function checkout(){if(!cart.length)return warn('Cart empty');var t=cart.reduce(function(a,b){return a+b.p},0);orders.unshift({amount:t});save('orders',orders);cart=[];indicate('Payment...','Paid KES '+t)}
+function saveDraft(){drafts.unshift({title:document.getElementById('vtitle').value,caption:document.getElementById('caption').value});save('drafts',drafts);indicate('Saving draft...','Draft saved')}
+function publishVideo(){if(!picked)return warn('Direct upload or record video first');vids.unshift({url:URL.createObjectURL(picked),title:document.getElementById('vtitle').value||'My Post',creator:'dkcglobal',category:'Creator',location:localStorage.country||'International',sound:'Original',desc:document.getElementById('caption').value||'New post',tags:document.getElementById('hashtags').value||'#DKC',views:0,likes:0,live:1});indicate('Publishing...','Published',showHome)}
+function sendChat(){var m=clean(document.getElementById('chatin').value);if(!m)return warn('Type message');chats.push(m);save('chats',chats);indicate('Sending...','Message sent ✓✓',function(){page('Messages')})}
+function sendLiveChat(){var m=clean(document.getElementById('liveChat').value);chats.push(m);save('chats',chats);indicate('Live comment...','Live comment sent',function(){page('Live')})}
+function sendGift(){if(coins<10)return warn('Not enough coins');coins-=10;localStorage.coins=coins;indicate('Sending gift...','Gift sent')}
+function sendComment(){var m=clean(document.getElementById('cin').value);if(!m)return warn('Type comment');comments.push(m);save('com',comments);indicate('Posting...','Comment posted ✓',function(){page('Comments')})}
+function sendReport(){supportMsgs.unshift({msg:document.getElementById('repIn').value});save('support',supportMsgs);indicate('Reporting...','Report submitted',function(){page('SupportInbox')})}
+function addCart(i){cart.push(products[i]);indicate('Cart...','Added to cart',function(){page('Marketplace')})}
+function checkout(){if(!cart.length)return warn('Cart empty');var t=cart.reduce(function(a,b){return a+b.p},0);orders.unshift({amount:t});save('orders',orders);cart=[];indicate('Order...','Order placed KES '+t)}
+function promote(){if(coins<50)return warn('Not enough coins');coins-=50;localStorage.coins=coins;stats.views+=10000;save('stats',stats);indicate('Promoting...','Promoted',function(){page('Promote')})}
+function readBible(){fetch('https://bible-api.com/'+encodeURIComponent(document.getElementById('bref').value)).then(function(r){return r.json()}).then(function(d){document.getElementById('bibleOut').innerHTML='<h3>'+d.reference+'</h3><p>'+d.text+'</p>'})}
 function checkBMI(){var w=+document.getElementById('hw').value,h=+document.getElementById('hh').value;indicate('Checking...','BMI '+(w/((h/100)*(h/100))).toFixed(1))}
-function addFriend(){friends.push(document.getElementById('friendIn').value);save('friends',friends);indicate('Adding...','Friend added',function(){page('Friends')})}
-function calcNow(){try{toast(eval(document.getElementById('calc').value.replace(/[^0-9+\-*/.() ]/g,'')))}catch(e){warn('Error')}}
-function cctr(){var pin=prompt('CCTR CEO Controller PIN');if(pin!==(localStorage.ceoPin||'1234'))return warn('Wrong PIN');
-logMonitor('CCTR opened');
+function cctr(){var pin=prompt('CCTR Administrator PIN');if(pin!==(localStorage.ceoPin||'1234'))return warn('Wrong PIN');
 var p=document.getElementById('panel');p.style.display='block';
-var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-p.innerHTML='<span class="backBtn" onclick="back()">← Back</span><div id="panelInner"><h2>CCTR CEO Controller - Fully Monitored</h2><p>'+greeting()+'</p>'
-+'<div class="card">User: '+(localStorage.user||'Guest')+'<br>Account: '+(localStorage.accType||'Public')+'<br>Region Time: '+new Date().toLocaleString()+'<br>Timezone: '+tz+'<br>Device: '+navigator.userAgent.slice(0,80)+'<br>Language: '+navigator.language+'<br>Online: '+(navigator.onLine?'YES':'NO')+'<br>Coins: '+coins+'<br>Followers: '+stats.followers.toLocaleString()+'<br>Views: '+stats.views.toLocaleString()+'<br>Videos: '+vids.length+'<br>Saved: '+favourites.length+' Downloads: '+downloads.length+'<br>Privacy Private: '+(privacy.privateAccount?'ON':'OFF')+' Encryption: '+(privacy.dataEncrypt?'ON':'OFF')+'<br>Video: '+vs.quality+' Brightness '+vs.brightness+'</div>'
-+'<h3>Live Monitor Log</h3>'+monitor.slice(0,20).map(function(m){return '<div class="card">'+m.date+'<br>'+m.action+'<br><small>'+m.user+'</small></div>'}).join('')
-+'<button class="btn" onclick="page(\'Privacy\')">Privacy Control</button><button class="btn" onclick="page(\'More\')">More Advanced</button><button class="btn" onclick="page(\'VideoSettings\')">Settings Control</button><button class="btn" onclick="warn(prompt(\'Warning\')||\'CEO warning\')">Send Warning</button><button class="btn" onclick="earn(100)">Give Coins</button><button class="btn" onclick="changePin()">Change PIN</button></div>'}
-function changePin(){var n=prompt('New PIN');if(n){localStorage.ceoPin=n;indicate('Saving...','PIN changed')}}
+p.innerHTML='<span class="backBtn" onclick="back()">← Back</span><div id="panelInner"><h2>CCTR Administrator Dashboard</h2><p>'+greeting()+'</p>'
++'<div class="card">User '+(localStorage.user||'Guest')+'<br>Country '+(localStorage.country||'International')+'<br>Coins '+coins+'<br>Followers '+fmt(stats.followers)+' Views '+fmt(stats.views)+'<br>Orders '+orders.length+' Reports '+supportMsgs.length+'<br>Backend: not connected yet, prepared structure</div>'
++'<h3>Monitor Log</h3>'+monitor.slice(0,20).map(function(m){return '<div class="card">'+m.date+'<br>'+m.action+'</div>'}).join('')
++'<button class="btn" onclick="page(\'Settings\')">System Settings</button><button class="btn" onclick="page(\'Privacy\')">Privacy Control</button><button class="btn" onclick="earn(100)">Give Coins</button></div>'}
 showHome();
 </script></body></html>
