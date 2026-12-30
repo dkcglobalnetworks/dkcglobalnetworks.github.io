@@ -1133,3 +1133,7 @@ items.forEach((e,i)=>{if(i>0)e.style.display='none'});
 const dkcAlert=window.alert;
 window.alert=function(m){if(String(m).includes('Hidden'))return;dkcAlert(m)};
 </script>
+<script>
+const dkcAlert2=window.alert;
+window.alert=function(m){if(String(m).toLowerCase().includes('hidden'))return;dkcAlert2(m)};
+</script>
