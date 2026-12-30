@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DKC GLOBAL</title>
+<style>html{background:#000!important}body>*{visibility:hidden!important;animation:dkcShow .1s linear 8s forwards!important}@keyframes dkcShow{to{visibility:visible!important}}nav,#dkcBar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-around!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:72px!important;z-index:999999!important}nav>*,#dkcBar>*{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}body{padding-bottom:72px!important}</style>
+<script>
+let dkcStart=Date.now(),dkcLogo=document.createElement('div');dkcLogo.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center';document.documentElement.appendChild(dkcLogo);
+let dkcTimer=setInterval(function(){if(!dkcLogo.firstChild){let i=[...document.images].find(x=>(x.src+x.alt).toLowerCase().includes('logo')||(x.src+x.alt).toLowerCase().includes('dkc'));if(i){let c=i.cloneNode();c.style.cssText='width:78vw;max-width:420px;height:auto';dkcLogo.appendChild(c);}}document.querySelectorAll('body>*').forEach(function(e){if(e.textContent.includes('Daniel Chege')&&e.textContent.length<80)e.remove();});let m=[...document.querySelectorAll('*')].find(e=>e.children.length===0&&e.textContent.includes('DKC Morning Show'));let ready=m&&m.getBoundingClientRect().height>0;if((ready&&Date.now()-dkcStart>3000)||Date.now()-dkcStart>8000){clearInterval(dkcTimer);dkcLogo.remove();let s=document.createElement('style');s.textContent='body>*{visibility:visible!important;animation:none!important}';document.head.appendChild(s);}},100);
+</script><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DKC GLOBAL</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#0f0f0f;color:#fff;padding-bottom:86px;font-size:15px}
 header{display:flex;align-items:center;gap:12px;padding:12px 16px 10px;position:sticky;top:0;background:#111;z-index:20}
@@ -1209,19 +1213,3 @@ if(t){t.style.display='flex';t.click();}
 body{padding-bottom:64px!important}
 .dkc-bottom{visibility:hidden!important}
 #dkcBar{position:fixed!important;bottom:0!important;left:0!important;right:0!important;height:64px!important;transform:none!important}
-</style>
-<style>
-html{background:#fff!important}
-body>*{visibility:hidden!important;animation:dkcShow .1s linear 4.5s forwards!important}
-@keyframes dkcShow{to{visibility:visible!important}}
-#dkcLogo{visibility:visible!important;position:fixed!important;inset:0!important;background:#fff!important;z-index:2147483647!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;color:#000!important;font-family:Arial!important;animation:dkcHide .1s linear 4.5s forwards!important}
-@keyframes dkcHide{to{opacity:0!important;visibility:hidden!important}}
-nav,#dkcBar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-around!important;align-items:center!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:72px!important;z-index:999999!important}
-nav>*,#dkcBar>*{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;pointer-events:auto!important}
-body{padding-bottom:72px!important}
-</style>
-<div id="dkcLogo"><div style="font-size:64px;color:red">▶</div><div style="font-size:42px;font-weight:900">DKC GLOBAL</div><div style="color:#555;letter-spacing:3px">DAN KC GLOBAL NETWORKS</div></div>
-<script>
-let dk=setInterval(function(){document.querySelectorAll('body>*').forEach(function(e){if(e.id!=='dkcLogo'&&e.textContent.includes('Daniel Chege')&&e.textContent.length<80)e.remove();});},100);
-setTimeout(function(){clearInterval(dk);let l=document.getElementById('dkcLogo');if(l)l.remove();},4700);
-</script>
