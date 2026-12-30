@@ -1212,11 +1212,16 @@ body{padding-bottom:64px!important}
 </style>
 <style>
 html{background:#000!important}
-body{opacity:0!important;animation:dkcShow .1s linear 3s forwards!important;padding-bottom:72px!important}
-@keyframes dkcShow{to{opacity:1!important}}
+body>*{visibility:hidden!important;animation:dkcShow .1s linear 3s forwards!important}
+@keyframes dkcShow{to{visibility:visible!important}}
+#dkcLogo{visibility:visible!important;position:fixed!important;inset:0!important;background:#000!important;z-index:2147483647!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-family:Arial!important;animation:dkcHide .1s linear 3s forwards!important}
+@keyframes dkcHide{to{opacity:0!important;visibility:hidden!important}}
 nav,#dkcBar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-around!important;align-items:center!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:72px!important;z-index:999999!important}
 nav>*,#dkcBar>*{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;pointer-events:auto!important}
+body{padding-bottom:72px!important}
 </style>
+<div id="dkcLogo"><div style="font-size:42px;font-weight:900">▶ DKC GLOBAL</div><div style="color:#aaa;margin-top:10px">Daniel Chege • Qatar</div></div>
 <script>
-setTimeout(function(){for(let i=1;i<10000;i++)clearInterval(i);document.body.style.setProperty('opacity','1','important');},3200);
+setTimeout(function(){for(let i=1;i<10000;i++)clearInterval(i);let l=document.getElementById('dkcLogo');if(l)l.remove();document.querySelectorAll('body>*').forEach(e=>e.style.setProperty('visibility','visible','important'));},3200);
 </script>
+            
