@@ -1129,3 +1129,7 @@ items.forEach((e,i)=>{if(i>0)e.style.display='none'});
 <style>
 .dkc-count,.dkc-count2,.dkc-count3,.dkc-count4,.dkc-count5,.dkc-count6{display:none!important}
 </style>
+<script>
+const dkcAlert=window.alert;
+window.alert=function(m){if(String(m).includes('Hidden'))return;dkcAlert(m)};
+</script>
