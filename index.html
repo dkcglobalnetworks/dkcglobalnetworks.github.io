@@ -1204,3 +1204,29 @@ if(t){t.style.display='flex';t.click();}
 #dkcBar{height:64px!important}
 #dkcBar button div:last-child{display:block!important;line-height:12px!important;margin-top:-2px!important}
 </style>
+</script>
+<style>
+html,body{background:#000!important;overflow-x:hidden!important;margin:0!important}
+body{padding-bottom:70px!important}
+video{width:100%!important;aspect-ratio:16/9!important;height:auto!important;background:#000!important;display:block!important}
+img{max-width:100%!important}
+#dkcBar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:62px!important;background:#000!important;z-index:99999!important;display:flex!important}
+#dkcBar>*{flex:1 1 0!important;min-width:0!important}
+#dkcAuthBtn{top:64px!important;right:10px!important;z-index:99998!important}
+#dkcPostBtn{display:none!important}
+.dkc-postsnav,.dkc-postsnav2{display:none!important}
+</style>
+<script>
+window.addEventListener('load',function(){
+setTimeout(function(){
+for(let i=1;i<10000;i++)clearInterval(i);
+document.querySelectorAll('body>*').forEach(function(e){
+let r=e.getBoundingClientRect(),s=getComputedStyle(e);
+if(s.position==='fixed'&&r.width>innerWidth*0.9&&r.height>innerHeight*0.9&&!['dkcAuth','dkcFeed','cmtPanel','side','shade'].includes(e.id))e.remove();
+});
+let bars=document.querySelectorAll('#dkcBar');
+bars.forEach(function(b,i){if(i>0)b.remove()});
+window.scrollTo(0,0);
+},800);
+});
+</script>
