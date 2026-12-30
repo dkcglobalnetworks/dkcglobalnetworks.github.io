@@ -143,7 +143,7 @@ let author=currentUser?(currentUser.displayName||currentUser.email):(localStorag
 let post={author:author,text:t.value.trim(),time:Date.now()};
 if(!currentUser){openBox();toast('Login first to post worldwide');return} await db.collection('posts').add(post);
 t.value='';loadPosts();toast('Post published ✅')}                         
-t.value='';loadPosts();toast('Post published ✅');}
+
 async function loadPosts(){posts.innerHTML='';
 if(db){try{let s=await db.collection('posts').orderBy('time','desc').limit(20).get();s.forEach(d=>drawPost(d.data()));return;}catch(e){}}
 JSON.parse(localStorage.getItem('dkcPosts')||'[]').forEach(drawPost);}
