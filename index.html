@@ -1187,3 +1187,16 @@ if(t)t.click(); else window.scrollTo(0,0);
 bar.appendChild(b);
 });
 </script>
+<script>
+setTimeout(function(){
+let bar=document.getElementById('dkcBar');
+[...bar.children].forEach(b=>{b.style.minWidth='0';b.style.overflow='hidden'});
+bar.children[5].firstChild.innerText='🧑';
+bar.children[6].lastChild.innerText='Posts';
+bar.children[6].onclick=function(){
+let all=[...document.querySelectorAll('button,a,div,span')].filter(e=>!bar.contains(e)&&(e.innerText||'').trim().endsWith('Posts'));
+let t=all[all.length-1];
+if(t){t.style.display='flex';t.click();}
+};
+},500);
+</script>
