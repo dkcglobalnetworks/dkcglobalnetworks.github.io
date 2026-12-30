@@ -1210,3 +1210,11 @@ body{padding-bottom:64px!important}
 .dkc-bottom{visibility:hidden!important}
 #dkcBar{position:fixed!important;bottom:0!important;left:0!important;right:0!important;height:64px!important;transform:none!important}
 </style>
+<style>
+#dkcBar{position:fixed!important;bottom:0!important;left:0!important;right:0!important;height:64px!important;display:grid!important;visibility:visible!important;opacity:1!important;z-index:999999!important;pointer-events:auto!important;transform:translateZ(0)!important}
+#dkcBar button{pointer-events:auto!important}
+</style>
+<script>
+let b=document.getElementById('dkcBar');
+if(b&&b.parentElement!==document.body)document.body.appendChild(b);
+</script>
