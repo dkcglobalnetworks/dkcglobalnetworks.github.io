@@ -1,3 +1,35 @@
+ <style>
+html,body{background:#000!important;overflow-x:hidden!important;margin:0!important;padding:0!important}
+.menu,.status,#dkcBar,#dkcPostBtn,.cntr,.dkc-postsnav,.dkc-postsnav2{display:none!important;visibility:hidden!important}
+header{position:sticky!important;top:0!important;z-index:99990!important;background:#000!important;padding-right:122px!important;min-height:54px!important;box-sizing:border-box!important}
+#dkcAuthBtn{position:fixed!important;top:9px!important;right:10px!important;left:auto!important;z-index:99998!important;margin:0!important}
+#dkcAuth,#dkcFeed{display:none}
+nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;height:62px!important;background:#000!important;z-index:99999!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important}
+nav>*{flex:1 1 0!important;min-width:0!important;width:auto!important;text-align:center!important;color:#fff!important}
+body{padding-bottom:70px!important}
+video{width:100%!important;aspect-ratio:16/9!important;height:auto!important;background:#111!important;display:block!important}
+img{max-width:100%!important}
+#dkcTop{min-height:150px!important}
+#liveBox{min-height:150px!important}
+.chips{min-height:44px!important}
+*{animation:none!important;transition:none!important}
+</style>
+<script>
+(function(){
+function fix(){
+document.querySelectorAll('body>*').forEach(function(e){
+if(['dkcAuth','dkcFeed','cmtPanel','side','shade'].includes(e.id))return;
+let r=e.getBoundingClientRect(),s=getComputedStyle(e);
+if((s.position==='fixed'||s.position==='absolute')&&r.width>=innerWidth*0.95&&r.height>=innerHeight*0.95&&+s.zIndex>100)e.remove();
+});
+document.querySelectorAll('nav *').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='Tools')e.textContent='Posts';});
+document.querySelectorAll('video').forEach(function(v,i){v.removeAttribute('autoplay');if(!v.poster)v.poster='https://picsum.photos/800/450?'+(i+10);});
+let seen={};document.querySelectorAll('#dkcBar,#dkcAuthBtn,#searchBox,#dkcTop,#liveBox').forEach(function(e){if(seen[e.id])e.remove();seen[e.id]=1;});
+}
+new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',fix);
+setInterval(fix,200);
+})();
 </script><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DKC GLOBAL</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#0f0f0f;color:#fff;padding-bottom:86px;font-size:15px}
