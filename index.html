@@ -1031,3 +1031,24 @@ if(label.textContent!==lt)label.textContent=lt;
 });
 },1000);
             </script>
+<script>
+setInterval(function(){
+if(document.querySelector('.dkc-postsnav'))return;
+let navs=[...document.querySelectorAll('*')].filter(e=>{
+let t=e.innerText||'';
+return t.includes('Home')&&t.includes('Shorts')&&t.includes('Reels')&&t.includes('Tools')&&e.offsetHeight>40&&e.offsetHeight<110;
+}).sort((a,b)=>a.offsetHeight-b.offsetHeight);
+let nav=navs[0];if(!nav)return;
+let btn=document.createElement('div');btn.className='dkc-postsnav';
+btn.innerHTML='📝<br>Posts';
+btn.style.cssText='color:#fff;font-size:11px;text-align:center;cursor:pointer;padding:4px 6px;line-height:1.2';
+btn.onclick=function(){
+let chip=[...document.querySelectorAll('button,div,span')].find(e=>e!==btn&&e.textContent.trim()==='Posts'&&!e.className.includes('dkc-postsnav'));
+if(chip){chip.click();return}
+let inp=document.querySelector('input[placeholder*="Write comment"]');
+if(inp)inp.scrollIntoView({behavior:'smooth',block:'center'});
+else alert('Posts loading, scroll down');
+};
+nav.appendChild(btn);
+},1000);
+            </script>
