@@ -737,3 +737,23 @@ setTimeout(function(){if(!done){obs.disconnect();b.textContent='Save Profile';b.
 });
 },500);
             </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('img').forEach(function(img){
+if(img.offsetWidth<40||img.offsetWidth>110||!img.offsetParent)return;
+img.style.cssText+=';width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px';
+let p=img.parentElement;
+for(let k=0;k<4&&p;k++){
+if(p.innerText&&p.innerText.length<110&&p.innerText.includes('Dan')&&!p.innerText.includes('Delete')){
+p.style.display='flex';p.style.alignItems='center';p.style.gap='8px';p.style.flexWrap='wrap';break}
+p=p.parentElement}
+});
+let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){
+if(n.nodeValue.includes('👤'))n.nodeValue=n.nodeValue.replaceAll('👤','').trimStart();
+if(n.nodeValue.trim()==='Dan')n.nodeValue='Dan 🤠';
+if(n.nodeValue.includes('Dan 🤠')&&n.parentElement){n.parentElement.style.fontSize='14px';n.parentElement.style.fontWeight='bold'}
+if(n.nodeValue.includes('/2026')&&n.parentElement){n.parentElement.style.fontSize='11px';n.parentElement.style.color='#aaa'}
+}
+},500);
+</script>
