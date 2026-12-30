@@ -141,8 +141,8 @@ async function logout(){if(auth)await auth.signOut();localStorage.removeItem('dk
 async function addPost(){let t=document.getElementById('txt');if(!t.value.trim())return;
 let author=currentUser?(currentUser.displayName||currentUser.email):(localStorage.getItem('dkcUser')||'Daniel Kinga');
 let post={author:author,uid:currentUser.uid,text:t.value.trim(),time:Date.now()};
-if(!currentUser){openBox();toast('Login first to post worldwide');return} await db.collection('posts').add(post);
-t.value='';loadPosts();toast('Post published ✅')}                         
+if(!currentUser){openBox();toast('Login first to post worldwide');return}let b=document.querySelector('.create button');if(b){b.disabled=true;b.textContent='Posting...';} await db.collection('posts').add(post);
+if(b){b.textContent='Posted ✓✓';setTimeout(()=>{b.disabled=false;b.textContent='Create Post';},4000);}t.value='';loadPosts();toast('Post published ✅')}                         
 
 async function loadPosts(){posts.innerHTML='';
 if(db){try{let s=await db.collection('posts').orderBy('time','desc').limit(20).get();s.forEach(d=>drawPost(d.data()));return;}catch(e){}}
