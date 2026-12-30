@@ -1116,3 +1116,13 @@ setInterval(function(){
 document.querySelectorAll('.dkc-postsnav,.dkc-postsnav2').forEach(e=>e.style.display='none');
 },500);
 </script>
+<script>
+setInterval(function(){
+let items=[...document.querySelectorAll('*')].filter(e=>{
+let t=(e.innerText||'').trim();
+return t.endsWith('Posts')&&e.getBoundingClientRect().top>window.innerHeight-120&&e.offsetWidth>30&&e.offsetWidth<120;
+});
+items.sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+items.forEach((e,i)=>{if(i>0)e.style.display='none'});
+},500);
+</script>
