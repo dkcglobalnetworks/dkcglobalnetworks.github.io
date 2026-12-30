@@ -1,4 +1,7 @@
 <script>
+let t3=setInterval(function(){try{d2.remove();}catch(e){}try{dkcLogo.remove();}catch(e){}let s=document.createElement('style');s.textContent='body>*{visibility:visible!important;animation:none!important}';document.head&&document.head.appendChild(s);document.querySelectorAll('body>*').forEach(function(e){let x=e.textContent;if((x.includes('Daniel Chege')||x.includes('DAN KC GLOBAL NETWORKS'))&&x.length<80)e.remove();});},50);
+setTimeout(function(){clearInterval(t3);},20000);
+</script><script>
 let d2=document.createElement('div');d2.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483647;display:flex;align-items:center;justify-content:center';document.documentElement.appendChild(d2);
 let t2=setInterval(function(){if(!d2.firstChild){let i=[...document.images].find(x=>(x.src+x.alt).toLowerCase().includes('logo')||(x.src+x.alt).toLowerCase().includes('dkc'));if(i){let c=i.cloneNode();c.style.cssText='width:78vw;max-width:420px;height:auto';d2.appendChild(c);}}document.querySelectorAll('body>*').forEach(function(e){if(e.textContent.includes('DAN KC GLOBAL NETWORKS')&&e.textContent.length<80)e.remove();});},100);
 setTimeout(function(){d2.remove();},4500);setTimeout(function(){clearInterval(t2);},20000);
