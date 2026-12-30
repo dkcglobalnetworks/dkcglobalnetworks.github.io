@@ -958,3 +958,29 @@ if(hidden)ref.delete();else ref.set({text:clean,at:Date.now()});
 });
 },700);
             </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('.dkc-count5').forEach(e=>e.remove());
+document.querySelectorAll('input[placeholder*="Write comment"]').forEach(function(inp){
+let card=inp.parentElement;
+for(let k=0;k<6&&card;k++){
+if(card.innerText&&card.innerText.includes('Delete'))break;
+card=card.parentElement}
+if(!card)return;
+let matches=[...card.querySelectorAll('*')].filter(e=>{
+let t=(e.innerText||'').trim();
+let badBtn=[...e.querySelectorAll('button')].filter(b=>!b.className.includes('dkc-hidebtn')).length;
+return /^[^:\n]{1,30}:\s\S/.test(t)&&t.length<140&&!t.includes('/2026')&&!t.includes('Delete')&&e.querySelectorAll('div,p,input').length===0&&badBtn===0&&e.style.display!=='none';
+}).sort((a,b)=>a.innerText.length-b.innerText.length);
+let unique=[];matches.forEach(e=>{if(!unique.some(u=>u.innerText.trim()===e.innerText.trim()))unique.push(e)});
+let label=card.querySelector('.dkc-count6');
+if(!label){
+label=document.createElement('div');label.className='dkc-count6';
+label.style.cssText='color:#aaa;font-size:12px;margin:8px 0 4px;clear:both';
+}
+if(unique[0]&&label.nextSibling!==unique[0])unique[0].parentNode.insertBefore(label,unique[0]);
+if(!unique[0]&&!label.parentNode)inp.parentNode.insertBefore(label,inp);
+label.textContent='💬 '+unique.length+(unique.length===1?' comment':' comments');
+});
+},500);
+</script>
