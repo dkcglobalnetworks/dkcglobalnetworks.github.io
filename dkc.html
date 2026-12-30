@@ -1,16 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<body style="margin:0;background:#000;color:#fff;font-family:Arial">
-<div id="s" style="position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9">
-<img src="IMG-20261223-WA0098(1).jpg" style="width:82%;border-radius:24px">
-<p>Connect. Share. Inspire.</p></div>
-<div style="padding:18px 18px 90px">
-<b style="font-size:24px">DKC <span style="color:red">GLOBAL</span></b>
-<span style="float:right">🔍 🔔 ✉️</span>
-<p>➕ Your Story &nbsp; 👤 Sarah &nbsp; 👤 David &nbsp; 👤 Amina</p>
-<p><b>Daniel Kinga Chege</b> <span style="color:#09f">✔</span><br><small style="color:#aaa">@danielkingachege • 2h</small></p>
-<p>Welcome to DKC GLOBAL 🌍</p>
-<img src="IMG-20261223-WA0098(1).jpg" style="width:100%;border-radius:20px">
-<p>❤️ 12.4K &nbsp; 💬 856 &nbsp; ↗️ 2.1K</p></div>
-<div style="position:fixed;bottom:0;left:0;right:0;background:#050505;display:flex;justify-content:space-around;padding:12px;text-align:center;font-size:12px">
-<div style="color:red">🏠<br>Home</div><div>🧭<br>Discover</div><div style="background:red;width:48px;height:48px;border-radius:50%;font-size:32px">+</div><div>💬<br>Messages</div><div>👤<br>Profile</div></div>
-<script>setTimeout(()=>s.style.display='none',3000)</script>
+<title>DKC GLOBAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;padding-bottom:72px}
+header{height:58px;display:flex;align-items:center;gap:9px;padding:8px 10px;background:#050505;position:sticky;top:0;z-index:10}
+.burger{font-size:26px;background:none;border:0;color:#fff}
+.logo{width:42px;height:42px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:12px;flex:0 0 42px}
+.brand{font-size:21px;font-weight:900;white-space:nowrap}
+.cntr{margin-left:auto;font-weight:900;font-size:18px}
+.search{margin:12px;background:#1c1c1e;border:1px solid #333;border-radius:30px;padding:14px 16px;color:#aaa}
+.top{background:#071426;padding:16px 12px}
+.top h1{font-size:25px;margin-bottom:14px}
+.create{background:#0d213d;border:1px solid #234;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center}
+.crown{font-size:34px}
+.create input{flex:1;min-width:0;background:#132a47;border:1px solid #345;border-radius:25px;padding:13px;color:#fff}
+.create button{background:#ffc107;border:0;border-radius:25px;padding:13px 16px;font-weight:900}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:16px 12px 8px;background:#071426}
+.story{text-align:center;font-size:13px;flex:0 0 68px}
+.circle{width:64px;height:64px;border:3px solid #ffc107;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#111;margin-bottom:5px}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:14px 12px}
+.chip{background:#151515;border:1px solid #333;color:#fff;border-radius:13px;padding:11px 18px;font-weight:800;white-space:nowrap}
+.chip.on{background:#ffc107;color:#000;border-color:#ffc107}
+.live{margin:4px 12px 16px;border-radius:18px;padding:18px;background:linear-gradient(120deg,#3b0764,#b91c1c,#f59e0b)}
+.badge{display:inline-block;background:red;padding:6px 12px;border-radius:8px;font-weight:900}
+.live h2{font-size:29px;margin:14px 0 7px}
+.live button{margin-top:16px;background:#fff;border:0;border-radius:25px;padding:12px 20px;font-weight:900}
+video{width:100%;aspect-ratio:16/9;background:#111;display:block}
+.post{margin:12px;background:#111;border:1px solid #222;border-radius:14px;padding:14px}
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#000;border-top:1px solid #222;display:flex;z-index:20}
+nav button{flex:1;background:none;border:0;color:#fff;font-size:11px;min-width:0}
+nav span{display:block;font-size:22px}
+</style></head>
+<body>
+<header><button class="burger">☰</button><div class="logo">DKC</div><div class="brand">DKC GLOBAL</div><div class="cntr">CNTR</div></header>
+<div class="search">🔍 Search DKC Global...</div>
+<section class="top"><h1>Good Morning, Daniel 👋</h1>
+<div class="create"><div class="crown">👑</div><input id="txt" placeholder="What's happening in your world?"><button onclick="addPost()">Create Post</button></div>
+<div class="stories">
+<div class="story"><div class="circle">➕</div>Your Story</div>
+<div class="story"><div class="circle">👑</div>Daniel</div>
+<div class="story"><div class="circle">🎵</div>Music</div>
+<div class="story"><div class="circle">📰</div>News</div>
+<div class="story"><div class="circle">⚽</div>Sports</div>
+<div class="story"><div class="circle">🎙️</div>Podcast</div>
+</div></section>
+<div class="chips"><button class="chip on">All</button><button class="chip">Videos</button><button class="chip">Shorts</button><button class="chip">Live</button><button class="chip">Music</button><button class="chip">News</button></div>
+<section class="live"><span class="badge">🔴 LIVE NOW</span><h2>DKC Morning Show</h2><p>👑 Daniel Kinga • 1.2K watching</p><button>▶ Watch Live</button></section>
+<div id="posts"></div>
+<video controls poster="https://picsum.photos/800/450?10" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+<nav>
+<button><span>🏠</span>Home</button><button><span>▶️</span>Shorts</button><button><span>🔴</span>Live</button><button><span>➕</span>Create</button><button><span>🎬</span>Reels</button><button><span>👤</span>Profile</button><button><span>📝</span>Posts</button>
+</nav>
+<script>
+function addPost(){let t=document.getElementById('txt');if(!t.value.trim())return;let d=document.createElement('div');d.className='post';d.innerHTML='<b>👑 Daniel Kinga</b><p style="margin-top:8px"></p>';d.querySelector('p').textContent=t.value;document.getElementById('posts').prepend(d);t.value='';}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
+</script>
+</body></html>
