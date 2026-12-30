@@ -1210,22 +1210,3 @@ body{padding-bottom:64px!important}
 .dkc-bottom{visibility:hidden!important}
 #dkcBar{position:fixed!important;bottom:0!important;left:0!important;right:0!important;height:64px!important;transform:none!important}
 </style>
-<style>
-html{background:#000}
-body{padding-bottom:64px!important}
-nav{visibility:hidden!important}
-#dkcBar{position:fixed!important;bottom:0!important;left:0!important;right:0!important;height:64px!important;z-index:999999!important}
-img{max-width:100%}
-</style>
-<script>
-// EDIT HERE ONLY
-let barHeight='64px';
-let checkEvery=300;
-// DO NOT EDIT BELOW
-setInterval(function(){
-let b=document.getElementById('dkcBar');
-if(b){b.style.display='grid';b.style.position='fixed';b.style.bottom='0';b.style.height=barHeight;document.body.appendChild(b);}
-document.querySelectorAll('nav').forEach(n=>n.style.visibility='hidden');
-document.body.style.paddingBottom=barHeight;
-},checkEvery);
-</script>
