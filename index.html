@@ -1171,3 +1171,19 @@ if(p)p.classList.add('dkc-bottom');
 .dkc-bottom{width:100vw!important;left:0!important;right:0!important}
 .dkc-bottom>*{margin:0!important;min-width:0!important}
 </style>
+<div id="dkcBar" style="position:fixed;left:0;right:0;bottom:0;height:58px;background:#000;z-index:999999;display:flex">
+</div>
+<script>
+let items=[['🏠','Home'],['▶️','Shorts'],['🔴','Live'],['➕','Create'],['🎬','Reels'],['👤','You'],['📝','Posts']];
+let bar=document.getElementById('dkcBar');
+items.forEach(function(x){
+let b=document.createElement('button');
+b.innerHTML='<div style="font-size:22px;line-height:26px;height:26px">'+x[0]+'</div><div style="font-size:10px;color:#fff">'+x[1]+'</div>';
+b.style.cssText='flex:1;background:none;border:0;color:#fff;padding:4px 0';
+b.onclick=function(){
+let t=[...document.querySelectorAll('button,a,div,span')].find(e=>!bar.contains(e)&&(e.innerText||'').trim().endsWith(x[1])&&e.getBoundingClientRect().top>window.innerHeight-140);
+if(t)t.click(); else window.scrollTo(0,0);
+};
+bar.appendChild(b);
+});
+</script>
