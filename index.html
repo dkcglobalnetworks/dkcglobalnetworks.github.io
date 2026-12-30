@@ -1218,3 +1218,12 @@ body{padding-bottom:64px!important}
 let b=document.getElementById('dkcBar');
 if(b&&b.parentElement!==document.body)document.body.appendChild(b);
 </script>
+<style>
+#dkcBar,#dkcBar *{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#dkcBar{position:fixed!important;inset:auto 0 0 0!important;height:64px!important;display:grid!important;visibility:visible!important;opacity:1!important;z-index:2147483647!important;pointer-events:auto!important;transform:none!important}
+#dkcBar button{pointer-events:auto!important}
+</style>
+<script>
+let b=document.getElementById('dkcBar');
+new MutationObserver(()=>{if(b.style.display=='none'||b.style.visibility=='hidden'||b.style.opacity=='0'){b.style.setProperty('display','grid','important');b.style.setProperty('visibility','visible','important');b.style.setProperty('opacity','1','important');}}).observe(b,{attributes:true,attributeFilter:['style','class']});
+</script>
