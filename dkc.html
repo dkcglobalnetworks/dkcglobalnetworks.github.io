@@ -151,4 +151,5 @@ function drawPost(p){let d=document.createElement('div');d.className='post';d.in
 window.addEventListener('error',function(){toast('DKC system protected. No crash.');});
 window.addEventListener('offline',function(){toast('No internet. DKC offline mode.');});
 window.addEventListener('online',function(){toast('Internet back ✅');});
+let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1';s.onload=function(){let v=document.querySelector('video');let u='https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';if(window.Hls&&Hls.isSupported()){let h=new Hls({startLevel:0,capLevelToPlayerSize:true});h.loadSource(u);h.attachMedia(v);}else{v.src=u;}};document.head.appendChild(s);
 </script></body></html>
