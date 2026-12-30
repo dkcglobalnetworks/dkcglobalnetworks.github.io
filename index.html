@@ -1137,3 +1137,14 @@ window.alert=function(m){if(String(m).includes('Hidden'))return;dkcAlert(m)};
 const dkcAlert2=window.alert;
 window.alert=function(m){if(String(m).toLowerCase().includes('hidden'))return;dkcAlert2(m)};
 </script>
+<style>
+.dkc-bottom{display:flex!important;overflow:hidden!important}
+.dkc-bottom>*{flex:1!important;min-width:0!important}
+.dkc-bottom>*:nth-child(n+7){display:none!important}
+</style>
+<script>
+setInterval(function(){
+let h=[...document.querySelectorAll('*')].find(e=>(e.innerText||'').trim().endsWith('Home')&&e.getBoundingClientRect().top>window.innerHeight-120&&e.offsetWidth<120);
+if(h&&h.parentElement)h.parentElement.classList.add('dkc-bottom');
+},100);
+</script>
