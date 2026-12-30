@@ -109,7 +109,8 @@ const DKC_PAGES={
 "Sports":["⚽","Football, highlights and live talk."],
 "News":["📰","Kenya, Qatar, Africa and world news."],
 "Comedy":["😂","Funny videos and challenges."]};
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",storageBucket:"YOUR_PROJECT.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+const firebaseConfig={apiKey:"AIzaSyDzn1oYziHeN-4kkTjmoJCZqNbgTiwFwa8",authDomain:"dkc-global.firebaseapp.com",projectId:"dkc-global",storageBucket:"dkc-global.firebasestorage.app",messagingSenderId:"122744000738",appId:"1:122744000738:web:3def293756978efd28cebb",measurementId:"G-SRP31CH3EM"};
+  
 let db=null,auth=null,currentUser=null;
 if(!firebaseConfig.apiKey.includes("YOUR_")){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
 auth.onAuthStateChanged(u=>{currentUser=u;if(u){hello.textContent='Welcome, '+(u.displayName||u.email)+' 👋';userInfo.textContent='Logged in: '+u.email;}loadPosts();});}else{loadPosts();}
