@@ -1052,3 +1052,36 @@ else alert('Posts loading, scroll down');
 nav.appendChild(btn);
 },1000);
             </script>
+<script>
+setInterval(function(){
+let old=document.querySelector('.dkc-postsnav');
+if(old)old.style.display='none';
+if(document.querySelector('.dkc-postsnav2'))return;
+let navs=[...document.querySelectorAll('*')].filter(e=>{
+let t=e.innerText||'';
+return t.includes('Home')&&t.includes('Shorts')&&t.includes('Reels')&&t.includes('Tools')&&e.offsetHeight>40&&e.offsetHeight<110;
+}).sort((a,b)=>a.offsetHeight-b.offsetHeight);
+let nav=navs[0];if(!nav)return;
+let toolsItem=[...nav.children].find(c=>c.innerText&&c.innerText.includes('Tools'));
+if(!toolsItem)return;
+let btn=toolsItem.cloneNode(true);
+btn.className='dkc-postsnav2';
+btn.removeAttribute('onclick');
+btn.innerHTML=btn.innerHTML.replace(/Tools/g,'Posts').replace(/⚡|⚡️/g,'📝');
+btn.style.flex='1';btn.style.textAlign='center';btn.style.cursor='pointer';
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();
+try{if(typeof showPosts==='function')return showPosts()}catch(x){}
+try{if(typeof filterPosts==='function')return filterPosts()}catch(x){}
+try{if(typeof setFilter==='function')return setFilter('Posts')}catch(x){}
+try{if(typeof showSection==='function')return showSection('posts')}catch(x){}
+let chip=[...document.querySelectorAll('button,div,span')].find(el=>el.textContent.trim()==='Posts'&&el.getBoundingClientRect().top<650&&el.getBoundingClientRect().top>0);
+if(chip){chip.click();window.scrollTo({top:0,behavior:'smooth'});return}
+let sec=document.getElementById('posts')||document.getElementById('postsSection')||document.getElementById('postFeed')||document.getElementById('feedPosts');
+if(sec){sec.style.display='block';sec.scrollIntoView({behavior:'smooth'});return}
+let inp=document.querySelector('input[placeholder*="Write comment"]');
+if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});return}
+alert('Posts section not found');
+};
+nav.appendChild(btn);
+},1000);
+</script>
