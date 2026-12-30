@@ -683,3 +683,39 @@ setInterval(function(){let seen=false;document.querySelectorAll('div').forEach(f
 <script>
 setInterval(function(){let i=document.querySelector('input[placeholder*="Profile photo link"]');if(!i||i.dataset.dkc)return;i.dataset.dkc=1;let b=document.createElement('button');b.textContent='📸 Upload Photo';b.style.cssText='width:100%;padding:14px;margin:8px 0;border-radius:12px;background:#fff;color:#000;font-weight:bold';let f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';b.onclick=function(e){e.preventDefault();f.click()};f.onchange=function(){let file=f.files[0];if(!file)return;let img=new Image();img.onload=function(){let c=document.createElement('canvas');c.width=c.height=200;let x=c.getContext('2d');let s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);i.value=c.toDataURL('image/jpeg',0.7);i.dispatchEvent(new Event('input',{bubbles:true}));b.textContent='✅ Photo ready, tap Save Profile'};img.src=URL.createObjectURL(file)};i.after(b);b.after(f)},500);
 </script>
+<script>
+setInterval(function(){
+let i=document.querySelector('input[placeholder*="Profile photo link"]');
+if(!i)return;
+let av=[...document.querySelectorAll('img')].find(x=>x.offsetWidth>70&&x.offsetWidth<140&&x.offsetParent);
+if(i.value.startsWith('data:image')){i.style.display='none';if(av&&av.src!==i.value)av.src=i.value}
+let b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Upload Photo')||x.textContent.includes('Photo ready'));
+if(!b||b.dataset.crop)return;b.dataset.crop=1;
+let nb=b.cloneNode(true);nb.textContent='📸 Upload Photo';b.replaceWith(nb);
+nb.onclick=function(e){e.preventDefault();
+let f=document.createElement('input');f.type='file';f.accept='image/*';
+f.onchange=function(){let file=f.files[0];if(!file)return;
+let img=new Image();img.onload=function(){
+let zoom=1,dx=0,dy=0,drag=null;
+let m=document.createElement('div');
+m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff';
+m.innerHTML='<h3>Drag photo to crop</h3><div id="cropBox" style="width:300px;height:300px;border-radius:50%;overflow:hidden;border:3px solid red;position:relative;touch-action:none"><img id="cropImg" style="position:absolute;max-width:none"></div><input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" style="width:280px"><button id="cropUse" style="padding:14px 40px;border-radius:12px;background:red;color:#fff;font-weight:bold;border:0">✅ Use Photo</button><button id="cropCancel" style="padding:12px 40px;border-radius:12px">Cancel</button>';
+document.body.appendChild(m);
+let ci=m.querySelector('#cropImg');ci.src=img.src;
+function draw(){let s=Math.max(300/img.width,300/img.height)*zoom;ci.style.width=img.width*s+'px';ci.style.height=img.height*s+'px';ci.style.left=(300-img.width*s)/2+dx+'px';ci.style.top=(300-img.height*s)/2+dy+'px';ci.dataset.s=s}
+draw();
+m.querySelector('#cropZoom').oninput=function(){zoom=+this.value;draw()};
+let box=m.querySelector('#cropBox');
+box.onpointerdown=function(e){drag={x:e.clientX-dx,y:e.clientY-dy};box.setPointerCapture(e.pointerId)};
+box.onpointermove=function(e){if(!drag)return;dx=e.clientX-drag.x;dy=e.clientY-drag.y;draw()};
+box.onpointerup=function(){drag=null};
+m.querySelector('#cropCancel').onclick=function(){m.remove()};
+m.querySelector('#cropUse').onclick=function(){
+let s=+ci.dataset.s,left=(300-img.width*s)/2+dx,top=(300-img.height*s)/2+dy;
+let c=document.createElement('canvas');c.width=c.height=400;
+c.getContext('2d').drawImage(img,-left/s,-top/s,300/s,300/s,0,0,400,400);
+i.value=c.toDataURL('image/jpeg',0.8);i.style.display='none';
+if(av)av.src=i.value;nb.textContent='✅ Photo ready, tap Save Profile';m.remove()};
+};img.src=URL.createObjectURL(file)};f.click()};
+},500);
+</script>
