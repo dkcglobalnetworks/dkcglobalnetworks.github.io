@@ -2,23 +2,27 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DKC GLOBAL</title>
+<title>DKC GLOBAL - Watch, Learn, Earn, Connect</title>
+<meta name="description" content="DKC GLOBAL international platform for videos, live, learning, business, marketing, POS and entertainment.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#000;color:#fff;padding-bottom:72px}
-header{height:58px;display:flex;align-items:center;gap:9px;padding:8px 10px;background:#050505;position:sticky;top:0;z-index:10}
-.burger{font-size:26px;background:none;border:0;color:#fff}
-.logo{width:42px;height:42px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:12px;flex:0 0 42px}
-.brand{font-size:21px;font-weight:900;white-space:nowrap}
-.cntr{margin-left:auto;font-weight:900;font-size:18px}
+header{height:58px;display:flex;align-items:center;gap:7px;padding:8px;background:#050505;position:sticky;top:0;z-index:10}
+.burger{font-size:24px;background:none;border:0;color:#fff}
+.logo{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:11px;flex:0 0 40px}
+.brand{font-size:19px;font-weight:900;white-space:nowrap}
+.cntr{margin-left:auto;font-weight:900;font-size:17px}
+.gear{font-size:22px;background:none;border:0}
+.admin{background:#e50914;color:#fff;border:2px solid #fff;border-radius:30px;padding:8px 14px;font-weight:900}
 .search{margin:12px;background:#1c1c1e;border:1px solid #333;border-radius:30px;padding:14px 16px;color:#aaa}
 .top{background:#071426;padding:16px 12px}
-.top h1{font-size:25px;margin-bottom:14px}
+.top h1{font-size:25px;margin-bottom:6px}
+.top p{color:#bcd;margin-bottom:14px}
 .create{background:#0d213d;border:1px solid #234;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center}
 .crown{font-size:34px}
 .create input{flex:1;min-width:0;background:#132a47;border:1px solid #345;border-radius:25px;padding:13px;color:#fff}
-.create button{background:#ffc107;border:0;border-radius:25px;padding:13px 16px;font-weight:900}
-.stories{display:flex;gap:16px;overflow-x:auto;padding:16px 12px 8px;background:#071426}
+.create button{background:#ffc107;border:0;border-radius:25px;padding:13px 16px;font-weight:900;white-space:nowrap}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:16px 0 8px;background:#071426}
 .story{text-align:center;font-size:13px;flex:0 0 68px}
 .circle{width:64px;height:64px;border:3px solid #ffc107;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#111;margin-bottom:5px}
 .chips{display:flex;gap:9px;overflow-x:auto;padding:14px 12px}
@@ -27,17 +31,35 @@ header{height:58px;display:flex;align-items:center;gap:9px;padding:8px 10px;back
 .live{margin:4px 12px 16px;border-radius:18px;padding:18px;background:linear-gradient(120deg,#3b0764,#b91c1c,#f59e0b)}
 .badge{display:inline-block;background:red;padding:6px 12px;border-radius:8px;font-weight:900}
 .live h2{font-size:29px;margin:14px 0 7px}
-.live button{margin-top:16px;background:#fff;border:0;border-radius:25px;padding:12px 20px;font-weight:900}
+.btn{margin-top:16px;background:#fff;border:0;border-radius:25px;padding:12px 20px;font-weight:900}
+.btn.yellow{background:#ffc107}
+h2.sec{font-size:22px;margin:22px 12px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{background:#0d213d;border:1px solid #234;border-radius:16px;padding:16px}
+.card .icon{font-size:34px;margin-bottom:9px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:#bcd;font-size:14px;line-height:1.4}
+.price{color:#ffc107;font-weight:900;font-size:17px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px;text-align:center}
+.stat{background:#111;border:1px solid #222;border-radius:14px;padding:14px 4px}
+.stat b{color:#ffc107;font-size:19px;display:block}
+.stat span{font-size:12px;color:#aaa}
 video{width:100%;aspect-ratio:16/9;background:#111;display:block}
+.vtitle{padding:12px}
+.vtitle p{color:#aaa;margin-top:5px}
 .post{margin:12px;background:#111;border:1px solid #222;border-radius:14px;padding:14px}
+.banner{margin:16px 12px;border-radius:18px;padding:20px;background:linear-gradient(120deg,#071426,#0d213d);border:1px solid #ffc107}
+.banner h2{font-size:25px;margin-bottom:8px}
+.banner p{color:#bcd;line-height:1.5}
+footer{padding:26px 16px;color:#888;text-align:center;line-height:1.7;font-size:14px}
 nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#000;border-top:1px solid #222;display:flex;z-index:20}
 nav button{flex:1;background:none;border:0;color:#fff;font-size:11px;min-width:0}
 nav span{display:block;font-size:22px}
 </style></head>
 <body>
-<header><button class="burger">☰</button><div class="logo">DKC</div><div class="brand">DKC GLOBAL</div><div class="cntr">CNTR</div></header>
-<div class="search">🔍 Search DKC Global...</div>
-<section class="top"><h1>Good Morning, Daniel 👋</h1>
+<header><button class="burger">☰</button><div class="logo">DKC</div><div class="brand">DKC GLOBAL</div><div class="cntr">CNTR</div><button class="gear">⚙️</button><button class="admin">ADMIN</button></header>
+<div class="search">🔍 Search videos, courses, products, creators...</div>
+<section class="top"><h1>Good Morning, Daniel 👋</h1><p>Watch • Learn • Earn • Sell • Connect Worldwide 🌍</p>
 <div class="create"><div class="crown">👑</div><input id="txt" placeholder="What's happening in your world?"><button onclick="addPost()">Create Post</button></div>
 <div class="stories">
 <div class="story"><div class="circle">➕</div>Your Story</div>
@@ -46,13 +68,89 @@ nav span{display:block;font-size:22px}
 <div class="story"><div class="circle">📰</div>News</div>
 <div class="story"><div class="circle">⚽</div>Sports</div>
 <div class="story"><div class="circle">🎙️</div>Podcast</div>
+<div class="story"><div class="circle">💼</div>Business</div>
+<div class="story"><div class="circle">🎓</div>Learn</div>
 </div></section>
-<div class="chips"><button class="chip on">All</button><button class="chip">Videos</button><button class="chip">Shorts</button><button class="chip">Live</button><button class="chip">Music</button><button class="chip">News</button></div>
-<section class="live"><span class="badge">🔴 LIVE NOW</span><h2>DKC Morning Show</h2><p>👑 Daniel Kinga • 1.2K watching</p><button>▶ Watch Live</button></section>
+<div class="chips"><button class="chip on">All</button><button class="chip">Videos</button><button class="chip">Shorts</button><button class="chip">Live</button><button class="chip">Music</button><button class="chip">News</button><button class="chip">Business</button><button class="chip">Learning</button><button class="chip">Market</button><button class="chip">POS</button></div>
+<section class="live"><span class="badge">🔴 LIVE NOW</span><h2>DKC Morning Show</h2><p>👑 Daniel Kinga • 1.2K watching • Worldwide</p><button class="btn">▶ Watch Live</button></section>
+<div class="stats">
+<div class="stat"><b>1.2K</b><span>Watching</span></div>
+<div class="stat"><b>50K+</b><span>Members</span></div>
+<div class="stat"><b>120+</b><span>Countries</span></div>
+<div class="stat"><b>24/7</b><span>Live</span></div>
+</div>
 <div id="posts"></div>
+<h2 class="sec">🔥 Trending Now</h2>
 <video controls poster="https://picsum.photos/800/450?10" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+<div class="vtitle"><h3>DKC Global Entertainment</h3><p>👑 Daniel Kinga • 125K views • Fun, Music, Culture</p></div>
+<h2 class="sec">💰 Earn and Grow</h2>
+<div class="grid">
+<div class="card"><div class="icon">🎬</div><h3>Creator Rewards</h3><p>Upload videos, reels and live shows. Earn from views, gifts and fans.</p></div>
+<div class="card"><div class="icon">📢</div><h3>Advertise</h3><p>Promote your business to customers in Kenya, Qatar and worldwide.</p></div>
+<div class="card"><div class="icon">🛍️</div><h3>DKC Market</h3><p>Sell products, fashion, electronics, services and digital goods.</p></div>
+<div class="card"><div class="icon">🤝</div><h3>Affiliate</h3><p>Share products and courses. Earn commission on every sale.</p></div>
+</div>
+<h2 class="sec">🎓 Learn Modern Skills</h2>
+<div class="grid">
+<div class="card"><div class="icon">💻</div><h3>Web Development</h3><p>HTML, CSS, JavaScript, apps and modern technology.</p><div class="price">From $19</div></div>
+<div class="card"><div class="icon">📱</div><h3>Digital Marketing</h3><p>Social media, ads, branding, content and online sales.</p><div class="price">From $15</div></div>
+<div class="card"><div class="icon">🤖</div><h3>AI Technology</h3><p>Learn AI tools for business, content and productivity.</p><div class="price">From $25</div></div>
+<div class="card"><div class="icon">💵</div><h3>Business and Money</h3><p>Start a business, manage money and grow income online.</p><div class="price">From $10</div></div>
+</div>
+<h2 class="sec">🛒 Featured Market</h2>
+<div class="grid">
+<div class="card"><div class="icon">👕</div><h3>DKC Fashion</h3><p>Official DKC Global clothing and merchandise.</p><div class="price">$20</div></div>
+<div class="card"><div class="icon">🎧</div><h3>Music and Media</h3><p>Promote music, videos, podcasts and events.</p><div class="price">$30</div></div>
+</div>
+<section class="banner"><h2>🚀 Grow Your Brand Worldwide</h2><p>DKC GLOBAL is your platform for entertainment, education, business, marketing and community. Creators, companies, teachers and sellers can reach a global audience in one place.</p><button class="btn yellow">Start Advertising</button></section>
+<h2 class="sec">🌍 Explore DKC</h2>
+<div class="grid">
+<div class="card"><div class="icon">🎵</div><h3>Music</h3><p>Songs, artists, DJ mixes and concerts.</p></div>
+<div class="card"><div class="icon">⚽</div><h3>Sports</h3><p>Football, highlights, talk shows and live scores.</p></div>
+<div class="card"><div class="icon">📰</div><h3>News</h3><p>Kenya, Qatar, Africa and world news.</p></div>
+<div class="card"><div class="icon">😂</div><h3>Comedy and Fun</h3><p>Shorts, reels, challenges and entertainment.</p></div>
+</div>
+<h2 class="sec">⭐ DKC Premium</h2>
+<div class="grid">
+<div class="card"><div class="icon">👑</div><h3>Premium Member</h3><p>No ads, exclusive live shows, courses and downloads.</p><div class="price">$5/month</div></div>
+<div class="card"><div class="icon">💼</div><h3>Business Pro</h3><p>Shop, ads, analytics, customers and brand page.</p><div class="price">$15/month</div></div>
+<div class="card"><div class="icon">👛</div><h3>DKC Wallet</h3><p>Receive gifts, course sales, market sales and rewards.</p><div class="price">$0.00</div></div>
+<div class="card"><div class="icon">🎁</div><h3>Send Gifts</h3><p>Support creators during live shows and videos.</p><div class="price">From $1</div></div>
+</div>
+<h2 class="sec">🌐 International Services</h2>
+<div class="grid">
+<div class="card"><div class="icon">💼</div><h3>Jobs</h3><p>Find work, hire talent and offer services worldwide.</p></div>
+<div class="card"><div class="icon">🎟️</div><h3>Events</h3><p>Concerts, conferences, sports and online events.</p></div>
+<div class="card"><div class="icon">🏠</div><h3>Property</h3><p>Houses, rooms, land and rentals in Kenya and Qatar.</p></div>
+<div class="card"><div class="icon">🚗</div><h3>Cars</h3><p>Buy, sell and advertise vehicles and transport.</p></div>
+<div class="card"><div class="icon">✈️</div><h3>Travel</h3><p>Flights, hotels, tours and travel offers.</p></div>
+<div class="card"><div class="icon">❤️</div><h3>Community</h3><p>Groups, charity, culture, faith and family.</p></div>
+</div>
+<h2 class="sec">🧾 DKC POS and Payments</h2>
+<div class="grid">
+<div class="card"><div class="icon">🧾</div><h3>POS Machine</h3><p>Accept card payments in shops, restaurants, salons and events.</p><div class="price">Tap • Chip • Swipe</div></div>
+<div class="card"><div class="icon">📷</div><h3>QR Payment</h3><p>Customer scans QR code and pays instantly from phone.</p><div class="price">M-PESA • Card • Wallet</div></div>
+<div class="card"><div class="icon">📶</div><h3>NFC Tap to Pay</h3><p>Tap phone, card or smartwatch to pay in seconds.</p></div>
+<div class="card"><div class="icon">🖨️</div><h3>Receipt Printer</h3><p>Print receipts, tickets, invoices and labels.</p></div>
+<div class="card"><div class="icon">🔫</div><h3>Barcode Scanner</h3><p>Scan products, stock, tickets and membership cards.</p></div>
+<div class="card"><div class="icon">💳</div><h3>Card Reader</h3><p>Connect Bluetooth card reader to phone or tablet.</p></div>
+</div>
+<h2 class="sec">📺 Connect All Devices</h2>
+<div class="grid">
+<div class="card"><div class="icon">📱</div><h3>Phone and Tablet</h3><p>Android and iPhone app for watching, selling and learning.</p></div>
+<div class="card"><div class="icon">📺</div><h3>Smart TV</h3><p>Watch DKC Live, movies, music and sports on big screen.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Computer</h3><p>Creator studio, business dashboard, POS and analytics.</p></div>
+<div class="card"><div class="icon">⌚</div><h3>Smartwatch</h3><p>Notifications, payments, live alerts and messages.</p></div>
+<div class="card"><div class="icon">🚗</div><h3>Car Screen</h3><p>Music, podcasts, radio and navigation offers.</p></div>
+<div class="card"><div class="icon">🎮</div><h3>Gaming</h3><p>Games, tournaments, live gaming and rewards.</p></div>
+<div class="card"><div class="icon">🔊</div><h3>Speaker</h3><p>DKC Radio, music and podcasts by voice command.</p></div>
+<div class="card"><div class="icon">📡</div><h3>Bluetooth and Wi-Fi</h3><p>Connect POS, printer, scanner, TV and speakers.</p></div>
+</div>
+<section class="banner"><h2>🏪 DKC Business System</h2><p>One system for shop POS, online market, stock, staff, customers, invoices, reports and marketing. For small shops and big companies worldwide.</p><button class="btn yellow">Get DKC POS</button></section>
+<section class="banner"><h2>📲 DKC GLOBAL App Coming</h2><p>Android, iPhone, Smart TV and Web. One account for videos, learning, shopping, business and live entertainment everywhere.</p><button class="btn yellow">Join Waiting List</button></section>
+<footer><b style="color:#fff">DKC GLOBAL NETWORKS</b><br>Watch • Learn • Earn • Sell • Connect<br>© 2026 DKC GLOBAL. All rights reserved.</footer>
 <nav>
-<button><span>🏠</span>Home</button><button><span>▶️</span>Shorts</button><button><span>🔴</span>Live</button><button><span>➕</span>Create</button><button><span>🎬</span>Reels</button><button><span>👤</span>Profile</button><button><span>📝</span>Posts</button>
+<button onclick="scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button><button><span>▶️</span>Shorts</button><button><span>🔴</span>Live</button><button><span>➕</span>Create</button><button><span>🎬</span>Reels</button><button><span>👤</span>Profile</button><button><span>📝</span>Posts</button>
 </nav>
 <script>
 function addPost(){let t=document.getElementById('txt');if(!t.value.trim())return;let d=document.createElement('div');d.className='post';d.innerHTML='<b>👑 Daniel Kinga</b><p style="margin-top:8px"></p>';d.querySelector('p').textContent=t.value;document.getElementById('posts').prepend(d);t.value='';}
