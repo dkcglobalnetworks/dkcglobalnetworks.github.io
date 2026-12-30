@@ -680,3 +680,6 @@ setInterval(function(){let seen=false;document.querySelectorAll('div').forEach(f
 <script>
 setInterval(function(){let seen=false;document.querySelectorAll('div').forEach(function(d){if(d.querySelector('div,input,button'))return;let t=d.innerText.trim();if(/^Dan:\s*(👋\s*Hi|Hi\s*👋|Hi)?$/.test(t)){if(seen||t==='Dan:')d.style.display='none';else seen=true;}});},500);
 </script>
+<script>
+setInterval(function(){let i=document.querySelector('input[placeholder*="Profile photo link"]');if(!i||i.dataset.dkc)return;i.dataset.dkc=1;let b=document.createElement('button');b.textContent='📸 Upload Photo';b.style.cssText='width:100%;padding:14px;margin:8px 0;border-radius:12px;background:#fff;color:#000;font-weight:bold';let f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';b.onclick=function(e){e.preventDefault();f.click()};f.onchange=function(){let file=f.files[0];if(!file)return;let img=new Image();img.onload=function(){let c=document.createElement('canvas');c.width=c.height=200;let x=c.getContext('2d');let s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);i.value=c.toDataURL('image/jpeg',0.7);i.dispatchEvent(new Event('input',{bubbles:true}));b.textContent='✅ Photo ready, tap Save Profile'};img.src=URL.createObjectURL(file)};i.after(b);b.after(f)},500);
+</script>
