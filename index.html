@@ -1227,3 +1227,7 @@ if(b&&b.parentElement!==document.body)document.body.appendChild(b);
 let b=document.getElementById('dkcBar');
 new MutationObserver(()=>{if(b.style.display=='none'||b.style.visibility=='hidden'||b.style.opacity=='0'){b.style.setProperty('display','grid','important');b.style.setProperty('visibility','visible','important');b.style.setProperty('opacity','1','important');}}).observe(b,{attributes:true,attributeFilter:['style','class']});
 </script>
+<style>
+#dkcBar{display:flex!important;flex-direction:row!important;justify-content:space-around!important;align-items:center!important}
+#dkcBar>*{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important}
+</style>
