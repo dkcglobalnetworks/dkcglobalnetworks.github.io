@@ -1097,3 +1097,17 @@ alert('FNS: '+fns.join(', ')+'\n\nIDS: '+ids.join(', '));
 };
 },1000);
 </script>
+<script>
+setInterval(function(){
+let btn=document.querySelector('.dkc-postsnav2');
+if(!btn||btn.dataset.fixed)return;
+btn.dataset.fixed='1';
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();
+try{dkcOpenFeed()}catch(x){}
+setTimeout(function(){
+let sec=document.getElementById('dkcPosts')||document.getElementById('dkcFeed');
+if(sec){sec.style.display='block';sec.scrollIntoView({behavior:'smooth',block:'start'})}
+},600);
+};
+},1000);
+</script>
