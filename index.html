@@ -776,3 +776,18 @@ name.style.margin='0';img.dataset.moved=1;
 });
 },500);
 </script>
+<script>
+setInterval(function(){
+document.querySelectorAll('img').forEach(function(img){
+if(img.offsetWidth<25||img.offsetWidth>50||!img.offsetParent)return;
+img.style.float='left';img.style.margin='0 8px 6px 0';
+let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){
+if(n.nodeValue.includes('Dan 🤠')&&n.nodeValue.includes('/2026')==false&&n.parentElement){
+let p=n.parentElement;
+if(p.innerText.includes('/2026')){p.style.paddingTop='8px';p.style.minHeight='36px'}
+}
+}
+});
+},500);
+</script>
