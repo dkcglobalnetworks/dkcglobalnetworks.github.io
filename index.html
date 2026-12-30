@@ -719,3 +719,21 @@ if(av)av.src=i.value;nb.textContent='✅ Photo ready, tap Save Profile';m.remove
 };img.src=URL.createObjectURL(file)};f.click()};
 },500);
 </script>
+<script>
+setInterval(function(){
+let b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Save Profile');
+if(!b||b.dataset.notify)return;b.dataset.notify=1;
+b.addEventListener('click',function(){
+let old=b.style.background;b.textContent='⏳ Saving...';b.disabled=true;
+let done=false;
+let obs=new MutationObserver(function(){
+if(document.body.innerText.includes('Profile saved')&&!done){
+done=true;obs.disconnect();
+b.textContent='✅ Profile Saved!';b.style.background='green';
+setTimeout(function(){b.textContent='Save Profile';b.style.background=old;b.disabled=false},3000);
+}});
+obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+setTimeout(function(){if(!done){obs.disconnect();b.textContent='Save Profile';b.style.background=old;b.disabled=false}},6000);
+});
+},500);
+            </script>
