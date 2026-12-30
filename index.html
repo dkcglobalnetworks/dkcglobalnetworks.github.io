@@ -1085,3 +1085,15 @@ alert('Posts section not found');
 nav.appendChild(btn);
 },1000);
 </script>
+<script>
+setInterval(function(){
+let btn=document.querySelector('.dkc-postsnav2');
+if(!btn||btn.dataset.debug)return;
+btn.dataset.debug='1';
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();
+let fns=Object.keys(window).filter(k=>/post|page|show|filter|feed|tab/i.test(k)).slice(0,40);
+let ids=[...document.querySelectorAll('[id]')].map(x=>x.id).filter(id=>/post|feed|page|home/i.test(id)).slice(0,40);
+alert('FNS: '+fns.join(', ')+'\n\nIDS: '+ids.join(', '));
+};
+},1000);
+</script>
