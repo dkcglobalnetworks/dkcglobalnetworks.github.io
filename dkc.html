@@ -1,72 +1,146 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DKC GLOBAL - Everything in One App</title>
-<meta name="description" content="DKC GLOBAL: Watch, Live, Learn, Business, Market, Marketing, Money, POS, QR, NFC, TV, Phone, Watch, Car, Gaming worldwide.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;padding-bottom:72px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}body{background:#000;color:#fff;padding-bottom:72px}
 header{height:58px;display:flex;align-items:center;gap:7px;padding:8px;background:#050505;position:sticky;top:0;z-index:10}
-.burger{font-size:24px;background:none;border:0;color:#fff}
-.logo{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:11px;flex:0 0 40px}
-.brand{font-size:19px;font-weight:900;white-space:nowrap}
-.cntr{margin-left:auto;font-weight:900;font-size:17px}
-.gear{font-size:22px;background:none;border:0}
+.burger{font-size:24px;background:none;border:0;color:#fff}.logo{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900;font-size:11px;flex:0 0 40px}
+.brand{font-size:19px;font-weight:900;white-space:nowrap}.cntr{margin-left:auto;font-weight:900}.gear{font-size:22px;background:none;border:0}
 .admin{background:#e50914;color:#fff;border:2px solid #fff;border-radius:30px;padding:8px 14px;font-weight:900}
 .search{margin:12px;background:#1c1c1e;border:1px solid #333;border-radius:30px;padding:14px 16px;color:#aaa}
-.top{background:#071426;padding:16px 12px}
-.top h1{font-size:25px;margin-bottom:6px}.top p{color:#bcd;margin-bottom:14px}
-.create{background:#0d213d;border:1px solid #234;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center}
-.crown{font-size:34px}
+.top{background:#071426;padding:16px 12px}.top h1{font-size:25px;margin-bottom:6px}.top p{color:#bcd;margin-bottom:14px}
+.create{background:#0d213d;border:1px solid #234;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center}.crown{font-size:34px}
 .create input{flex:1;min-width:0;background:#132a47;border:1px solid #345;border-radius:25px;padding:13px;color:#fff}
 .create button{background:#ffc107;border:0;border-radius:25px;padding:13px 16px;font-weight:900;white-space:nowrap}
-.stories{display:flex;gap:16px;overflow-x:auto;padding:16px 0 8px;background:#071426}
-.story{text-align:center;font-size:13px;flex:0 0 68px}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:16px 0 8px}.story{text-align:center;font-size:13px;flex:0 0 68px}
 .circle{width:64px;height:64px;border:3px solid #ffc107;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#111;margin-bottom:5px}
-.chips{display:flex;gap:9px;overflow-x:auto;padding:14px 12px}
-.chip{background:#151515;border:1px solid #333;color:#fff;border-radius:13px;padding:11px 18px;font-weight:800;white-space:nowrap}
-.chip.on{background:#ffc107;color:#000;border-color:#ffc107}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:14px 12px}.chip{background:#151515;border:1px solid #333;color:#fff;border-radius:13px;padding:11px 18px;font-weight:800;white-space:nowrap}.chip.on{background:#ffc107;color:#000}
 .live{margin:4px 12px 16px;border-radius:18px;padding:18px;background:linear-gradient(120deg,#3b0764,#b91c1c,#f59e0b)}
-.badge{display:inline-block;background:red;padding:6px 12px;border-radius:8px;font-weight:900}
-.live h2{font-size:29px;margin:14px 0 7px}
-.btn{margin-top:16px;background:#fff;border:0;border-radius:25px;padding:12px 20px;font-weight:900}
-.btn.yellow{background:#ffc107}.btn.red{background:#e50914;color:#fff}
-h2.sec{font-size:22px;margin:22px 12px 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
-.card{background:#0d213d;border:1px solid #234;border-radius:16px;padding:16px;cursor:pointer}
-.card .icon{font-size:34px;margin-bottom:9px}
-.card h3{font-size:17px;margin-bottom:6px}
-.card p{color:#bcd;font-size:14px;line-height:1.4}
-.price{color:#ffc107;font-weight:900;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px;text-align:center}
-.stat{background:#111;border:1px solid #222;border-radius:14px;padding:14px 4px}
-.stat b{color:#ffc107;font-size:19px;display:block}.stat span{font-size:12px;color:#aaa}
-video{width:100%;aspect-ratio:16/9;background:#111;display:block}
-.vtitle{padding:12px}.vtitle p{color:#aaa;margin-top:5px}
+.badge{display:inline-block;background:red;padding:6px 12px;border-radius:8px;font-weight:900}.live h2{font-size:29px;margin:14px 0 7px}
+.btn{margin-top:16px;background:#fff;border:0;border-radius:25px;padding:12px 20px;font-weight:900}.btn.yellow{background:#ffc107}.btn.red{background:#e50914;color:#fff}
+h2.sec{font-size:22px;margin:22px 12px 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{background:#0d213d;border:1px solid #234;border-radius:16px;padding:16px;cursor:pointer}.card .icon{font-size:34px;margin-bottom:9px}.card p{color:#bcd;font-size:14px;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px;text-align:center}.stat{background:#111;border:1px solid #222;border-radius:14px;padding:14px 4px}.stat b{color:#ffc107;display:block}.stat span{font-size:12px;color:#aaa}
+video{width:100%;aspect-ratio:16/9;background:#111;display:block}.vtitle{padding:12px}.vtitle p{color:#aaa}
 .post{margin:12px;background:#111;border:1px solid #222;border-radius:14px;padding:14px}
-.banner{margin:16px 12px;border-radius:18px;padding:20px;background:linear-gradient(120deg,#071426,#0d213d);border:1px solid #ffc107}
-.banner h2{font-size:25px;margin-bottom:8px}.banner p{color:#bcd;line-height:1.5}
+.banner{margin:16px 12px;border-radius:18px;padding:20px;background:#071426;border:1px solid #ffc107}.banner p{color:#bcd;line-height:1.5;margin-top:8px}
 footer{padding:26px 16px;color:#888;text-align:center;line-height:1.7}
-nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#000;border-top:1px solid #222;display:flex;z-index:20}
-nav button{flex:1;background:none;border:0;color:#fff;font-size:11px;min-width:0}
-nav span{display:block;font-size:22px}
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#000;border-top:1px solid #222;display:flex;z-index:20}nav button{flex:1;background:none;border:0;color:#fff;font-size:11px}nav span{display:block;font-size:22px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;padding:20px;overflow:auto}
-.box{max-width:430px;margin:40px auto;background:#071426;border:1px solid #ffc107;border-radius:20px;padding:22px}
-.box p{color:#bcd;margin:8px 0 14px}
-.box input{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #345;background:#132a47;color:#fff}
-.box .btn{width:100%}.close{float:right;background:none;border:0;color:#fff;font-size:26px}
-#msg{color:#ffc107;margin-top:12px}
+.box{max-width:430px;margin:40px auto;background:#071426;border:1px solid #ffc107;border-radius:20px;padding:22px}.box p{color:#bcd;margin:8px 0}
+.box input{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #345;background:#132a47;color:#fff}.box .btn{width:100%}.close{float:right;background:none;border:0;color:#fff;font-size:26px}#msg{color:#ffc107;margin-top:12px}
 #drawer{display:none;position:fixed;top:0;left:0;bottom:0;width:82%;max-width:330px;background:#071426;z-index:60;padding:18px;overflow:auto;border-right:2px solid #ffc107}
 #drawer button{display:block;width:100%;text-align:left;background:#0d213d;color:#fff;border:1px solid #234;border-radius:12px;padding:13px;margin:7px 0;font-weight:800}
 #page{display:none;position:fixed;inset:0;background:#000;z-index:55;overflow:auto;padding-bottom:80px}
-#pageHead{height:58px;display:flex;align-items:center;gap:12px;padding:10px;background:#050505;position:sticky;top:0}
-#pageHead button{background:#ffc107;border:0;border-radius:20px;padding:9px 14px;font-weight:900}
-#pageBody{padding:16px 0}
+#pageHead{height:58px;display:flex;align-items:center;gap:12px;padding:10px;background:#050505;position:sticky;top:0}#pageHead button{background:#ffc107;border:0;border-radius:20px;padding:9px 14px;font-weight:900}
 #toast{display:none;position:fixed;left:16px;right:16px;bottom:78px;background:#ffc107;color:#000;font-weight:900;text-align:center;padding:14px;border-radius:14px;z-index:70}
-</style></head>
-<body>
+</style></head><body>
 <header><button class="burger" onclick="toggleDrawer()">☰</button><div class="logo">DKC</div><div class="brand">DKC GLOBAL</div><div class="cntr">CNTR</div><button class="gear" onclick="openBox()">⚙️</button><button class="admin" onclick="openBox()">ADMIN</button></header>
 <div class="search">🔍 Search videos, courses, products, creators...</div>
 <section class="top"><h1 id="hello">Good Morning, Daniel 👋</h1><p>Watch • Learn • Earn • Sell • Connect Worldwide 🌍</p>
-<div class="create"><div class="crown">👑</div><input id
+<div class="create"><div class="crown">👑</div><input id="txt" placeholder="What's happening in your world?"><button onclick="addPost()">Create Post</button></div>
+<div class="stories"><div class="story"><div class="circle">➕</div>Your Story</div><div class="story"><div class="circle">👑</div>Daniel</div><div class="story"><div class="circle">🎵</div>Music</div><div class="story"><div class="circle">📰</div>News</div><div class="story"><div class="circle">⚽</div>Sports</div><div class="story"><div class="circle">🎙️</div>Podcast</div><div class="story"><div class="circle">💼</div>Business</div><div class="story"><div class="circle">🎓</div>Learn</div></div></section>
+<div class="chips" id="chips"></div>
+<section class="live"><span class="badge">🔴 LIVE NOW</span><h2>DKC Morning Show</h2><p>👑 Daniel Kinga • 1.2K watching • Worldwide</p><button class="btn" onclick="openPage('Live')">▶ Watch Live</button></section>
+<div class="stats"><div class="stat"><b>1.2K</b><span>Watching</span></div><div class="stat"><b>50K+</b><span>Members</span></div><div class="stat"><b>120+</b><span>Countries</span></div><div class="stat"><b>24/7</b><span>Live</span></div></div>
+<div id="posts"></div><h2 class="sec">🔥 Trending Now</h2>
+<video controls poster="https://picsum.photos/800/450?10" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+<div class="vtitle"><h3>DKC Global Entertainment</h3><p>👑 Daniel Kinga • 125K views</p></div>
+<h2 class="sec">🌍 Everything in DKC GLOBAL</h2><div class="grid" id="allCards"></div>
+<section class="banner"><h2>🏪 DKC Business + POS System</h2><p>POS, QR, NFC, market, stock, staff, customers, invoices, reports and marketing worldwide.</p><button class="btn yellow" onclick="openPage('POS')">Get DKC POS</button></section>
+<section class="banner"><h2>📲 All Devices Connected</h2><p>Phone, tablet, Smart TV, computer, smartwatch, car, speaker, gaming, printer, scanner, card reader.</p><button class="btn yellow" onclick="openPage('TV')">Connect Devices</button></section>
+<footer><b style="color:#fff">DKC GLOBAL NETWORKS</b><br>Watch • Learn • Earn • Sell • Connect<br>© 2026 DKC GLOBAL</footer>
+<nav>
+<button onclick="closePage();scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button>
+<button onclick="openPage('Shorts')"><span>▶️</span>Shorts</button>
+<button onclick="openPage('Live')"><span>🔴</span>Live</button>
+<button onclick="closePage();document.getElementById('txt').focus()"><span>➕</span>Create</button>
+<button onclick="openPage('Reels')"><span>🎬</span>Reels</button>
+<button onclick="openBox()"><span>👤</span>Profile</button>
+<button onclick="openPage('Posts')"><span>📝</span>Posts</button></nav>
+<div id="drawer"><h2>👑 DKC GLOBAL</h2><div id="menuList"></div></div>
+<div id="page"><div id="pageHead"><button onclick="closePage()">← Back</button><h2 id="pageTitle">DKC</h2></div><div id="pageBody"></div></div>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeBox()">×</button>
+<h2>👑 DKC GLOBAL</h2><p id="userInfo">Login or create free account worldwide.</p>
+<input id="name" placeholder="Full name"><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button class="btn yellow" onclick="register()">Create Account</button>
+<button class="btn" onclick="login()">Login</button>
+<button class="btn red" onclick="logout()">Logout</button><div id="msg"></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const DKC_PAGES={
+"Watch":["🎬","Videos, movies, music and entertainment worldwide."],
+"Live":["🔴","DKC Live shows, morning show, sports and events."],
+"Shorts":["▶️","Short fun videos, comedy and trending clips."],
+"Reels":["🎞️","Reels from creators worldwide."],
+"Posts":["📝","Community posts, photos, news and updates."],
+"Profile":["👤","Your account, followers, wallet and settings."],
+"Admin":["🛡️","Admin control: users, posts, videos, ads, money."],
+"Learning":["🎓","Courses: technology, marketing, AI, business."],
+"Business":["💼","Business page, shop, customers and reports."],
+"Market":["🛍️","Buy and sell products worldwide."],
+"Marketing":["📢","Ads, promotion, branding and analytics."],
+"Money":["💵","Income, payments, commissions and reports."],
+"Wallet":["👛","DKC Wallet balance, gifts and withdrawals."],
+"Premium":["👑","Premium membership, no ads, exclusive content."],
+"Jobs":["🧑‍💼","Find jobs and hire people worldwide."],
+"Events":["🎟️","Concerts, conferences, sports and tickets."],
+"Property":["🏠","Houses, land, rooms and rentals."],
+"Travel":["✈️","Flights, hotels, tours and offers."],
+"POS":["🧾","POS machine, card reader, printer and scanner."],
+"QR":["📷","QR payments, M-PESA, card and wallet."],
+"NFC":["📶","Tap phone, card or watch to pay."],
+"TV":["📺","Smart TV app for live and movies."],
+"Phone":["📱","Android and iPhone app."],
+"Watch Device":["⌚","Smartwatch alerts, messages and payments."],
+"Car":["🚗","Car screen music, radio and podcasts."],
+"Gaming":["🎮","Games, tournaments and rewards."],
+"Music":["🎵","Songs, artists, DJ and concerts."],
+"Sports":["⚽","Football, highlights and live talk."],
+"News":["📰","Kenya, Qatar, Africa and world news."],
+"Comedy":["😂","Funny videos and challenges."]};
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",storageBucket:"YOUR_PROJECT.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+let db=null,auth=null,currentUser=null;
+if(!firebaseConfig.apiKey.includes("YOUR_")){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+auth.onAuthStateChanged(u=>{currentUser=u;if(u){hello.textContent='Welcome, '+(u.displayName||u.email)+' 👋';userInfo.textContent='Logged in: '+u.email;}loadPosts();});}else{loadPosts();}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200);}
+function toggleDrawer(){let d=document.getElementById('drawer');d.style.display=d.style.display==='block'?'none':'block';}
+function openPage(name){let p=DKC_PAGES[name];if(!p)return;
+if(name==="Profile"||name==="Admin"){openBox();return;}
+if(name==="Posts"){closePage();document.getElementById('posts').scrollIntoView({behavior:'smooth'});return;}
+pageTitle.textContent=p[0]+" "+name;
+pageBody.innerHTML='<div class="live"><span class="badge">DKC GLOBAL</span><h2>'+p[0]+' '+name+'</h2><p>'+p[1]+'</p><button class="btn" onclick="toast(\''+name+' system ready\')">Open '+name+'</button></div><div class="grid"><div class="card"><div class="icon">🌍</div><h3>Worldwide</h3><p>Kenya, Qatar, Africa and global.</p></div><div class="card"><div class="icon">💰</div><h3>Earn</h3><p>Money, rewards and business growth.</p></div><div class="card"><div class="icon">📱</div><h3>All Devices</h3><p>Phone, TV, computer, POS, watch, car.</p></div><div class="card"><div class="icon">🔒</div><h3>Safe System</h3><p>Login, wallet and admin protection.</p></div></div>';
+document.getElementById('page').style.display='block';document.getElementById('drawer').style.display='none';scrollTo(0,0);}
+function closePage(){document.getElementById('page').style.display='none';}
+Object.keys(DKC_PAGES).forEach(function(name){
+let b=document.createElement('button');b.textContent=DKC_PAGES[name][0]+" "+name;b.onclick=function(){openPage(name);};menuList.appendChild(b);
+let c=document.createElement('div');c.className='card';c.innerHTML='<div class="icon">'+DKC_PAGES[name][0]+'</div><h3>'+name+'</h3><p>'+DKC_PAGES[name][1]+'</p>';c.onclick=function(){openPage(name);};allCards.appendChild(c);});
+["All","Videos","Shorts","Live","Music","News","Business","Learning","Market","POS"].forEach(function(t,i){
+let b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=t;
+b.onclick=function(){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(DKC_PAGES[t])openPage(t);};chips.appendChild(b);});
+function openBox(){modal.style.display='block';}
+function closeBox(){modal.style.display='none';}
+function showMsg(t){msg.textContent=t;}
+async function register(){let n=document.getElementById('name').value.trim(),e=document.getElementById('email').value.trim(),p=document.getElementById('pass').value;
+if(!auth){localStorage.setItem('dkcUser',n||e);hello.textContent='Welcome, '+(n||e)+' 👋';showMsg('Local test account created. Add Firebase keys for real worldwide account.');return;}
+try{let r=await auth.createUserWithEmailAndPassword(e,p);await r.user.updateProfile({displayName:n});await db.collection('users').doc(r.user.uid).set({name:n,email:e,role:'member',wallet:0,created:Date.now()});showMsg('Account created ✅');}catch(x){showMsg(x.message);}}
+async function login(){if(!auth){showMsg('Local test mode. Add Firebase keys for real login.');return;}
+try{await auth.signInWithEmailAndPassword(document.getElementById('email').value.trim(),document.getElementById('pass').value);showMsg('Login successful ✅');closeBox();}catch(x){showMsg(x.message);}}
+async function logout(){if(auth)await auth.signOut();localStorage.removeItem('dkcUser');showMsg('Logged out.');}
+async function addPost(){let t=document.getElementById('txt');if(!t.value.trim())return;
+let author=currentUser?(currentUser.displayName||currentUser.email):(localStorage.getItem('dkcUser')||'Daniel Kinga');
+let post={author:author,text:t.value.trim(),time:Date.now()};
+if(db&&currentUser){await db.collection('posts').add(post);}else{let a=JSON.parse(localStorage.getItem('dkcPosts')||'[]');a.unshift(post);localStorage.setItem('dkcPosts',JSON.stringify(a));}
+t.value='';loadPosts();toast('Post published ✅');}
+async function loadPosts(){posts.innerHTML='';
+if(db){try{let s=await db.collection('posts').orderBy('time','desc').limit(20).get();s.forEach(d=>drawPost(d.data()));return;}catch(e){}}
+JSON.parse(localStorage.getItem('dkcPosts')||'[]').forEach(drawPost);}
+function drawPost(p){let d=document.createElement('div');d.className='post';d.innerHTML='<b></b><p style="margin-top:8px"></p>';d.querySelector('b').textContent='👑 '+p.author;d.querySelector('p').textContent=p.text;posts.appendChild(d);}
+window.addEventListener('error',function(){toast('DKC system protected. No crash.');});
+window.addEventListener('offline',function(){toast('No internet. DKC offline mode.');});
+window.addEventListener('online',function(){toast('Internet back ✅');});
+</script></body></html>
