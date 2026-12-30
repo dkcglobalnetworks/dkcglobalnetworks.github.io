@@ -140,7 +140,7 @@ try{await auth.signInWithEmailAndPassword(document.getElementById('email').value
 async function logout(){if(auth)await auth.signOut();localStorage.removeItem('dkcUser');showMsg('Logged out.');}
 async function addPost(){let t=document.getElementById('txt');if(!t.value.trim())return;
 let author=currentUser?(currentUser.displayName||currentUser.email):(localStorage.getItem('dkcUser')||'Daniel Kinga');
-let post={author:author,text:t.value.trim(),time:Date.now()};
+let post={author:author,uid:currentUser.uid,text:t.value.trim(),time:Date.now()};
 if(!currentUser){openBox();toast('Login first to post worldwide');return} await db.collection('posts').add(post);
 t.value='';loadPosts();toast('Post published ✅')}                         
 
